@@ -227,7 +227,7 @@ The Loom API for WebSockets ("The LAW") defines a protocol for establishing conn
 }
 ```
 
-#### get_section_text
+#### get_section_content
 
 **Request**:
 
