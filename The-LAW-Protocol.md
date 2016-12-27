@@ -356,7 +356,7 @@ The Loom API for WebSockets ("The LAW") defines a protocol for establishing conn
   "title": "Costa Rica",
   "aliases": [],
   "references": [],
-  "sections": [
+  "headings": [
     {
       "title": "Description",
       "content": [
