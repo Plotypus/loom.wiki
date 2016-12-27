@@ -5,6 +5,7 @@
     * [Story](Story)
     * [Section](Section)
   * Wikis
+    * [Wiki](Wiki)
     * [Wiki Segment](Wiki-Segment)
     * [Wiki Page](Wiki-Page)
     * [Wiki Section](Wiki-Section)
