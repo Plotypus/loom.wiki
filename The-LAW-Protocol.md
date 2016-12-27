@@ -1,5 +1,9 @@
 The Loom API for WebSockets ("The LAW") defines a protocol for establishing connection with the Loom backend server and manipulating user data to create stories and wikis within the Loom architecture. These pages describe that protocol in great detail to provide you (but mostly us) with comprehensive documentation.
 
+## Use Cases
+
+Our protocol design is dictated by various use cases, which are documented [here](LAW-Use-Cases).
+
 ## Reference
 
 | Action                                                            | Description |
