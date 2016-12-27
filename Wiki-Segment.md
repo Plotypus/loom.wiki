@@ -1,27 +1,8 @@
-```json
-{
-  "_id": ObjectId,
-  "title": "Example Wiki Title",
-  "description": "Description of example wiki segment.",
-  "segments": [
-    {...}
-  ],
-  "pages": [
-    {...}
-  ],
-  "statistics": {...},
-  "template_sections": [
-    {...}
-  ]
-}
-```
-
-| Field                 | Description |
-|-----------------------|-------------|
-| `_id`                 | a unique id of the wiki segment |
-| `title`               | the title of the wiki segment |
-| `description`         | a description of the wiki segment |
-| `segments`            | the unique ids (or summaries?) of segments belonging to this segment |
-| `pages`               | the unique ids (or summaries?) of pages in the segment |
-| `statistics`          | *not yet implemented* |
-| `template_sections`   | the unique ids (or summaries?) of template sections for categories |
+| Field                 | Type | Description |
+|-----------------------|------|-------------|
+| `_id`                 | ObjectID | a unique ID of the wiki segment |
+| `title`               | string | the title of the wiki segment |
+| `segments`            | list[ObjectID] | the unique IDs of segments belonging to this segment |
+| `pages`               | list[ObjectID] | the unique IDs of wiki pages in the segment |
+| `template_sections`   | list[ObjectID] | the unique IDs of template sections for categories |
+| `statistics`          | ??? | *not yet implemented* |
