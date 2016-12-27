@@ -4,561 +4,372 @@ The Loom API for WebSockets ("The LAW") defines a protocol for establishing conn
 
 | Action                                                            | Description |
 |-------------------------------------------------------------------|-------------|
-| [`get_user_info`](#get-user-info)                                 | Get relevant information about the current user. |
-| [`load_story`](#load-story)                                       | Load a specific story. |
-| [`get_all_chapters`](#get-all-chapters)                           | Get a list of all chapters in the current story. |
-| [`load_story_with_chapters`](#load-story-with-chapters)           | Load a specific story and get its chapters. |
-| [`load_chapter`](#load-chapter)                                   | Load a specific chapter. |
-| [`get_all_paragraphs`](#get-all-paragraphs)                       | Get a list of all paragraphs in the current chapter. |
-| [`load_chapter_with_paragraphs`](#load-chapter-with-paragraphs)   | Load a specific chapter and get its paragraphs. |
-| [`load_paragraph`](#load-paragraph)                               | Load a specific paragraph. |
-| [`create_story`](#create-story)                                   | Create a new story owned by the current user. |
-| [`create_chapter`](#create-chapter)                               | Create a new chapter in the current story. |
-| [`create_end_chapter`](#create-end-chapter)                       | Create a new chapter at the end of the current story. |
-| [`create_paragraph`](#create-paragraph)                           | Create a new paragraph in the current chapter. |
-| [`create_end_paragraph`](#create-end-paragraph)                   | Create a new paragraph at the end of the current chapter. |
-| [`update_story`](#update-story)                                   | Update an existing story. |
-| [`update_current_story`](#update-current-story)                   | Update the current story. |
-| [`update_chapter`](#update-chapter)                               | Update an existing chapter. |
-| [`update_current_chapter`](#update-current-chapter)               | Update the current chapter. |
-| [`replace_paragraph`](#replace-paragraph)                         | Replace the text in the current paragraph. |
-| [`delete_story`](#delete-story)                                   | Delete an existing story. |
-| [`delete_current_story`](#delete-current-story)                   | Delete the current story. |
-| [`delete_chapter`](#delete-chapter)                               | Delete an existing chapter. |
-| [`delete_current_chapter`](#delete-current-chapter)               | Delete the current chapter. |
-| [`delete_paragraph`](#delete-paragraph)                           | Delete an existing paragraph. |
-| [`delete_current_paragraph`](#delete-current-paragraph)           | Delete the current paragraph. |
+| `get_user_preferences` | 
 
-#### Get User Info
+### User Information
 
-Prerequisite: Logged-in
+#### get_user_preferences
 
-When a user logs in, the server sends them back their own user information.
+**Request**:
 
 ```json
 {
   "message_id": 1,
-  "action": "get_user_info"
+  "action": "get_user_preferences"
 }
 ```
 
+**Response**:
+
 ```json
 {
-  "reply_to": 1,
-  "username": "user123",
-  "avatar": "user123.jpg",
-  "email": "user123@email.com",
-  "name": "Joe Schmoe",
-  "pen_name": "Schmozo",
+  "reply_to_id": 1,
+  "username": "mcrichton42",
+  "name": "Michael Crichton",
+  "email": "m.crichton@email.com",
+  "bio": "John Michael Crichton was an American best-selling author, screenwriter, film director, producer, and former physician best known for his work in the science fiction, medical fiction and thriller genres.",
+  "avatar": "4AAQSkZJRgABAQEAyADIAAD//gBLRmlsZSBzb3VyY..."
+}
+```
+
+#### get_user_stories
+
+**Request**:
+
+```json
+{
+  "message_id": 1,
+  "action": "get_user_stories"
+}
+```
+
+**Response**:
+
+```json
+{
+  "reply_to_id": 1,
   "stories": [
-    {story-summary}
+    {
+      "story_id": "12345",
+      "title": "Jurassic Park",
+      "access_level": "owner"
+    },
+    {
+      "story_id": "54321",
+      "title": "The Hitchhiker's Guide to the Galaxy",
+      "access_level": "collaborator"
+    }
+  ]
+}
+```
+
+#### get_user_wikis
+
+**Request**:
+
+```json
+{
+  "message_id": 1,
+  "action": "get_user_wikis"
+}
+```
+
+**Response**:
+
+```json
+{
+  "reply_to_id": 1,
+  "wikis": [
+    {
+      "wiki_id": "abcde",
+      "title": "Jurassic Park Wiki",
+      "access_level": "owner"
+    }
+  ]
+}
+```
+
+#### get_user_stories_and_wikis
+
+**Request**:
+
+```json
+{
+  "message_id": 1,
+  "action": "get_user_stories_and_wikis"
+}
+```
+
+**Response**:
+
+```json
+{
+  "reply_to_id": 1,
+  "stories": [
+    {
+      "story_id": "12345",
+      "title": "Jurassic Park",
+      "access_level": "owner"
+    },
+    {
+      "story_id": "54321",
+      "title": "The Hitchhiker's Guide to the Galaxy",
+      "access_level": "collaborator"
+    }
   ],
   "wikis": [
-    {wiki-summary}
+    {
+      "wiki_id": "abcde",
+      "title": "Jurassic Park Wiki",
+      "access_level": "owner"
+    }
+  ]
+}
+```
+
+### Stories
+
+#### get_story_information
+
+**Request**:
+
+```json
+{
+  "message_id": 1,
+  "action": "get_story_information",
+  "story_id": "12345"
+}
+```
+
+**Response**:
+
+```json
+{
+  "reply_to_id": 1,
+  "story_title": "Jurassic Park",
+  "access_level": "owner",
+  "section_id": "zyx987",
+  "wiki_id": "abcde",
+  "users": [
+    {
+      "user_id": "a1b2c3",
+      "name": "Michael Crichton",
+      "access_level": "owner"
+    }
   ],
-  "bio": {...},
-  "statistics": {...},
-  "preferences": {...}
+  "summary": "A cautionary tale about genetic engineering, Jurassic Park presents the collapse of an amusement park showcasing genetically recreated dinosaurs to illustrate the mathematical concept of chaos theory and its real world implications."
 }
 ```
 
-#### Load Story
+#### get_section_hierarchy
 
-Prerequisite: Logged-in
+**Request**:
 
 ```json
 {
   "message_id": 1,
-  "action": "load_story",
-  "story": {...}
+  "action": "get_section_hierarchy",
+  "story_id": "zyx987"
 }
 ```
 
-```json
-{
-  "reply_to": 1,
-  "title": "My Great Story",
-  "owner": {...},
-  "coauthors": [
-    {...}
-  ],
-  "statistics": {...},
-  "settings": {...},
-  "synopsis": {...},
-  "wiki": {...}
-}
-```
-
-#### Get All Chapters
-
-Prerequisites: Logged-in, story loaded
+**Response**:
 
 ```json
 {
-  "message_id": 1,
-  "action": "get_all_chapters"
-}
-```
-
-```json
-{
-  "reply_to": 1,
-  "chapters": [
-    {...}
-  ]
-}
-```
-
-#### Load Story (With Chapters)
-
-Prerequisite: Logged-in
-
-```json
-{
-  "message_id": 1,
-  "action": "load_story_with_chapters",
-  "story": {...}
-}
-```
-
-```json
-{
-  "reply_to": 1,
-  "title": "My Great Story",
-  "owner": {...},
-  "coauthors": [
-    {...}
-  ],
-  "statistics": {...},
-  "settings": {...},
-  "synopsis": {...},
-  "wiki": {...},
-  "chapters": [
-    {...}
-  ]
-}
-```
-
-#### Load Chapter
-
-Prerequisites: Logged-in, story loaded
-
-```json
-{
-  "message_id": 1,
-  "action": "load_chapter",
-  "chapter": {...}
-}
-```
-
-```json
-{
-  "reply_to": 1,
-  "title": "Chapter 1",
-  "statistics": {...}
-}
-```
-
-#### Get All Paragraphs
-
-Prerequisites: Logged-in, story loaded, chapter loaded
-
-```json
-{
-  "message_id": 1,
-  "action": "get_all_paragraphs"
-}
-```
-
-```json
-{
-  "reply_to": 1,
-  "paragraphs": [
-    {...}
-  ]
-}
-```
-
-#### Load Chapter (With Paragraphs)
-
-Prerequisites: Logged-in, story loaded
-
-```json
-{
-  "message_id": 1,
-  "action": "load_chapter_with_paragraphs",
-  "chapter": {...}
-}
-```
-
-```json
-{
-  "reply_to": 1,
-  "title": "Chapter 1",
-  "statistics": {...},
-  "paragraphs": [
-    {...}
-  ]
-}
-```
-
-#### Load Paragraph
-
-Prerequisites: Logged-in, story loaded, chapter loaded
-
-```json
-{
-  "message_id": 1,
-  "action": "load_paragraph",
-  "paragraph": {...}
-}
-```
-
-```json
-{
-  "reply_to": 1,
-  "paragraph": {...}
-}
-```
-
-#### Load Paragraph (With Text)
-
-(Unimplemented)
-
-#### Create Story
-
-Prerequisites: Logged-in
-
-```json
-{
-  "message_id": 1,
-  "action": "create_story",
-  "story": {
-    "title": "My Great Story 2",
-    "synopsis": {...},
-    "publication_name": "John Doe",
-    "settings": {...},
-    "wiki": {...}
+  "reply_to_id": 1,
+  "hierarchy": {
+    "title": "Jurassic Park",
+    "section_id": "zyx987",
+    "pre_sections": [
+      {
+        "title": "Introduction",
+        "section_id": "abc123",
+        "pre_sections": [],
+        "sections": [],
+        "post_sections": []
+      }
+    ],
+    "sections": [
+      {
+        "title": "Part 1",
+        "section_id": "bcd765",
+        "pre_sections": [],
+        "sections": [
+          {
+            "title": "Chapter 1",
+            "section_id": "cba321",
+            "pre_sections": [],
+            "sections": [],
+            "post_sections": []
+          },
+          {
+            "title": "Chapter 2",
+            "section_id": "def456",
+            "pre_sections": [],
+            "sections": [],
+            "post_sections": []
+          }
+        ],
+        "post_sections": []
+      }
+    ],
+    "post_sections": [
+      {
+        "title": "Afterword",
+        "section_id": "ccbbaa332211",
+        "pre_sections": [],
+        "sections": [],
+        "post_sections": []
+      }
+    ]
   }
 }
 ```
 
-Note: See [Load Story (Without Chapters)](#load-story-without-chapters) for the response.
+#### get_section_text
 
-#### Create Chapter
-
-Prerequisites: Logged-in, story loaded, (chapter loaded)
-
-Note: If a chapter is loaded, inserts chapter after current chapter. If a chapter is not loaded, inserts chapter at the
-end of the story.
+**Request**:
 
 ```json
 {
   "message_id": 1,
-  "action": "create_chapter",
-  "title": "Chapter 1"
+  "action": "get_section_text",
+  "section_id": "cba321"
 }
 ```
 
-Note: See [Load Chapter (Without Paragraphs)](#load-chapter-without-paragraphs) for the response.
+**Response**:
 
-#### Create End Chapter
+```json
+{
+  "reply_to_id": 1,
+  "content": [
+    {
+      "paragraph_id": "lmnop123",
+       "text": "Once upon a time, there lived a big dinosaur."
+    },
+    {
+      "paragraph_id": "lmnop456",
+      "text": "The dinosaur was sad."
+    },
+    {
+      "paragraph_id": "lmnop789",
+      "text": "The end."
+    }
+  ]
+}
+```
 
-Prerequisites: Logged-in, story loaded
+### Wikis
+
+#### get_wiki_information
+
+**Request**:
 
 ```json
 {
   "message_id": 1,
-  "action": "create_end_chapter",
-  "title": "Chapter 7"
+  "action": "get_wiki_information",
+  "wiki_id": "abcde"
 }
 ```
 
-Note: See [Load Chapter (Without Paragraphs)](#load-chapter-without-paragraphs) for the response.
+**Response**:
 
-#### Create Paragraph
+```json
+{
+  "reply_to_id": 1,
+  "wiki_title": "Jurassic Park Wiki",
+  "access_level": "owner",
+  "segment_id": "efg456",
+  "users": [
+    {
+      "user_id": "a1b2c3",
+      "name": "Michael Crichton",
+      "access_level": "owner"
+    }
+  ],
+  "summary": "The wiki for the novel Jurassic Park."
+}
+```
 
-Prerequisites: Logged-in, story loaded, chapter loaded, (paragraph loaded)
+#### get_wiki_segment_hierarchy
 
-Note: If a paragraph is loaded, inserts paragraph after current paragraph. If a paragraph is not loaded, inserts
-paragraph at the end of the chapter.
+**Request**:
 
 ```json
 {
   "message_id": 1,
-  "action": "create_paragraph"
+  "action": "get_wiki_segment_hierarchy",
+  "segment_id": "efg456"
 }
 ```
 
-Note: See [Load Paragraph (Without Text)](#load-paragraph-without-text)
-
-#### Create End Paragraph
-
-Prerequisites: Logged-in, story loaded, chapter loaded
+**Response**:
 
 ```json
 {
-  "message_id": 1,
-  "action": "create_end_paragraph"
-}
-```
-
-Note: See [Load Paragraph (Without Text)](#load-paragraph-without-text)
-
-#### Update Story
-
-Prerequisites: Logged-in
-
-```json
-{
-  "message_id": 1,
-  "action": "update_story",
-  "story": {...},
-  "changes": {...}
-}
-```
-
-#### Update Current Story
-
-Prerequisite: Logged-in, story loaded
-
-```json
-{
-  "message_id": 1,
-  "action": "update_current_story",
-  "changes": {...}
-}
-```
-
-#### Update Chapter
-
-Prerequisite: Logged-in, story loaded
-
-```json
-{
-  "message_id": 1,
-  "action": "update_chapter",
-  "chapter": {...},
-  "changes": {...}
-}
-```
-
-#### Update Current Chapter
-
-Prerequisite: Logged-in, story loaded, chapter loaded
-
-```json
-{
-  "message_id": 1,
-  "action": "update_current_chapter",
-  "changes": {...}
-}
-```
-
-#### Update Paragraph
-
-(unimplemented)
-
-#### Replace Paragraph
-
-Prerequisite: Logged-in, story loaded, chapter loaded, paragraph loaded
-
-```json
-{
-  "message_id": 1,
-  "action": "replace_paragraph",
-  "text": "Some text for the paragraph."
-}
-```
-
-#### Delete Story
-
-Prerequisites: Logged-in
-
-```json
-{
-  "message_id": 1,
-  "action": "delete_story",
-  "story": {...}
-}
-```
-
-#### Delete Current Story
-
-Prerequisites: Logged-in, story loaded
-
-```json
-{
-  "message_id": 1,
-  "action": "delete_current_story"
-}
-```
-
-#### Delete Chapter
-
-Prerequisites: Logged-in, story loaded
-
-```json
-{
-  "message_id": 1,
-  "action": "delete_chapter",
-  "chapter": {...}
-}
-```
-
-#### Delete Current Chapter
-
-Prerequisites: Logged-in, story loaded, chapter loaded
-
-```json
-{
-  "message_id": 1,
-  "action": "delete_current_chapter"
-}
-```
-
-#### Delete Paragraph
-
-Prerequisites: Logged-in, story loaded, chapter loaded
-
-```json
-{
-  "message_id": 1,
-  "action": "delete_paragraph",
-  "paragraph": {...}
-}
-```
-
-#### Delete Paragraph
-
-Prerequisites: Logged-in, story loaded, chapter loaded, paragraph loaded
-
-```json
-{
-  "message_id": 1,
-  "action": "delete_current_paragraph"
-}
-```
-
-#### Get Wiki Hierarchy
-
-Prerequisite: Logged-in
-
-```json
-{
-  "message_id": 1,
-  "action": "get_wiki_hierarchy",
-  "wiki": {...}
-}
-```
-
-```json
-{
-  "reply_to": 1,
+  "reply_to_id": 1,
   "hierarchy": {
-    "title": "My Wiki",
-    "id": {...},
+    "title": "Jurassic Park Wiki",
+    "segment_id": "efg456",
     "segments": [
       {
-        "title": "Character",
-        "id": {...},
-        "segments": [
-          {...}
-        ],
-        "pages": [
-          {...}
-        ]
-      },
-      {
         "title": "Location",
-        "id": {...},
+        "segment_id": "hji136",
         "segments": [],
         "pages": [
-          {...}
+          {
+            "title": "Costa Rica",
+            "page_id": "123454321"
+          },
+          {
+            "title": "Jurassic Park",
+            "page_id": "543212345"
+          }
         ]
       }
     ],
-    "pages": [
-      {
-        "title": "Uncategorized Wiki Page",
-        "id": {...}
-      }
-    ]
+    "pages": []
   }
 }
 ```
 
-#### Load Wiki Segment
+#### get_wiki_page
 
-Prerequisite: Logged-in
-
-#### Get All Children
-
-#### Get All Segments
-
-#### Get All Pages
-
-#### Load Wiki Segment With Children
-
-#### Load Wiki Segment With Segments
-
-(Unimplemented)
-
-#### Load Wiki Segment With Pages
-
-(Unimplemented)
-
-#### Load Wiki Page
-
-#### Get All Sections
-
-#### Load Wiki Page With Sections
+**Request**:
 
 ```json
 {
   "message_id": 1,
-  "action": "load_wiki_page_with_sections",
-  "wiki_page": {...}
+  "action": "get_wiki_page",
+  "page_id": "123454321"
 }
 ```
+
+**Response**:
 
 ```json
 {
-  "reply_to": 1,
-  "wiki_page": {
-    "title": "Sauruman",
-    "id": {...},
-    "aliases": [...],
-    "references": [...],
-    "sections": [
-      {
-        "title": "Background",
-        "id": {...},
-        "paragraphs": [
-          {...}
-        ]
-      }
-    ]
-  }
+  "reply_to_id": 1,
+  "title": "Costa Rica",
+  "aliases": [],
+  "references": [],
+  "sections": [
+    {
+      "title": "Description",
+      "content": [
+        {
+          "paragraph_id": "qrst0987",
+          "text": "Costa Rica is a beautiful country."
+        },
+        {
+          "paragraph_id": "qrst7890",
+          "text": "Or at least... it was."
+        }
+      ]
+    }
+  ]
 }
 ```
-
-#### Load Section
-
-(TODO: Revise this implementation.)
-
-#### Get All Section Paragraphs
-
-(Unimplemented)
-
-#### Load Section With Paragraphs
-
-(Unimplemented)
-
-#### Load Section Paragraph
-
-(Unimplemented)
-
-#### Load Section Paragraph With Text
-
-(Unimplemented)
