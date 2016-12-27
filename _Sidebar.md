@@ -8,7 +8,7 @@
     * [Wiki](Wiki)
     * [Wiki Segment](Wiki-Segment)
     * [Wiki Page](Wiki-Page)
-    * [Wiki Section](Wiki-Section)
+    * [Wiki Heading](Wiki-Heading)
     * [Wiki Paragraph](Wiki-Paragraph)
   * Content
     * [Content](Content)
