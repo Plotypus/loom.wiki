@@ -1,36 +1,18 @@
-```json
-{
-  "_id": ObjectId,
-  "owner": {
-    "user_id": ObjectId,
-    "publication_name": "Spiderman"
-  },
-  "wiki_id": ObjectId,
-  "collaborators": [ 
-    {
-      "user_id": ObjectId,
-      "publication_name": "J. Jonah Jameson"
-    }
-  ],
-  "title": "Example Story Title",
-  "synopsis": "This is an example of a synopsis.",
-  "head_chapter": ObjectId,
-  "tail_chapter": ObjectId,
-  "statistics": {...},
-  "settings": {...}
-}
-```
+| Field             | Type | Description |
+|-------------------|------|-------------|
+| `_id`             | ObjectID | a unique ID of the story |
+| `title`           | string | the title of the story |
+| `wiki_id`         | ObjectID | the unique ID of the associated wiki |
+| `users`           | list[User Description] | the short descriptions of the users who can edit this story |
+| `summary`         | string | a brief summary of the story |
+| `section_id`      | ObjectID | the unique ID of the story's recursive section representation |
+| `statistics`      | ??? | *not yet implemented* |
+| `settings`        | ??? | *not yet implemented* |
 
-| Field             | Description |
-|-------------------|-------------|
-| `_id`             | a unique id of the story |
-| `owner`           | the unique id and publication name of the story owner |
-| `wiki_id`         | the unique id of the associated wiki |
-| `collaborators`   | the ids and publication names of other users with access to the story |
-| `title`           | the title of the story |
-| `synopsis`        | a brief summary of the story |
-| `head_chapter`    | the unique id of the story's first chapter |
-| `tail_chapter`    | the unique id of the story's last chapter |
-| `chapters`        | ids of the story's chapters |
-| `statistics`      | *not yet implemented* |
-| `settings`        | *not yet implemented* |
+*User Description*
+
+| Field             | Type | Description |
+|-------------------|------|-------------|
+| `user_id` | ObjectID | the unique ID of a user who can access this story |
+| `name` | string | the name the user wants to use with regard to this story |
+| `access_level` | string | a description of the user's privileges within this story |
