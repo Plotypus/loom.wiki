@@ -6,10 +6,9 @@
     * [Section](Section)
   * Wikis
     * [Wiki](Wiki)
-    * [Wiki Segment](Wiki-Segment)
-    * [Wiki Page](Wiki-Page)
-    * [Wiki Heading](Wiki-Heading)
-    * [Wiki Paragraph](Wiki-Paragraph)
+    * [Segment](Wiki-Segment)
+    * [Page](Wiki-Page)
+    * [Heading](Wiki-Heading)
   * Content
     * [Content](Content)
     * [Paragraph](Paragraph)
