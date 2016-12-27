@@ -2,7 +2,7 @@
 * [Data Model](Data-Model)
  * [User](User)
  * [Story](Story)
- * [Chapter](Chapter)
+ * [Section](Section)
  * [Paragraph](Paragraph)
  * [Wiki Segment](Wiki-Segment)
  * [Wiki Page](Wiki-Page)
