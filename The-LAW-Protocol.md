@@ -178,7 +178,7 @@ The Loom API for WebSockets ("The LAW") defines a protocol for establishing conn
 {
   "message_id": 1,
   "action": "get_section_hierarchy",
-  "story_id": "zyx987"
+  "section_id": "zyx987"
 }
 ```
 
