@@ -17,6 +17,7 @@ The Loom API for WebSockets ("The LAW") defines a protocol for establishing conn
 | [`get_section_content`](#get_section_content) |
 | [`create_wiki`](#create_wiki) |
 | [`add_segment`](#add_segment) |
+| [`add_page`](#add_page) |
 | [`get_wiki_information`](#get_wiki_information) |
 | [`get_wiki_segment_hierarchy`](#get_wiki_segment_hierarchy) |
 | [`get_wiki_page`](#get_wiki_page) |
@@ -429,6 +430,28 @@ The Loom API for WebSockets ("The LAW") defines a protocol for establishing conn
 {
   "reply_to_id": 1,
   "segment_id": "hjj136"
+}
+```
+
+#### add_page
+
+**Request**:
+
+```json
+{
+  "message_id": 1,
+  "action": "add_page",
+  "title": "Costa Rica",
+  "to_parent": "hji136"
+}
+```
+
+**Response**:
+
+```json
+{
+  "reply_to_id": 1,
+  "page_id": "123454321"
 }
 ```
 
