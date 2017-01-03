@@ -15,6 +15,8 @@ The Loom API for WebSockets ("The LAW") defines a protocol for establishing conn
 | [`get_story_information`](#get_story_information) |
 | [`get_section_hierarchy`](#get_section_hierarchy) |
 | [`get_section_content`](#get_section_content) |
+| [`create_wiki`](#create_wiki) |
+| [`add_segment`](#add_segment) |
 | [`get_wiki_information`](#get_wiki_information) |
 | [`get_wiki_segment_hierarchy`](#get_wiki_segment_hierarchy) |
 | [`get_wiki_page`](#get_wiki_page) |
@@ -375,6 +377,60 @@ The Loom API for WebSockets ("The LAW") defines a protocol for establishing conn
 ```
 
 ### Wikis
+
+#### create_wiki
+
+**Request**:
+
+```json
+{
+  "message_id": 1,
+  "action": "create_wiki",
+  "title": "Jurassic Park Wiki",
+  "summary": "The wiki for the novel Jurassic Park."
+}
+```
+
+#### add_segment
+
+**Request**:
+
+```json
+{
+  "message_id": 1,
+  "action": "add_segment",
+  "title": "Location",
+  "to_parent": "efg456"
+}
+```
+
+**Response**:
+
+```json
+{
+  "reply_to_id": 1,
+  "segment_id": "hjj136"
+}
+```
+
+**Response**:
+
+```json
+{
+  "reply_to_id": 1,
+  "wiki_title": "Jurassic Park Wiki",
+  "access_level": "owner",
+  "segment_id": "efg456",
+  "users": [
+    {
+      "user_id": "a1b2c3",
+      "name": "Michael Crichton",
+      "access_level": "owner"
+    }
+  ],
+  "summary": "The wiki for the novel Jurassic Park."
+}
+```
 
 #### get_wiki_information
 
