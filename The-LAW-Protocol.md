@@ -391,6 +391,25 @@ The Loom API for WebSockets ("The LAW") defines a protocol for establishing conn
 }
 ```
 
+**Response**:
+
+```json
+{
+  "reply_to_id": 1,
+  "wiki_title": "Jurassic Park Wiki",
+  "access_level": "owner",
+  "segment_id": "efg456",
+  "users": [
+    {
+      "user_id": "a1b2c3",
+      "name": "Michael Crichton",
+      "access_level": "owner"
+    }
+  ],
+  "summary": "The wiki for the novel Jurassic Park."
+}
+```
+
 #### add_segment
 
 **Request**:
@@ -410,25 +429,6 @@ The Loom API for WebSockets ("The LAW") defines a protocol for establishing conn
 {
   "reply_to_id": 1,
   "segment_id": "hjj136"
-}
-```
-
-**Response**:
-
-```json
-{
-  "reply_to_id": 1,
-  "wiki_title": "Jurassic Park Wiki",
-  "access_level": "owner",
-  "segment_id": "efg456",
-  "users": [
-    {
-      "user_id": "a1b2c3",
-      "name": "Michael Crichton",
-      "access_level": "owner"
-    }
-  ],
-  "summary": "The wiki for the novel Jurassic Park."
 }
 ```
 
