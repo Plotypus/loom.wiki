@@ -8,6 +8,7 @@ The Loom API for WebSockets ("The LAW") defines a protocol for establishing conn
 | [`get_user_stories`](#get_user_stories) |
 | [`get_user_wikis`](#get_user_wikis) |
 | [`get_user_stories_and_wikis`](#get_user_stories_and_wikis) |
+| [`create_story`](#create_story) |
 | [`get_story_information`](#get_story_information) |
 | [`get_section_hierarchy`](#get_section_hierarchy) |
 | [`get_section_content`](#get_section_content) |
@@ -137,6 +138,39 @@ The Loom API for WebSockets ("The LAW") defines a protocol for establishing conn
 ```
 
 ### Stories
+
+#### create_story
+
+**Request**:
+
+```json
+{
+  "message_id": 1,
+  "action": "create_story",
+  "title": "Jurassic Park",
+  "wiki_id": "abcde",
+  "summary": "A cautionary tale about genetic engineering, Jurassic Park presents the collapse of an amusement park showcasing genetically recreated dinosaurs to illustrate the mathematical concept of chaos theory and its real world implications."
+}
+
+**Response**:
+
+```json
+{
+  "reply_to_id": 1,
+  "story_title": "Jurassic Park",
+  "access_level": "owner",
+  "section_id": "zyx987",
+  "wiki_id": "abcde",
+  "users": [
+    {
+      "user_id": "a1b2c3",
+      "name": "Michael Crichton",
+      "access_level": "owner"
+    }
+  ],
+  "summary": "A cautionary tale about genetic engineering, Jurassic Park presents the collapse of an amusement park showcasing genetically recreated dinosaurs to illustrate the mathematical concept of chaos theory and its real world implications."
+}
+```
 
 #### get_story_information
 
