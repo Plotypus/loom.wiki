@@ -9,6 +9,9 @@ The Loom API for WebSockets ("The LAW") defines a protocol for establishing conn
 | [`get_user_wikis`](#get_user_wikis) |
 | [`get_user_stories_and_wikis`](#get_user_stories_and_wikis) |
 | [`create_story`](#create_story) |
+| [`add_presection`](#add_presection) |
+| [`add_subsection`](#add_subsection) |
+| [`add_postsection`](#add_postsection) |
 | [`get_story_information`](#get_story_information) |
 | [`get_section_hierarchy`](#get_section_hierarchy) |
 | [`get_section_content`](#get_section_content) |
@@ -170,6 +173,72 @@ The Loom API for WebSockets ("The LAW") defines a protocol for establishing conn
     }
   ],
   "summary": "A cautionary tale about genetic engineering, Jurassic Park presents the collapse of an amusement park showcasing genetically recreated dinosaurs to illustrate the mathematical concept of chaos theory and its real world implications."
+}
+```
+
+#### add_presection
+
+**Request**:
+
+```json
+{
+  "msesage_id": 1,
+  "action": "add_presection":
+  "title": "Introduction",
+  "to_parent": "zyx987"
+}
+```
+
+**Response**:
+
+```json
+{
+  "reply_to_id": 1,
+  "section_id": "abc123"
+}
+```
+
+#### add_subsection
+
+**Request**:
+
+```json
+{
+  "msesage_id": 1,
+  "action": "add_subsection":
+  "title": "Part 1",
+  "to_parent": "zyx987"
+}
+```
+
+**Response**:
+
+```json
+{
+  "reply_to_id": 1,
+  "section_id": "bcd765"
+}
+```
+
+#### add_postsection
+
+**Request**:
+
+```json
+{
+  "msesage_id": 1,
+  "action": "add_postsection":
+  "title": "Afterword",
+  "to_parent": "zyx987"
+}
+```
+
+**Response**:
+
+```json
+{
+  "reply_to_id": 1,
+  "section_id": "ccbbaa332211"
 }
 ```
 
