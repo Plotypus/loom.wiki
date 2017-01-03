@@ -183,7 +183,7 @@ The Loom API for WebSockets ("The LAW") defines a protocol for establishing conn
 ```json
 {
   "msesage_id": 1,
-  "action": "add_presection":
+  "action": "add_presection",
   "title": "Introduction",
   "to_parent": "zyx987"
 }
@@ -205,7 +205,7 @@ The Loom API for WebSockets ("The LAW") defines a protocol for establishing conn
 ```json
 {
   "msesage_id": 1,
-  "action": "add_subsection":
+  "action": "add_subsection",
   "title": "Part 1",
   "to_parent": "zyx987"
 }
@@ -227,7 +227,7 @@ The Loom API for WebSockets ("The LAW") defines a protocol for establishing conn
 ```json
 {
   "msesage_id": 1,
-  "action": "add_postsection":
+  "action": "add_postsection",
   "title": "Afterword",
   "to_parent": "zyx987"
 }
