@@ -2,7 +2,7 @@
 |-------------------|------|------------|
 | `_id`             | ObjectID | a unique ID of the user |
 | `username`        | string | the username of the user |
-| `password`        | ???  | the salted hash of user's password |
+| `password_hash`        | string  | the hash of the user's password |
 | `name`            | string | the name of the user |
 | `email`           | string | the email address of the user |
 | `stories`         | list[ObjectID] | the IDs of stories the user has access to |
