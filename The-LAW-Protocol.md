@@ -257,46 +257,46 @@ The Loom API for WebSockets ("The LAW") defines a protocol for establishing conn
   "hierarchy": {
     "title": "Jurassic Park",
     "section_id": "zyx987",
-    "pre_sections": [
+    "preceding_subsections": [
       {
         "title": "Introduction",
         "section_id": "abc123",
-        "pre_sections": [],
-        "sections": [],
-        "post_sections": []
+        "preceding_subsections": [],
+        "inner_subsections": [],
+        "succeeding_subsections": []
       }
     ],
-    "sections": [
+    "inner_subsections": [
       {
         "title": "Part 1",
         "section_id": "bcd765",
-        "pre_sections": [],
-        "sections": [
+        "preceding_subsections": [],
+        "inner_subsections": [
           {
             "title": "Chapter 1",
             "section_id": "cba321",
-            "pre_sections": [],
-            "sections": [],
-            "post_sections": []
+            "preceding_subsections": [],
+            "inner_subsections": [],
+            "succeeding_subsections": []
           },
           {
             "title": "Chapter 2",
             "section_id": "def456",
-            "pre_sections": [],
-            "sections": [],
-            "post_sections": []
+            "preceding_subsections": [],
+            "inner_subsections": [],
+            "succeeding_subsections": []
           }
         ],
-        "post_sections": []
+        "succeeding_subsections": []
       }
     ],
-    "post_sections": [
+    "succeeding_subsections": [
       {
         "title": "Afterword",
         "section_id": "ccbbaa332211",
-        "pre_sections": [],
-        "sections": [],
-        "post_sections": []
+        "preceding_subsections": [],
+        "inner_subsections": [],
+        "succeeding_subsections": []
       }
     ]
   }
