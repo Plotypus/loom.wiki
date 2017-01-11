@@ -432,7 +432,6 @@ The Loom API for WebSockets ("The LAW") defines a protocol for establishing conn
 {
   "reply_to_id": 1,
   "wiki_title": "Jurassic Park Wiki",
-  "access_level": "owner",
   "segment_id": "efg456",
   "users": [
     {
