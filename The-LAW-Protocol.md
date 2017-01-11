@@ -8,9 +8,9 @@ The Loom API for WebSockets ("The LAW") defines a protocol for establishing conn
 | [`get_user_stories`](#get_user_stories) |
 | [`get_user_wikis`](#get_user_wikis) |
 | [`create_story`](#create_story) |
-| [`add_presection`](#add_presection) |
-| [`add_subsection`](#add_subsection) |
-| [`add_postsection`](#add_postsection) |
+| [`add_preceding_subsection`](#add_preceding_subsection) |
+| [`add_inner_subsection`](#add_inner_subsection) |
+| [`add_succeeding_subsection`](#add_succeeding_subsection) |
 | [`get_story_information`](#get_story_information) |
 | [`get_section_hierarchy`](#get_section_hierarchy) |
 | [`get_section_content`](#get_section_content) |
@@ -140,14 +140,14 @@ The Loom API for WebSockets ("The LAW") defines a protocol for establishing conn
 }
 ```
 
-#### add_presection
+#### add_preceding_subsection
 
 **Request**:
 
 ```json
 {
   "msesage_id": 1,
-  "action": "add_presection",
+  "action": "add_preceding_subsection",
   "title": "Introduction",
   "to_parent": "zyx987"
 }
@@ -162,14 +162,14 @@ The Loom API for WebSockets ("The LAW") defines a protocol for establishing conn
 }
 ```
 
-#### add_subsection
+#### add_inner_subsection
 
 **Request**:
 
 ```json
 {
   "msesage_id": 1,
-  "action": "add_subsection",
+  "action": "add_inner_subsection",
   "title": "Part 1",
   "to_parent": "zyx987"
 }
@@ -184,14 +184,14 @@ The Loom API for WebSockets ("The LAW") defines a protocol for establishing conn
 }
 ```
 
-#### add_postsection
+#### add_succeeding_subsection
 
 **Request**:
 
 ```json
 {
   "msesage_id": 1,
-  "action": "add_postsection",
+  "action": "add_succeeding_subsection",
   "title": "Afterword",
   "to_parent": "zyx987"
 }
