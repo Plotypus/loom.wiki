@@ -224,7 +224,6 @@ The Loom API for WebSockets ("The LAW") defines a protocol for establishing conn
 {
   "reply_to_id": 1,
   "story_title": "Jurassic Park",
-  "access_level": "owner",
   "section_id": "zyx987",
   "wiki_id": "abcde",
   "users": [
@@ -359,7 +358,6 @@ The Loom API for WebSockets ("The LAW") defines a protocol for establishing conn
 {
   "reply_to_id": 1,
   "wiki_title": "Jurassic Park Wiki",
-  "access_level": "owner",
   "segment_id": "efg456",
   "users": [
     {
