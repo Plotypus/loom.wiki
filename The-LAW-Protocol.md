@@ -7,7 +7,6 @@ The Loom API for WebSockets ("The LAW") defines a protocol for establishing conn
 | [`get_user_preferences`](#get_user_preferences) |
 | [`get_user_stories`](#get_user_stories) |
 | [`get_user_wikis`](#get_user_wikis) |
-| [`get_user_stories_and_wikis`](#get_user_stories_and_wikis) |
 | [`create_story`](#create_story) |
 | [`add_presection`](#add_presection) |
 | [`add_subsection`](#add_subsection) |
@@ -95,44 +94,6 @@ The Loom API for WebSockets ("The LAW") defines a protocol for establishing conn
 ```json
 {
   "reply_to_id": 1,
-  "wikis": [
-    {
-      "wiki_id": "abcde",
-      "title": "Jurassic Park Wiki",
-      "access_level": "owner"
-    }
-  ]
-}
-```
-
-#### get_user_stories_and_wikis
-
-**Request**:
-
-```json
-{
-  "message_id": 1,
-  "action": "get_user_stories_and_wikis"
-}
-```
-
-**Response**:
-
-```json
-{
-  "reply_to_id": 1,
-  "stories": [
-    {
-      "story_id": "12345",
-      "title": "Jurassic Park",
-      "access_level": "owner"
-    },
-    {
-      "story_id": "54321",
-      "title": "The Hitchhiker's Guide to the Galaxy",
-      "access_level": "collaborator"
-    }
-  ],
   "wikis": [
     {
       "wiki_id": "abcde",
