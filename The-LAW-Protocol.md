@@ -9,10 +9,10 @@ The Loom API for WebSockets ("The LAW") defines a protocol for establishing conn
 | [`get_user_wikis`](#get_user_wikis) |
 | [`create_story`](#create_story) |
 | [`add_preceding_subsection_at_index`](#add_preceding_subsection_at_index) |
-| [`add_inner_subsection_at_index`](#add_inner_subsection_at_index) |
-| [`add_succeeding_subsection_at_index`](#add_succeeding_subsection_at_index) |
 | [`append_preceding_subsection`](#append_preceding_subsection) |
+| [`add_inner_subsection_at_index`](#add_inner_subsection_at_index) |
 | [`append_inner_subsection`](#append_inner_subsection) |
+| [`add_succeeding_subsection_at_index`](#add_succeeding_subsection_at_index) |
 | [`append_succeeding_subsection`](#append_succeeding_subsection) |
 | [`add_paragraph_at_index_in_section`](#add_paragraph_at_index_in_section) |
 | [`append_paragraph_in_section`](#append_paragraph_in_section) |
