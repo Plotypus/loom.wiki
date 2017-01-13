@@ -11,7 +11,8 @@ The Loom API for WebSockets ("The LAW") defines a protocol for establishing conn
 | [`add_preceding_subsection`](#add_preceding_subsection) |
 | [`add_inner_subsection`](#add_inner_subsection) |
 | [`add_succeeding_subsection`](#add_succeeding_subsection) |
-| [`add_paragraph_at_index`](#add_paragraph_at_index) |
+| [`add_paragraph_at_index_in_section`](#add_paragraph_at_index_in_section) |
+| [`append_paragraph_in_section`](#append_paragraph_in_section) |
 | [`get_story_information`](#get_story_information) |
 | [`get_section_hierarchy`](#get_section_hierarchy) |
 | [`get_section_content`](#get_section_content) |
@@ -207,24 +208,50 @@ The Loom API for WebSockets ("The LAW") defines a protocol for establishing conn
 }
 ```
 
-#### add_paragraph_at_index
+#### add_paragraph_at_index_in_section
 
 **Request**
 
 ```json
 {
   "message_id": 1,
-  "action": "add_paragraph_at_index",
+  "action": "add_paragraph_at_index_in_section",
+  "section_id": "abc123",
   "index": 3,
-  "text": "The green ranger ..."
+  "text": "The dinosaurs roamed the land ..."
 }
 ```
 
 **Response**
+
 Note: This will change.
+
 ```json
 {
-  "reply_to_id": 1,
+  "reply_to_id": 1
+}
+```
+
+#### append_paragraph_in_section
+
+**Request**
+
+```json
+{
+  "message_id": 1,
+  "action": "append_paragraph_in_section",
+  "section_id": "abc123",
+  "text": "The dinosaurs still roamed the land ..."
+}
+```
+
+**Response**
+
+Note: This will change.
+
+```json
+{
+  "reply_to_id": 1
 }
 ```
 
