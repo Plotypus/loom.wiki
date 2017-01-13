@@ -18,12 +18,14 @@ The Loom API for WebSockets ("The LAW") defines a protocol for establishing conn
 | [`append_paragraph_in_section`](#append_paragraph_in_section) |
 | [`edit_paragraph_in_section`](#edit_paragraph_in_section) |
 | [`get_story_information`](#get_story_information) |
+| [`get_story_hierarchy`](#get_story_hierarchy) |
 | [`get_section_hierarchy`](#get_section_hierarchy) |
 | [`get_section_content`](#get_section_content) |
 | [`create_wiki`](#create_wiki) |
 | [`add_segment`](#add_segment) |
 | [`add_page`](#add_page) |
 | [`get_wiki_information`](#get_wiki_information) |
+| [`get_wiki_hierarchy`](#get_wiki_hierarchy) |
 | [`get_wiki_segment_hierarchy`](#get_wiki_segment_hierarchy) |
 | [`get_wiki_page`](#get_wiki_page) |
 
@@ -386,6 +388,72 @@ Note: This will change.
 }
 ```
 
+#### get_story_hierarchy
+
+**Request**:
+
+```json
+{
+  "message_id": 1,
+  "action": "get_story_hierarchy",
+  "section_id": "12345"
+}
+```
+
+**Response**:
+
+```json
+{
+  "reply_to_id": 1,
+  "hierarchy": {
+    "title": "Jurassic Park",
+    "section_id": "zyx987",
+    "preceding_subsections": [
+      {
+        "title": "Introduction",
+        "section_id": "abc123",
+        "preceding_subsections": [],
+        "inner_subsections": [],
+        "succeeding_subsections": []
+      }
+    ],
+    "inner_subsections": [
+      {
+        "title": "Part 1",
+        "section_id": "bcd765",
+        "preceding_subsections": [],
+        "inner_subsections": [
+          {
+            "title": "Chapter 1",
+            "section_id": "cba321",
+            "preceding_subsections": [],
+            "inner_subsections": [],
+            "succeeding_subsections": []
+          },
+          {
+            "title": "Chapter 2",
+            "section_id": "def456",
+            "preceding_subsections": [],
+            "inner_subsections": [],
+            "succeeding_subsections": []
+          }
+        ],
+        "succeeding_subsections": []
+      }
+    ],
+    "succeeding_subsections": [
+      {
+        "title": "Afterword",
+        "section_id": "ccbbaa332211",
+        "preceding_subsections": [],
+        "inner_subsections": [],
+        "succeeding_subsections": []
+      }
+    ]
+  }
+}
+```
+
 #### get_section_hierarchy
 
 **Request**:
@@ -587,6 +655,48 @@ Note: This will change.
     }
   ],
   "summary": "The wiki for the novel Jurassic Park."
+}
+```
+
+#### get_wiki_hierarchy
+
+**Request**
+
+```json
+{
+  "message_id": 1,
+  "action": "get_wiki_hierarchy",
+  "wiki_id": "abcde"
+}
+```
+
+**Response**:
+
+```json
+{
+  "reply_to_id": 1,
+  "hierarchy": {
+    "title": "Jurassic Park Wiki",
+    "segment_id": "efg456",
+    "segments": [
+      {
+        "title": "Location",
+        "segment_id": "hji136",
+        "segments": [],
+        "pages": [
+          {
+            "title": "Costa Rica",
+            "page_id": "123454321"
+          },
+          {
+            "title": "Jurassic Park",
+            "page_id": "543212345"
+          }
+        ]
+      }
+    ],
+    "pages": []
+  }
 }
 ```
 
