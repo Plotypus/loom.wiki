@@ -11,6 +11,7 @@ The Loom API for WebSockets ("The LAW") defines a protocol for establishing conn
 | [`add_preceding_subsection`](#add_preceding_subsection) |
 | [`add_inner_subsection`](#add_inner_subsection) |
 | [`add_succeeding_subsection`](#add_succeeding_subsection) |
+| [`add_paragraph_at_index`](#add_paragraph_at_index) |
 | [`get_story_information`](#get_story_information) |
 | [`get_section_hierarchy`](#get_section_hierarchy) |
 | [`get_section_content`](#get_section_content) |
@@ -206,6 +207,27 @@ The Loom API for WebSockets ("The LAW") defines a protocol for establishing conn
 }
 ```
 
+#### add_paragraph_at_index
+
+**Request**
+
+```json
+{
+  "message_id": 1,
+  "action": "add_paragraph_at_index",
+  "index": 3,
+  "text": "The green ranger ..."
+}
+```
+
+**Response**
+Note: This will change.
+```json
+{
+  "reply_to_id": 1,
+}
+```
+
 #### get_story_information
 
 **Request**:
@@ -322,15 +344,12 @@ The Loom API for WebSockets ("The LAW") defines a protocol for establishing conn
   "reply_to_id": 1,
   "content": [
     {
-      "paragraph_id": "lmnop123",
        "text": "Once upon a time, there lived a big dinosaur."
     },
     {
-      "paragraph_id": "lmnop456",
       "text": "The dinosaur was sad."
     },
     {
-      "paragraph_id": "lmnop789",
       "text": "The end."
     }
   ]
@@ -511,11 +530,9 @@ The Loom API for WebSockets ("The LAW") defines a protocol for establishing conn
       "title": "Description",
       "content": [
         {
-          "paragraph_id": "qrst0987",
           "text": "Costa Rica is a beautiful country."
         },
         {
-          "paragraph_id": "qrst7890",
           "text": "Or at least... it was."
         }
       ]
