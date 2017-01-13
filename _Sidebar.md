@@ -9,7 +9,4 @@
     * [Segment](Segment)
     * [Page](Page)
     * [Heading](Heading)
-  * Content
-    * [Content](Content)
-    * [Paragraph](Paragraph)
 * [LAW Protocol](The-LAW-Protocol)
