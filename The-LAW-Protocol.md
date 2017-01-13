@@ -8,9 +8,12 @@ The Loom API for WebSockets ("The LAW") defines a protocol for establishing conn
 | [`get_user_stories`](#get_user_stories) |
 | [`get_user_wikis`](#get_user_wikis) |
 | [`create_story`](#create_story) |
-| [`add_preceding_subsection`](#add_preceding_subsection) |
-| [`add_inner_subsection`](#add_inner_subsection) |
-| [`add_succeeding_subsection`](#add_succeeding_subsection) |
+| [`add_preceding_subsection_at_index`](#add_preceding_subsection_at_index) |
+| [`add_inner_subsection_at_index`](#add_inner_subsection_at_index) |
+| [`add_succeeding_subsection_at_index`](#add_succeeding_subsection_at_index) |
+| [`append_preceding_subsection`](#append_preceding_subsection) |
+| [`append_inner_subsection`](#append_inner_subsection) |
+| [`append_succeeding_subsection`](#append_succeeding_subsection) |
 | [`add_paragraph_at_index_in_section`](#add_paragraph_at_index_in_section) |
 | [`append_paragraph_in_section`](#append_paragraph_in_section) |
 | [`get_story_information`](#get_story_information) |
@@ -142,16 +145,17 @@ The Loom API for WebSockets ("The LAW") defines a protocol for establishing conn
 }
 ```
 
-#### add_preceding_subsection
+#### add_preceding_subsection_at_index
 
 **Request**:
 
 ```json
 {
   "msesage_id": 1,
-  "action": "add_preceding_subsection",
+  "action": "add_preceding_subsection_at_index",
   "title": "Introduction",
-  "to_parent": "zyx987"
+  "to_parent": "zyx987",
+  "index": 0
 }
 ```
 
@@ -164,16 +168,39 @@ The Loom API for WebSockets ("The LAW") defines a protocol for establishing conn
 }
 ```
 
-#### add_inner_subsection
+#### append_preceding_subsection
 
 **Request**:
 
 ```json
 {
   "msesage_id": 1,
-  "action": "add_inner_subsection",
+  "action": "append_preceding_subsection",
+  "title": "Introduction",
+  "to_parent": "zyx987",
+}
+```
+
+**Response**:
+
+```json
+{
+  "reply_to_id": 1,
+  "section_id": "abc123"
+}
+```
+
+#### add_inner_subsection_at_index
+
+**Request**:
+
+```json
+{
+  "msesage_id": 1,
+  "action": "add_inner_subsection_at_index",
   "title": "Part 1",
-  "to_parent": "zyx987"
+  "to_parent": "zyx987",
+  "index": 0
 }
 ```
 
@@ -186,16 +213,39 @@ The Loom API for WebSockets ("The LAW") defines a protocol for establishing conn
 }
 ```
 
-#### add_succeeding_subsection
+#### append_inner_subsection
 
 **Request**:
 
 ```json
 {
   "msesage_id": 1,
-  "action": "add_succeeding_subsection",
+  "action": "append_inner_subsection",
+  "title": "Part 1",
+  "to_parent": "zyx987",
+}
+```
+
+**Response**:
+
+```json
+{
+  "reply_to_id": 1,
+  "section_id": "abc123"
+}
+```
+
+#### add_succeeding_subsection_at_index
+
+**Request**:
+
+```json
+{
+  "msesage_id": 1,
+  "action": "add_succeeding_subsection_at_index",
   "title": "Afterword",
-  "to_parent": "zyx987"
+  "to_parent": "zyx987",
+  "index": 0
 }
 ```
 
@@ -205,6 +255,28 @@ The Loom API for WebSockets ("The LAW") defines a protocol for establishing conn
 {
   "reply_to_id": 1,
   "section_id": "ccbbaa332211"
+}
+```
+
+#### append_succeeding_subsection
+
+**Request**:
+
+```json
+{
+  "msesage_id": 1,
+  "action": "append_succeeding_subsection",
+  "title": "Afterword",
+  "to_parent": "zyx987",
+}
+```
+
+**Response**:
+
+```json
+{
+  "reply_to_id": 1,
+  "section_id": "abc123"
 }
 ```
 
@@ -242,6 +314,33 @@ Note: This will change.
   "action": "append_paragraph_in_section",
   "section_id": "abc123",
   "text": "The dinosaurs still roamed the land ..."
+}
+```
+
+**Response**
+
+Note: This will change.
+
+```json
+{
+  "reply_to_id": 1
+}
+```
+
+#### edit_paragraph_in_section
+
+**Request**
+
+```json
+{
+  "message_id": 1,
+  "action": "edit_paragraph_in_section",
+  "section_id": "abc123",
+  "paragraph": 0,
+  "update": {
+    "update_type": "replace",
+    "text": "The big dinosaurs roamed the land ..."
+  }
 }
 ```
 
