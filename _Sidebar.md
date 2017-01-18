@@ -8,5 +8,4 @@
     * [Wiki](Wiki)
     * [Segment](Segment)
     * [Page](Page)
-    * [Heading](Heading)
 * [LAW Protocol](The-LAW-Protocol)
