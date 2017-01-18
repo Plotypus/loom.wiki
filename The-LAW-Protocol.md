@@ -28,6 +28,7 @@ The Loom API for WebSockets ("The LAW") defines a protocol for establishing conn
 | [`get_wiki_hierarchy`](#get_wiki_hierarchy) |
 | [`get_wiki_segment_hierarchy`](#get_wiki_segment_hierarchy) |
 | [`get_wiki_page`](#get_wiki_page) |
+| [`create_link`](#create_link) |
 
 ### User Information
 
