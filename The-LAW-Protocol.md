@@ -5,3 +5,6 @@ The Loom API for WebSockets ("The LAW") defines a protocol for establishing conn
 | Protocols |
 |--------|
 | [User Protocol](User Protocol) |
+| [Story Protocol](Story Protocol) |
+| [Wiki Protocol](Wiki Protocol) |
+| [Link Protocol](Link Protocol) |
