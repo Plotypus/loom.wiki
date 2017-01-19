@@ -8,15 +8,11 @@ The Loom API for WebSockets ("The LAW") defines a protocol for establishing conn
 | [`get_user_stories`](#get_user_stories) |
 | [`get_user_wikis`](#get_user_wikis) |
 | [`create_story`](#create_story) |
-| [`add_preceding_subsection_at_index`](#add_preceding_subsection_at_index) |
-| [`append_preceding_subsection`](#append_preceding_subsection) |
-| [`add_inner_subsection_at_index`](#add_inner_subsection_at_index) |
-| [`append_inner_subsection`](#append_inner_subsection) |
-| [`add_succeeding_subsection_at_index`](#add_succeeding_subsection_at_index) |
-| [`append_succeeding_subsection`](#append_succeeding_subsection) |
-| [`add_paragraph_at_index_in_section`](#add_paragraph_at_index_in_section) |
-| [`append_paragraph_in_section`](#append_paragraph_in_section) |
-| [`edit_paragraph_in_section`](#edit_paragraph_in_section) |
+| [`add_preceding_subsection`](#add_preceding_subsection) |
+| [`add_inner_subsection`](#add_inner_subsection) |
+| [`add_succeeding_subsection`](#add_succeeding_subsection) |
+| [`add_paragraph`](#add_paragraph) |
+| [`edit_paragraph`](#edit_paragraph) |
 | [`get_story_information`](#get_story_information) |
 | [`get_story_hierarchy`](#get_story_hierarchy) |
 | [`get_section_hierarchy`](#get_section_hierarchy) |
@@ -24,6 +20,8 @@ The Loom API for WebSockets ("The LAW") defines a protocol for establishing conn
 | [`create_wiki`](#create_wiki) |
 | [`add_segment`](#add_segment) |
 | [`add_page`](#add_page) |
+| [`add_heading`](#add_heading) |
+| [`edit_heading`](#edit_heading) |
 | [`get_wiki_information`](#get_wiki_information) |
 | [`get_wiki_hierarchy`](#get_wiki_hierarchy) |
 | [`get_wiki_segment_hierarchy`](#get_wiki_segment_hierarchy) |
@@ -149,14 +147,16 @@ The Loom API for WebSockets ("The LAW") defines a protocol for establishing conn
 }
 ```
 
-#### add_preceding_subsection_at_index
+#### add_preceding_subsection
 
 **Request**:
+
+Note: `index` field is optional.
 
 ```json
 {
   "msesage_id": 1,
-  "action": "add_preceding_subsection_at_index",
+  "action": "add_preceding_subsection",
   "title": "Introduction",
   "to_parent": "zyx987",
   "index": 0
@@ -172,36 +172,16 @@ The Loom API for WebSockets ("The LAW") defines a protocol for establishing conn
 }
 ```
 
-#### append_preceding_subsection
+#### add_inner_subsection
 
 **Request**:
+
+Note: `index` field is optional.
 
 ```json
 {
   "msesage_id": 1,
-  "action": "append_preceding_subsection",
-  "title": "Introduction",
-  "to_parent": "zyx987",
-}
-```
-
-**Response**:
-
-```json
-{
-  "reply_to_id": 1,
-  "section_id": "abc123"
-}
-```
-
-#### add_inner_subsection_at_index
-
-**Request**:
-
-```json
-{
-  "msesage_id": 1,
-  "action": "add_inner_subsection_at_index",
+  "action": "add_inner_subsection",
   "title": "Part 1",
   "to_parent": "zyx987",
   "index": 0
@@ -217,36 +197,16 @@ The Loom API for WebSockets ("The LAW") defines a protocol for establishing conn
 }
 ```
 
-#### append_inner_subsection
+#### add_succeeding_subsection
 
 **Request**:
+
+Note: `index` field is optional.
 
 ```json
 {
   "msesage_id": 1,
-  "action": "append_inner_subsection",
-  "title": "Part 1",
-  "to_parent": "zyx987",
-}
-```
-
-**Response**:
-
-```json
-{
-  "reply_to_id": 1,
-  "section_id": "abc123"
-}
-```
-
-#### add_succeeding_subsection_at_index
-
-**Request**:
-
-```json
-{
-  "msesage_id": 1,
-  "action": "add_succeeding_subsection_at_index",
+  "action": "add_succeeding_subsection",
   "title": "Afterword",
   "to_parent": "zyx987",
   "index": 0
@@ -262,39 +222,19 @@ The Loom API for WebSockets ("The LAW") defines a protocol for establishing conn
 }
 ```
 
-#### append_succeeding_subsection
-
-**Request**:
-
-```json
-{
-  "msesage_id": 1,
-  "action": "append_succeeding_subsection",
-  "title": "Afterword",
-  "to_parent": "zyx987",
-}
-```
-
-**Response**:
-
-```json
-{
-  "reply_to_id": 1,
-  "section_id": "abc123"
-}
-```
-
-#### add_paragraph_at_index_in_section
+#### add_paragraph
 
 **Request**
+
+Note: `index` field is optional.
 
 ```json
 {
   "message_id": 1,
-  "action": "add_paragraph_at_index_in_section",
-  "section_id": "abc123",
-  "index": 3,
-  "text": "The dinosaurs roamed the land ..."
+  "action": "add_paragraph",
+  "to_section": "abc123",
+  "text": "The dinosaurs roamed the land ...",
+  "index": 0
 }
 ```
 
@@ -308,43 +248,22 @@ Note: This will change.
 }
 ```
 
-#### append_paragraph_in_section
+#### edit_paragraph
 
 **Request**
+
+Note: `index` field is optional.
 
 ```json
 {
   "message_id": 1,
-  "action": "append_paragraph_in_section",
+  "action": "edit_paragraph",
   "section_id": "abc123",
-  "text": "The dinosaurs still roamed the land ..."
-}
-```
-
-**Response**
-
-Note: This will change.
-
-```json
-{
-  "reply_to_id": 1
-}
-```
-
-#### edit_paragraph_in_section
-
-**Request**
-
-```json
-{
-  "message_id": 1,
-  "action": "edit_paragraph_in_section",
-  "section_id": "abc123",
-  "paragraph": 0,
   "update": {
     "update_type": "replace",
     "text": "The big dinosaurs roamed the land ..."
-  }
+  },
+  "index": 0,
 }
 ```
 
@@ -626,6 +545,59 @@ Note: This will change.
 {
   "reply_to_id": 1,
   "page_id": "123454321"
+}
+```
+
+#### add_heading
+
+**Request**:
+
+Note: `index` field is optional.
+
+```json
+{
+  "message_id": 1,
+  "action": "add_heading",
+  "title": "Background",
+  "page": "123454321",
+  "index": 0
+}
+```
+
+**Response**:
+
+Note: This will change.
+
+```json
+{
+  "reply_to_id": 1
+}
+```
+
+#### edit_heading
+
+**Request**:
+
+```json
+{
+  "message_id": 1,
+  "action": "edit_heading",
+  "page_id": "123454321",
+  "heading_title": "Background",
+  "update": {
+    "update_type": "replace",
+    "text": "Earth was once cold."
+  }
+}
+```
+
+**Response**
+
+Note: This will change.
+
+```json
+{
+  "reply_to_id": 1
 }
 ```
 
