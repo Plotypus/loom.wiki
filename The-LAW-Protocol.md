@@ -19,8 +19,10 @@ The Loom API for WebSockets ("The LAW") defines a protocol for establishing conn
 | [`get_section_content`](#get_section_content) |
 | [`create_wiki`](#create_wiki) |
 | [`add_segment`](#add_segment) |
+| [`add_template_heading`](#add_template_heading) |
 | [`add_page`](#add_page) |
 | [`add_heading`](#add_heading) |
+| [`edit_segment`](#edit_segment) |
 | [`edit_heading`](#edit_heading) |
 | [`get_wiki_information`](#get_wiki_information) |
 | [`get_wiki_hierarchy`](#get_wiki_hierarchy) |
@@ -253,6 +255,7 @@ Note: This will change.
 **Request**
 
 Note: `index` field is optional.
+`update_type`: {"set_text"}
 
 ```json
 {
@@ -260,7 +263,7 @@ Note: `index` field is optional.
   "action": "edit_paragraph",
   "section_id": "abc123",
   "update": {
-    "update_type": "replace",
+    "update_type": "set_text",
     "text": "The big dinosaurs roamed the land ..."
   },
   "index": 0,
@@ -526,6 +529,29 @@ Note: This will change.
 }
 ```
 
+#### add_template_heading
+
+**Request**:
+
+```json
+{
+  "message_id": 1,
+  "action": "add_template_heading",
+  "title": "History",
+  "section_id": "hji136"
+}
+```
+
+**Response**:
+
+Note: This will change.
+
+```json
+{
+  "reply_to_id": 1
+}
+```
+
 #### add_page
 
 **Request**:
@@ -574,9 +600,39 @@ Note: This will change.
 }
 ```
 
+#### edit_segment
+
+**Request**:
+
+`update_type`: {"set_title"}
+
+```json
+{
+  "message_id": 1,
+  "action": "edit_segment",
+  "segment_id": "hjj136",
+  "update": {
+    "update_type": "set_title",
+    "title": "New segment title"
+  }
+}
+```
+
+**Response**
+
+Note: This will change.
+
+```json
+{
+  "reply_to_id": 1
+}
+```
+
 #### edit_heading
 
 **Request**:
+
+`update_type`: {"set_title" | "set_text"}
 
 ```json
 {
@@ -585,7 +641,7 @@ Note: This will change.
   "page_id": "123454321",
   "heading_title": "Background",
   "update": {
-    "update_type": "replace",
+    "update_type": "set_text",
     "text": "Earth was once cold."
   }
 }
