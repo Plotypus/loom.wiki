@@ -1,0 +1,375 @@
+## Reference
+
+| Action |
+|--------|
+| [`create_story`](#create_story) |
+| [`add_preceding_subsection`](#add_preceding_subsection) |
+| [`add_inner_subsection`](#add_inner_subsection) |
+| [`add_succeeding_subsection`](#add_succeeding_subsection) |
+| [`add_paragraph`](#add_paragraph) |
+| [`edit_paragraph`](#edit_paragraph) |
+| [`get_story_information`](#get_story_information) |
+| [`get_story_hierarchy`](#get_story_hierarchy) |
+| [`get_section_hierarchy`](#get_section_hierarchy) |
+| [`get_section_content`](#get_section_content) |
+
+### Stories
+
+#### create_story
+
+**Request**:
+
+```json
+{
+  "message_id": 1,
+  "action": "create_story",
+  "title": "Jurassic Park",
+  "wiki_id": "abcde",
+  "summary": "A cautionary tale about genetic engineering, Jurassic Park presents the collapse of an amusement park showcasing genetically recreated dinosaurs to illustrate the mathematical concept of chaos theory and its real world implications."
+}
+```
+
+**Response**:
+
+```json
+{
+  "reply_to_id": 1,
+  "story_title": "Jurassic Park",
+  "access_level": "owner",
+  "section_id": "zyx987",
+  "wiki_id": "abcde",
+  "users": [
+    {
+      "user_id": "a1b2c3",
+      "name": "Michael Crichton",
+      "access_level": "owner"
+    }
+  ],
+  "summary": "A cautionary tale about genetic engineering, Jurassic Park presents the collapse of an amusement park showcasing genetically recreated dinosaurs to illustrate the mathematical concept of chaos theory and its real world implications."
+}
+```
+
+#### add_preceding_subsection
+
+**Request**:
+
+Note: `index` field is optional.
+
+```json
+{
+  "msesage_id": 1,
+  "action": "add_preceding_subsection",
+  "title": "Introduction",
+  "parent_id": "zyx987",
+  "index": 0
+}
+```
+
+**Response**:
+
+```json
+{
+  "reply_to_id": 1,
+  "section_id": "abc123"
+}
+```
+
+#### add_inner_subsection
+
+**Request**:
+
+Note: `index` field is optional.
+
+```json
+{
+  "msesage_id": 1,
+  "action": "add_inner_subsection",
+  "title": "Part 1",
+  "parent_id": "zyx987",
+  "index": 0
+}
+```
+
+**Response**:
+
+```json
+{
+  "reply_to_id": 1,
+  "section_id": "bcd765"
+}
+```
+
+#### add_succeeding_subsection
+
+**Request**:
+
+Note: `index` field is optional.
+
+```json
+{
+  "msesage_id": 1,
+  "action": "add_succeeding_subsection",
+  "title": "Afterword",
+  "parent_id": "zyx987",
+  "index": 0
+}
+```
+
+**Response**:
+
+```json
+{
+  "reply_to_id": 1,
+  "section_id": "ccbbaa332211"
+}
+```
+
+#### add_paragraph
+
+**Request**
+
+Note: `index` field is optional.
+
+```json
+{
+  "message_id": 1,
+  "action": "add_paragraph",
+  "section_id": "abc123",
+  "text": "The dinosaurs roamed the land ...",
+  "index": 0
+}
+```
+
+**Response**
+
+Note: This will change.
+
+```json
+{
+  "reply_to_id": 1
+}
+```
+
+#### edit_paragraph
+
+**Request**
+
+Note: `index` field is optional.
+`update_type`: {"set_text"}
+
+```json
+{
+  "message_id": 1,
+  "action": "edit_paragraph",
+  "section_id": "abc123",
+  "update": {
+    "update_type": "set_text",
+    "text": "The big dinosaurs roamed the land ..."
+  },
+  "index": 0,
+}
+```
+
+**Response**
+
+Note: This will change.
+
+```json
+{
+  "reply_to_id": 1
+}
+```
+
+#### get_story_information
+
+**Request**:
+
+```json
+{
+  "message_id": 1,
+  "action": "get_story_information",
+  "story_id": "12345"
+}
+```
+
+**Response**:
+
+```json
+{
+  "reply_to_id": 1,
+  "story_title": "Jurassic Park",
+  "section_id": "zyx987",
+  "wiki_id": "abcde",
+  "users": [
+    {
+      "user_id": "a1b2c3",
+      "name": "Michael Crichton",
+      "access_level": "owner"
+    }
+  ],
+  "summary": "A cautionary tale about genetic engineering, Jurassic Park presents the collapse of an amusement park showcasing genetically recreated dinosaurs to illustrate the mathematical concept of chaos theory and its real world implications."
+}
+```
+
+#### get_story_hierarchy
+
+**Request**:
+
+```json
+{
+  "message_id": 1,
+  "action": "get_story_hierarchy",
+  "story_id": "12345"
+}
+```
+
+**Response**:
+
+```json
+{
+  "reply_to_id": 1,
+  "hierarchy": {
+    "title": "Jurassic Park",
+    "section_id": "zyx987",
+    "preceding_subsections": [
+      {
+        "title": "Introduction",
+        "section_id": "abc123",
+        "preceding_subsections": [],
+        "inner_subsections": [],
+        "succeeding_subsections": []
+      }
+    ],
+    "inner_subsections": [
+      {
+        "title": "Part 1",
+        "section_id": "bcd765",
+        "preceding_subsections": [],
+        "inner_subsections": [
+          {
+            "title": "Chapter 1",
+            "section_id": "cba321",
+            "preceding_subsections": [],
+            "inner_subsections": [],
+            "succeeding_subsections": []
+          },
+          {
+            "title": "Chapter 2",
+            "section_id": "def456",
+            "preceding_subsections": [],
+            "inner_subsections": [],
+            "succeeding_subsections": []
+          }
+        ],
+        "succeeding_subsections": []
+      }
+    ],
+    "succeeding_subsections": [
+      {
+        "title": "Afterword",
+        "section_id": "ccbbaa332211",
+        "preceding_subsections": [],
+        "inner_subsections": [],
+        "succeeding_subsections": []
+      }
+    ]
+  }
+}
+```
+
+#### get_section_hierarchy
+
+**Request**:
+
+```json
+{
+  "message_id": 1,
+  "action": "get_section_hierarchy",
+  "section_id": "zyx987"
+}
+```
+
+**Response**:
+
+```json
+{
+  "reply_to_id": 1,
+  "hierarchy": {
+    "title": "Jurassic Park",
+    "section_id": "zyx987",
+    "preceding_subsections": [
+      {
+        "title": "Introduction",
+        "section_id": "abc123",
+        "preceding_subsections": [],
+        "inner_subsections": [],
+        "succeeding_subsections": []
+      }
+    ],
+    "inner_subsections": [
+      {
+        "title": "Part 1",
+        "section_id": "bcd765",
+        "preceding_subsections": [],
+        "inner_subsections": [
+          {
+            "title": "Chapter 1",
+            "section_id": "cba321",
+            "preceding_subsections": [],
+            "inner_subsections": [],
+            "succeeding_subsections": []
+          },
+          {
+            "title": "Chapter 2",
+            "section_id": "def456",
+            "preceding_subsections": [],
+            "inner_subsections": [],
+            "succeeding_subsections": []
+          }
+        ],
+        "succeeding_subsections": []
+      }
+    ],
+    "succeeding_subsections": [
+      {
+        "title": "Afterword",
+        "section_id": "ccbbaa332211",
+        "preceding_subsections": [],
+        "inner_subsections": [],
+        "succeeding_subsections": []
+      }
+    ]
+  }
+}
+```
+
+#### get_section_content
+
+**Request**:
+
+```json
+{
+  "message_id": 1,
+  "action": "get_section_text",
+  "section_id": "cba321"
+}
+```
+
+**Response**:
+
+```json
+{
+  "reply_to_id": 1,
+  "content": [
+    {
+       "text": "Once upon a time, there lived a big dinosaur."
+    },
+    {
+      "text": "The dinosaur was sad."
+    },
+    {
+      "text": "The end."
+    }
+  ]
+}
+```
