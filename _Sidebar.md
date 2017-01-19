@@ -1,5 +1,5 @@
 * [Home](Home)
-* [Data Model](Data-Model)
+* [Data Model](Data Model)
   * [User](User)
   * Stories
     * [Story](Story)
@@ -10,7 +10,7 @@
     * [Page](Page)
   * Links
     * (Unimplemented)
-* [LAW Protocol](The-LAW-Protocol)
+* [LAW Protocol](The LAW Protocol)
   * [User Protocol](User Protocol)
   * [Story Protocol](Story Protocol)
   * [Wiki Protocol](Wiki Protocol)
