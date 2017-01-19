@@ -154,7 +154,6 @@ Note: This will change.
 
 **Request**
 
-Note: `index` field is optional.
 `update_type`: {"set_text"}
 
 ```json
