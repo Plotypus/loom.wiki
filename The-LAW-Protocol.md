@@ -23,6 +23,7 @@ The Loom API for WebSockets ("The LAW") defines a protocol for establishing conn
 | [`add_page`](#add_page) |
 | [`add_heading`](#add_heading) |
 | [`edit_segment`](#edit_segment) |
+| [`edit_page`](#edit_page) |
 | [`edit_heading`](#edit_heading) |
 | [`get_wiki_information`](#get_wiki_information) |
 | [`get_wiki_hierarchy`](#get_wiki_hierarchy) |
@@ -614,6 +615,34 @@ Note: This will change.
   "update": {
     "update_type": "set_title",
     "title": "New segment title"
+  }
+}
+```
+
+**Response**
+
+Note: This will change.
+
+```json
+{
+  "reply_to_id": 1
+}
+```
+
+#### edit_page
+
+**Request**:
+
+`update_type`: {"set_title"}
+
+```json
+{
+  "message_id": 1,
+  "action": "edit_page",
+  "page_id": "123454321",
+  "update": {
+    "update_type": "set_title",
+    "title": "Isla Nublar"
   }
 }
 ```
