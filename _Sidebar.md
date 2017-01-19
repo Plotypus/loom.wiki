@@ -1,4 +1,5 @@
 * [Home](Home)
+* [Routes](Routes)
 * [Data Model](Data Model)
   * [User](User)
   * Stories
