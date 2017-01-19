@@ -158,7 +158,7 @@ Note: `index` field is optional.
   "msesage_id": 1,
   "action": "add_preceding_subsection",
   "title": "Introduction",
-  "to_parent": "zyx987",
+  "parent_id": "zyx987",
   "index": 0
 }
 ```
@@ -183,7 +183,7 @@ Note: `index` field is optional.
   "msesage_id": 1,
   "action": "add_inner_subsection",
   "title": "Part 1",
-  "to_parent": "zyx987",
+  "parent_id": "zyx987",
   "index": 0
 }
 ```
@@ -208,7 +208,7 @@ Note: `index` field is optional.
   "msesage_id": 1,
   "action": "add_succeeding_subsection",
   "title": "Afterword",
-  "to_parent": "zyx987",
+  "parent_id": "zyx987",
   "index": 0
 }
 ```
@@ -232,7 +232,7 @@ Note: `index` field is optional.
 {
   "message_id": 1,
   "action": "add_paragraph",
-  "to_section": "abc123",
+  "section_id": "abc123",
   "text": "The dinosaurs roamed the land ...",
   "index": 0
 }
@@ -316,7 +316,7 @@ Note: This will change.
 {
   "message_id": 1,
   "action": "get_story_hierarchy",
-  "section_id": "12345"
+  "story_id": "12345"
 }
 ```
 
@@ -513,7 +513,7 @@ Note: This will change.
   "message_id": 1,
   "action": "add_segment",
   "title": "Location",
-  "to_parent": "efg456"
+  "parent_id": "efg456"
 }
 ```
 
@@ -535,7 +535,7 @@ Note: This will change.
   "message_id": 1,
   "action": "add_page",
   "title": "Costa Rica",
-  "to_parent": "hji136"
+  "parent_id": "hji136"
 }
 ```
 
@@ -559,7 +559,7 @@ Note: `index` field is optional.
   "message_id": 1,
   "action": "add_heading",
   "title": "Background",
-  "page": "123454321",
+  "page_id": "123454321",
   "index": 0
 }
 ```
