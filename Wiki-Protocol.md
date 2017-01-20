@@ -363,14 +363,7 @@ Note: This will change.
   "headings": [
     {
       "title": "Description",
-      "content": [
-        {
-          "text": "Costa Rica is a beautiful country."
-        },
-        {
-          "text": "Or at least... it was."
-        }
-      ]
+      "text": "Costa Rica is a beautiful country.\n\nOr at least... it was."
     }
   ]
 }
