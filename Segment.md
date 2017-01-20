@@ -12,4 +12,4 @@ Heading
 | Field             | Type | Description |
 |-------------------|------|-------------|
 | `title`           | string | the title of the heading |
-| `content`         | List[Paragraph] | the list of paragraphs for the content of this heading |
+| `text`            | string | the contents of the heading|
