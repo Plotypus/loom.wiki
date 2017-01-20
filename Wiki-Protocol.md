@@ -79,7 +79,7 @@
   "message_id": 1,
   "action": "add_template_heading",
   "title": "History",
-  "section_id": "hji136"
+  "segment_id": "hji136"
 }
 ```
 
