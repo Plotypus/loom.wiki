@@ -1,27 +1,27 @@
 # Table of Contents
 
-* [Create](Action Create)
-* [Add](Action Add)
-* [Edit](Action Edit)
-* [Get](Action Get)
+* [Create](Action Create) — Instantiate new wikis
+* [Add](Action Add) — Add objects to a wiki
+* [Edit](Action Edit) — Modify objects within a wiki
+* [Get](Action Get) — Retrieve objects from a wiki
 
 # Reference
 
-| Action |
-|--------|
-| [`create_wiki`](#create_wiki) | Create a new wiki from scratch. |
-| [`add_segment`](#add_segment) | Add a new [wiki segment](wiki segment) to the wiki. |
-| [`add_template_heading`](#add_template_heading) | Create a template for a heading in a [segment](wiki segment). |
-| [`add_page`](#add_page) | Create a new page inside a [wiki segment](wiki segment). |
-| [`add_heading`](#add_heading) | Add a specific heading to a [wiki page](wiki page). |
-| [`edit_segment`](#edit_segment) | Modify a [wiki segment](wiki segment). |
-| [`edit_page`](#edit_page) | Modify a [wiki page](wiki page). |
-| [`edit_heading`](#edit_heading) | Modify a heading in a [wiki page](wiki page). |
+| Action | Description |
+|--------|-------------|
+| [`create_wiki`](#create_wiki) | Create a new [wiki](wiki) from scratch. |
+| [`add_segment`](#add_segment) | Add a new [wiki segment](segment) to the wiki. |
+| [`add_template_heading`](#add_template_heading) | Create a template for a heading in a [segment](segment). |
+| [`add_page`](#add_page) | Create a new page inside a [wiki segment](segment). |
+| [`add_heading`](#add_heading) | Add a specific heading to a [wiki page](page). |
+| [`edit_segment`](#edit_segment) | Modify a [wiki segment](segment). |
+| [`edit_page`](#edit_page) | Modify a [wiki page](page). |
+| [`edit_heading`](#edit_heading) | Modify a heading in a [wiki page](page). |
 | [`get_wiki_information`](#get_wiki_information) | Get information about the [wiki](wiki). |
-| [`get_wiki_hierarchy`](#get_wiki_hierarchy) | Get a recursive hierarchy of a wiki. |
-| [`get_wiki_segment_hierarchy`](#get_wiki_segment_hierarchy) | Get a recursive hierarchy from a [wiki segment](wiki segment). |
-| [`get_wiki_segment`](#get_wiki_segment) | Get information about a [wiki segment](wiki segment). |
-| [`get_wiki_page`](#get_wiki_page) | Get information about a [wiki page](wiki page). |
+| [`get_wiki_hierarchy`](#get_wiki_hierarchy) | Get a recursive hierarchy of a [wiki](wiki). |
+| [`get_wiki_segment_hierarchy`](#get_wiki_segment_hierarchy) | Get a recursive hierarchy from a [wiki segment](segment). |
+| [`get_wiki_segment`](#get_wiki_segment) | Get information about a [wiki segment](segment). |
+| [`get_wiki_page`](#get_wiki_page) | Get information about a [wiki page](page). |
 
 # Action: Create
 
