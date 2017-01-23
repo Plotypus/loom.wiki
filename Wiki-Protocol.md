@@ -13,6 +13,7 @@
 | [`get_wiki_information`](#get_wiki_information) |
 | [`get_wiki_hierarchy`](#get_wiki_hierarchy) |
 | [`get_wiki_segment_hierarchy`](#get_wiki_segment_hierarchy) |
+| [`get_wiki_segment`](#get_wiki_segment)
 | [`get_wiki_page`](#get_wiki_page) |
 
 ### Wikis
