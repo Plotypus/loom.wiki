@@ -341,6 +341,48 @@ Note: This will change.
 }
 ```
 
+#### get_wiki_segment
+
+**Request**:
+
+```json
+{
+  "message_id": 1,
+  "action": "get_wiki_segment",
+  "segment_id": "hji136"
+}
+```
+
+**Response**:
+
+```json
+{
+  "reply_to_id": 1,
+  "title": "Character",
+  "segments": [],
+  "pages": [
+    {
+      "title": "Costa Rica",
+      "page_id": "123454321"
+    },
+    {
+      "title": "Jurassic Park",
+      "page_id": "543212345"
+    }
+  ],
+  "template_headings": [
+    {
+      "title": "Description",
+      "text": "",
+    },
+    {
+      "title": "History",
+      "text": "",
+    }
+  ]
+}
+```
+
 #### get_wiki_page
 
 **Request**:
