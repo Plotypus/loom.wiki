@@ -1,9 +1,9 @@
 # Table of Contents
 
-* [Create](#Action-Create) — Instantiate new wikis
-* [Add](#Action-Add) — Add objects to a wiki
-* [Edit](#Action-Edit) — Modify objects within a wiki
-* [Get](#Action-Get) — Retrieve objects from a wiki
+* [Create](#action-create) — Instantiate new wikis
+* [Add](#action-add) — Add objects to a wiki
+* [Edit](#action-edit) — Modify objects within a wiki
+* [Get](#action-get) — Retrieve objects from a wiki
 
 # Reference
 
