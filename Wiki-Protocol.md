@@ -1,26 +1,33 @@
-## Reference
+# Table of Contents
+
+* [Create](Action Create)
+* [Add](Action Add)
+* [Edit](Action Edit)
+* [Get](Action Get)
+
+# Reference
 
 | Action |
 |--------|
-| [`create_wiki`](#create_wiki) |
-| [`add_segment`](#add_segment) |
-| [`add_template_heading`](#add_template_heading) |
-| [`add_page`](#add_page) |
-| [`add_heading`](#add_heading) |
-| [`edit_segment`](#edit_segment) |
-| [`edit_page`](#edit_page) |
-| [`edit_heading`](#edit_heading) |
-| [`get_wiki_information`](#get_wiki_information) |
-| [`get_wiki_hierarchy`](#get_wiki_hierarchy) |
-| [`get_wiki_segment_hierarchy`](#get_wiki_segment_hierarchy) |
-| [`get_wiki_segment`](#get_wiki_segment)
-| [`get_wiki_page`](#get_wiki_page) |
+| [`create_wiki`](#create_wiki) | Create a new wiki from scratch. |
+| [`add_segment`](#add_segment) | Add a new [wiki segment](wiki segment) to the wiki. |
+| [`add_template_heading`](#add_template_heading) | Create a template for a heading in a [segment](wiki segment). |
+| [`add_page`](#add_page) | Create a new page inside a [wiki segment](wiki segment). |
+| [`add_heading`](#add_heading) | Add a specific heading to a [wiki page](wiki page). |
+| [`edit_segment`](#edit_segment) | Modify a [wiki segment](wiki segment). |
+| [`edit_page`](#edit_page) | Modify a [wiki page](wiki page). |
+| [`edit_heading`](#edit_heading) | Modify a heading in a [wiki page](wiki page). |
+| [`get_wiki_information`](#get_wiki_information) | Get information about the [wiki](wiki). |
+| [`get_wiki_hierarchy`](#get_wiki_hierarchy) | Get a recursive hierarchy of a wiki. |
+| [`get_wiki_segment_hierarchy`](#get_wiki_segment_hierarchy) | Get a recursive hierarchy from a [wiki segment](wiki segment). |
+| [`get_wiki_segment`](#get_wiki_segment) | Get information about a [wiki segment](wiki segment). |
+| [`get_wiki_page`](#get_wiki_page) | Get information about a [wiki page](wiki page). |
 
-### Wikis
+# Action: Create
 
-#### create_wiki
+## create_wiki
 
-**Request**:
+### Request
 
 ```json
 {
@@ -31,7 +38,7 @@
 }
 ```
 
-**Response**:
+### Response
 
 ```json
 {
@@ -49,9 +56,11 @@
 }
 ```
 
-#### add_segment
+# Action: Add
 
-**Request**:
+## add_segment
+
+### Request
 
 ```json
 {
@@ -62,7 +71,7 @@
 }
 ```
 
-**Response**:
+### Response
 
 ```json
 {
@@ -71,9 +80,9 @@
 }
 ```
 
-#### add_template_heading
+## add_template_heading
 
-**Request**:
+### Request
 
 ```json
 {
@@ -84,7 +93,7 @@
 }
 ```
 
-**Response**:
+### Response
 
 Note: This will change.
 
@@ -94,9 +103,9 @@ Note: This will change.
 }
 ```
 
-#### add_page
+## add_page
 
-**Request**:
+### Request
 
 ```json
 {
@@ -107,7 +116,7 @@ Note: This will change.
 }
 ```
 
-**Response**:
+### Response
 
 ```json
 {
@@ -116,9 +125,9 @@ Note: This will change.
 }
 ```
 
-#### add_heading
+## add_heading
 
-**Request**:
+### Request
 
 Note: `index` field is optional.
 
@@ -132,7 +141,7 @@ Note: `index` field is optional.
 }
 ```
 
-**Response**:
+### Response
 
 Note: This will change.
 
@@ -142,9 +151,11 @@ Note: This will change.
 }
 ```
 
-#### edit_segment
+# Action: Edit
 
-**Request**:
+## edit_segment
+
+### Request
 
 `update_type`: {"set_title"}
 
@@ -160,7 +171,7 @@ Note: This will change.
 }
 ```
 
-**Response**
+### Response
 
 Note: This will change.
 
@@ -170,9 +181,9 @@ Note: This will change.
 }
 ```
 
-#### edit_page
+## edit_page
 
-**Request**:
+### Request
 
 `update_type`: {"set_title"}
 
@@ -188,7 +199,7 @@ Note: This will change.
 }
 ```
 
-**Response**
+### Response
 
 Note: This will change.
 
@@ -198,9 +209,9 @@ Note: This will change.
 }
 ```
 
-#### edit_heading
+## edit_heading
 
-**Request**:
+### Request
 
 `update_type`: {"set_title" | "set_text"}
 
@@ -217,7 +228,7 @@ Note: This will change.
 }
 ```
 
-**Response**
+### Response
 
 Note: This will change.
 
@@ -227,9 +238,11 @@ Note: This will change.
 }
 ```
 
-#### get_wiki_information
+# Action: Get
 
-**Request**:
+## get_wiki_information
+
+### Request
 
 ```json
 {
@@ -239,7 +252,7 @@ Note: This will change.
 }
 ```
 
-**Response**:
+### Response
 
 ```json
 {
@@ -257,9 +270,9 @@ Note: This will change.
 }
 ```
 
-#### get_wiki_hierarchy
+## get_wiki_hierarchy
 
-**Request**
+### Request
 
 ```json
 {
@@ -269,7 +282,7 @@ Note: This will change.
 }
 ```
 
-**Response**:
+### Response
 
 ```json
 {
@@ -299,9 +312,9 @@ Note: This will change.
 }
 ```
 
-#### get_wiki_segment_hierarchy
+## get_wiki_segment_hierarchy
 
-**Request**:
+### Request
 
 ```json
 {
@@ -311,7 +324,7 @@ Note: This will change.
 }
 ```
 
-**Response**:
+### Response
 
 ```json
 {
@@ -341,9 +354,9 @@ Note: This will change.
 }
 ```
 
-#### get_wiki_segment
+## get_wiki_segment
 
-**Request**:
+### Request
 
 ```json
 {
@@ -353,7 +366,7 @@ Note: This will change.
 }
 ```
 
-**Response**:
+### Response
 
 ```json
 {
@@ -383,9 +396,9 @@ Note: This will change.
 }
 ```
 
-#### get_wiki_page
+## get_wiki_page
 
-**Request**:
+### Request
 
 ```json
 {
@@ -395,7 +408,7 @@ Note: This will change.
 }
 ```
 
-**Response**:
+### Response
 
 ```json
 {
