@@ -15,4 +15,4 @@
   * [User Protocol](User Protocol)
   * [Story Protocol](Story Protocol)
   * [Wiki Protocol](Wiki Protocol)
-  * [Link Protocol](Link Protocol)
+  * [Link Protocol](Link Protocol) (Unimplemented)
