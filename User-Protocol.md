@@ -1,16 +1,20 @@
-## Reference
+# Table of Contents
 
-| Action |
-|--------|
-| [`get_user_preferences`](#get_user_preferences) |
-| [`get_user_stories`](#get_user_stories) |
-| [`get_user_wikis`](#get_user_wikis) |
+* [Get](#action-get) — Get information about a user
 
-### User Information
+# Reference
 
-#### get_user_preferences
+| Action | Description |
+|--------|-------------|
+| [`get_user_preferences`](#get_user_preferences) | Retrieve preferences for the current user |
+| [`get_user_stories`](#get_user_stories) | Retrieve a list of [stories](Story Protocol) for the current user |
+| [`get_user_wikis`](#get_user_wikis) | Retrieve a list of [wikis](Wiki Protocol) for the current user |
 
-**Request**:
+# Action: Get
+
+## get_user_preferences
+
+### Request
 
 ```json
 {
@@ -19,7 +23,7 @@
 }
 ```
 
-**Response**:
+### Response
 
 ```json
 {
@@ -32,9 +36,9 @@
 }
 ```
 
-#### get_user_stories
+## get_user_stories
 
-**Request**:
+### Request
 
 ```json
 {
@@ -43,7 +47,7 @@
 }
 ```
 
-**Response**:
+### Response
 
 ```json
 {
@@ -63,9 +67,9 @@
 }
 ```
 
-#### get_user_wikis
+## get_user_wikis
 
-**Request**:
+### Request
 
 ```json
 {
@@ -74,7 +78,7 @@
 }
 ```
 
-**Response**:
+### Response
 
 ```json
 {
