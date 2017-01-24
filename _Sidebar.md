@@ -1,18 +1,15 @@
-* [Home](Home)
-* [Routes](Routes)
-* [Data Model](Data Model)
-  * [User](User)
-  * Stories
-    * [Story](Story)
-    * [Section](Section)
-  * Wikis
-    * [Wiki](Wiki)
-    * [Segment](Segment)
-    * [Page](Page)
-  * Links
-    * (Unimplemented)
+* [[Home]]
+* [[Routes]]
+* [[Data Model]]
+  * [[User]]
+  * [[Story]]
+    * [[Section]]
+  * [[Wiki]]
+    * [[Segment]]
+    * [[Page]]
+  * [[Link]]
 * [LAW Protocol](The LAW Protocol)
-  * [User Protocol](User Protocol)
-  * [Story Protocol](Story Protocol)
-  * [Wiki Protocol](Wiki Protocol)
-  * [Link Protocol](Link Protocol) (Unimplemented)
+  * [[User Protocol]]
+  * [[Story Protocol]]
+  * [[Wiki Protocol]]
+  * [[Link Protocol]]
