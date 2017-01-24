@@ -8,7 +8,7 @@
 | `succeeding_subsections`   | list[ObjectIDs] | the unique IDs of the subsections inside this section, which must come after all other subsections |
 | `statistics`      | ??? | *not yet implemented* |
 
-Paragraph
+## Paragraph
 
 | Field             | Type | Description |
 |-------------------|------|-------------|
