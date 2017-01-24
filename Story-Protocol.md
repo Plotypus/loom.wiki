@@ -1,23 +1,30 @@
-## Reference
+# Table of Contents
 
-| Action |
-|--------|
-| [`create_story`](#create_story) |
-| [`add_preceding_subsection`](#add_preceding_subsection) |
-| [`add_inner_subsection`](#add_inner_subsection) |
-| [`add_succeeding_subsection`](#add_succeeding_subsection) |
-| [`add_paragraph`](#add_paragraph) |
-| [`edit_paragraph`](#edit_paragraph) |
-| [`get_story_information`](#get_story_information) |
-| [`get_story_hierarchy`](#get_story_hierarchy) |
-| [`get_section_hierarchy`](#get_section_hierarchy) |
-| [`get_section_content`](#get_section_content) |
+* [Create](#action-create) — Create new stories
+* [Add](#action-add) — Add objects to a story
+* [Edit](#action-edit) — Edit objects within a story
+* [Get](#action-get) — Retrieve objects from a story
 
-### Stories
+# Reference
 
-#### create_story
+| Action | Description |
+|--------|-------------|
+| [`create_story`](#create_story) | Create a new [story](story) for the current user. |
+| [`add_preceding_subsection`](#add_preceding_subsection) | Add a [subsection](section) to the front of another section. |
+| [`add_inner_subsection`](#add_inner_subsection) | Add a [subsection](section) to the middle of another section. |
+| [`add_succeeding_subsection`](#add_succeeding_subsection) | Add a [subsection](section) to the end of another section. |
+| [`add_paragraph`](#add_paragraph) | Add a [paragraph](section#paragraph) to an existing [section](section). |
+| [`edit_paragraph`](#edit_paragraph) | Modify an existing [paragraph](section#paragraph). |
+| [`get_story_information`](#get_story_information) | Get information about a [story](story). |
+| [`get_story_hierarchy`](#get_story_hierarchy) | Get a recursive hierarchy of a [story](story). |
+| [`get_section_hierarchy`](#get_section_hierarchy) | Get a recursive hierarchy of a [section](section). |
+| [`get_section_content`](#get_section_content) | Get the content of a [section](section). |
 
-**Request**:
+# Action: Create
+
+## create_story
+
+### Request
 
 ```json
 {
@@ -29,7 +36,7 @@
 }
 ```
 
-**Response**:
+### Response
 
 ```json
 {
@@ -50,9 +57,11 @@
 }
 ```
 
-#### add_preceding_subsection
+# Action: Add
 
-**Request**:
+## add_preceding_subsection
+
+### Request
 
 Note: `index` field is optional.
 
@@ -66,7 +75,7 @@ Note: `index` field is optional.
 }
 ```
 
-**Response**:
+### Response
 
 ```json
 {
@@ -75,9 +84,9 @@ Note: `index` field is optional.
 }
 ```
 
-#### add_inner_subsection
+## add_inner_subsection
 
-**Request**:
+### Request
 
 Note: `index` field is optional.
 
@@ -91,7 +100,7 @@ Note: `index` field is optional.
 }
 ```
 
-**Response**:
+### Response
 
 ```json
 {
@@ -100,9 +109,9 @@ Note: `index` field is optional.
 }
 ```
 
-#### add_succeeding_subsection
+## add_succeeding_subsection
 
-**Request**:
+### Request
 
 Note: `index` field is optional.
 
@@ -116,7 +125,7 @@ Note: `index` field is optional.
 }
 ```
 
-**Response**:
+### Response
 
 ```json
 {
@@ -125,9 +134,9 @@ Note: `index` field is optional.
 }
 ```
 
-#### add_paragraph
+## add_paragraph
 
-**Request**
+### Request
 
 Note: `index` field is optional.
 
@@ -141,7 +150,7 @@ Note: `index` field is optional.
 }
 ```
 
-**Response**
+### Response
 
 Note: This will change.
 
@@ -151,9 +160,11 @@ Note: This will change.
 }
 ```
 
-#### edit_paragraph
+# Action: Edit
 
-**Request**
+## edit_paragraph
+
+### Request
 
 `update_type`: {"set_text"}
 
@@ -170,7 +181,7 @@ Note: This will change.
 }
 ```
 
-**Response**
+### Response
 
 Note: This will change.
 
@@ -180,9 +191,11 @@ Note: This will change.
 }
 ```
 
-#### get_story_information
+# Action: Get
 
-**Request**:
+## get_story_information
+
+### Request
 
 ```json
 {
@@ -192,7 +205,7 @@ Note: This will change.
 }
 ```
 
-**Response**:
+### Response
 
 ```json
 {
@@ -211,9 +224,9 @@ Note: This will change.
 }
 ```
 
-#### get_story_hierarchy
+## get_story_hierarchy
 
-**Request**:
+### Request
 
 ```json
 {
@@ -223,7 +236,7 @@ Note: This will change.
 }
 ```
 
-**Response**:
+### Response
 
 ```json
 {
@@ -277,9 +290,9 @@ Note: This will change.
 }
 ```
 
-#### get_section_hierarchy
+## get_section_hierarchy
 
-**Request**:
+### Request
 
 ```json
 {
@@ -289,7 +302,7 @@ Note: This will change.
 }
 ```
 
-**Response**:
+### Response
 
 ```json
 {
@@ -343,9 +356,9 @@ Note: This will change.
 }
 ```
 
-#### get_section_content
+## get_section_content
 
-**Request**:
+### Request
 
 ```json
 {
@@ -355,7 +368,7 @@ Note: This will change.
 }
 ```
 
-**Response**:
+### Response
 
 ```json
 {
