@@ -11,4 +11,5 @@ Heading
 | Field             | Type | Description |
 |-------------------|------|-------------|
 | `title`           | string | the title of the heading |
-| `text`            | string | the contents of the heading|
+| `text`            | string | the contents of the heading |
+| `links`           | list[ObjectID] | the IDs of the links in this heading |
