@@ -3,7 +3,7 @@
 | `_id`         | ObjectID | a unique ID of the wiki page |
 | `title`       | string | the title of the wiki page |
 | `headings`    | list[Heading] | the list of headings in this page |
-| `references`  | list[ObjectID] | list of [[Link]] IDs |
+| `references`  | list[ObjectID] | list of [[Link]] IDs of references to this page |
 | `aliases`     | ??? | *not yet implemented* |
 
 Heading
