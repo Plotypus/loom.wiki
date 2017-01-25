@@ -13,4 +13,5 @@
 | Field             | Type | Description |
 |-------------------|------|-------------|
 | `text`            | string | the contents of the paragraph |
+| `links`           | list[ObjectID] | the IDs of the links in this paragraph |
 | `statistics`      | ??? | *not yet implemented* |
