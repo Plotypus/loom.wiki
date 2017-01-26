@@ -429,8 +429,19 @@ Note: This will change.
 {
   "reply_to_id": 1,
   "title": "Costa Rica",
-  "aliases": [],
-  "references": [],
+  "aliases": [
+    {
+        "alias_id": "784539",
+        "name": "rich coast"
+    }
+  ],
+  "references": [
+    {
+        "section_id": "abc123",
+        "paragraph_index": 3,
+        "text": "The rich coast ..."
+    }
+  ],
   "headings": [
     {
       "title": "Description",
