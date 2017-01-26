@@ -8,6 +8,7 @@
     * [[Segment]]
     * [[Page]]
   * [[Link]]
+  * [[Alias]]
 * [LAW Protocol](The LAW Protocol)
   * [[User Protocol]]
   * [[Story Protocol]]
