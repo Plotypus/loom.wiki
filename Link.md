@@ -6,6 +6,7 @@
 | `alias_id` | ObjectID | unique ID of the [[Alias]] | 
 
 Context
+
 | Field                 | Type | Description |
 |-----------------------|------|-------------|
 | `section_id` | ObjectID | unique ID of the section which Link is located in |
