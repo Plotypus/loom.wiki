@@ -438,7 +438,7 @@ Note: This will change.
   "references": [
     {
         "section_id": "abc123",
-        "paragraph_index": 3,
+        "paragraph_key": "abd",
         "text": "The rich coast ..."
     }
   ],
