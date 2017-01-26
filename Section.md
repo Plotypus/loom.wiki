@@ -12,5 +12,6 @@
 
 | Field             | Type | Description |
 |-------------------|------|-------------|
+| `key`             | string | represents order relative to other paragraphs |
 | `text`            | string | the contents of the paragraph |
 | `statistics`      | ??? | *not yet implemented* |
