@@ -309,7 +309,14 @@ Note: This will change.
       }
     ],
     "pages": []
-  }
+  },
+  "link_table": [
+    {
+        "link_id": "lnk75",
+        "name": "John Smith",
+        "page_id": "xyz987"
+    }
+  ]
 }
 ```
 
@@ -351,7 +358,14 @@ Note: This will change.
       }
     ],
     "pages": []
-  }
+  },
+  "link_table": [
+    {
+        "link_id": "lnk75",
+        "name": "John Smith",
+        "page_id": "xyz987"
+    }
+  ]
 }
 ```
 
