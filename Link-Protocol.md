@@ -21,7 +21,7 @@
     "message_id": 1,
     "action": "create_link",
     "section_id": "abc123",
-    "paragraph_index": 3,
+    "paragraph_key": "abd",
     "name": "John Smith",
     "page_id": "xyz987"
 }
