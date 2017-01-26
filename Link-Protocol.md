@@ -33,3 +33,5 @@
     "link_id": "lnk75"
 }
 ```
+
+Note: Front-end has to update their link table
