@@ -146,7 +146,7 @@ Note: `index` field is optional.
   "action": "add_paragraph",
   "section_id": "abc123",
   "text": "The dinosaurs roamed the land ...",
-  "index": 0
+  "succeeding_paragraph_key": "abcdef"
 }
 ```
 
@@ -177,7 +177,7 @@ Note: This will change.
     "update_type": "set_text",
     "text": "The big dinosaurs roamed the land ..."
   },
-  "index": 0,
+  "paragraph_key": "abcdef"
 }
 ```
 
@@ -375,12 +375,15 @@ Note: This will change.
   "reply_to_id": 1,
   "content": [
     {
-       "text": "Once upon a time, there lived a big dinosaur."
+      "paragraph_key": "abc",
+      "text": "Once upon a time, there lived a big dinosaur."
     },
     {
+      "paragraph_key": "abcd",
       "text": "The dinosaur was sad."
     },
     {
+      "paragraph_key": "abd",
       "text": "The end."
     }
   ]
