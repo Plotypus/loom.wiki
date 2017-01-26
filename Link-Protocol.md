@@ -1,12 +1,14 @@
 # Table of Contents
 
 * [Create](#action-create) — Create new links
+* [Edit](#action-edit) — Edit existing aliases
 
 # Reference
 
 | Action | Description |
 |--------|-------------|
 | [`create_link`](#create_link) | Create a new [link](link). |
+| [`edit_alias`](#edit_alias) | Edit an existing [alias](alias). |
 
 # Action: Create
 
@@ -34,4 +36,30 @@
 }
 ```
 
-Note: Front-end has to update their link table
+Note: Front-end has to update their link table and update the text in the paragraph.
+
+# Action: Edit
+
+## edit_alias
+
+### Request
+
+```json
+{
+    "message_id": 1,
+    "action": "edit_alias",
+    "alias_id": "abd87",
+    "new_name": "Rich Coast"
+}
+```
+
+### Response
+
+Note: This will change.
+
+```json
+{
+    "reply_to_id": 1,
+}
+```
+
