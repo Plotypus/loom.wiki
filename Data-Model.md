@@ -7,3 +7,4 @@ Our internal data model represents all of the potential objects within the scope
 * [Wiki Segment](Segment)
 * [Wiki Page](Page)
 * [Link](Link)
+* [Alias](Alias)
