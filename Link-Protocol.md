@@ -20,6 +20,7 @@
 {
     "message_id": 1,
     "action": "create_link",
+    "story_id": "3827",
     "section_id": "abc123",
     "paragraph_key": "abd",
     "name": "John Smith",
