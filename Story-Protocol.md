@@ -146,7 +146,7 @@ Note: `index` field is optional.
   "action": "add_paragraph",
   "section_id": "abc123",
   "text": "The dinosaurs roamed the land ...",
-  "succeeding_paragraph_key": "abcdef"
+  "succeeding_paragraph_id": "abcdef"
 }
 ```
 
@@ -157,7 +157,7 @@ Note: This will change.
 ```json
 {
   "reply_to_id": 1,
-  "paragraph_key": "abcc"
+  "paragraph_id": "abcc"
 }
 ```
 
@@ -178,7 +178,7 @@ Note: This will change.
     "update_type": "set_text",
     "text": "The big dinosaurs roamed the land ..."
   },
-  "paragraph_key": "abcdef"
+  "paragraph_id": "abcdef"
 }
 ```
 
@@ -376,15 +376,15 @@ Note: This will change.
   "reply_to_id": 1,
   "content": [
     {
-      "paragraph_key": "abc",
+      "paragraph_id": "abc",
       "text": "Once upon a time, there lived a big dinosaur."
     },
     {
-      "paragraph_key": "abcd",
+      "paragraph_id": "abcd",
       "text": "The dinosaur was sad."
     },
     {
-      "paragraph_key": "abd",
+      "paragraph_id": "abd",
       "text": "The end."
     }
   ]
