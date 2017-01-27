@@ -12,6 +12,6 @@
 
 | Field             | Type | Description |
 |-------------------|------|-------------|
-| `key`             | string | represents order relative to other paragraphs |
+| `_id`             | ObjectID | unique ID for the paragraph |
 | `text`            | string | the contents of the paragraph |
 | `statistics`      | ??? | *not yet implemented* |
