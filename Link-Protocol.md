@@ -55,7 +55,7 @@ Note: Front-end has to update their link table and update the text in the paragr
 
 ### Response
 
-Note: This will change.
+Note: This will change. (Needs new link table)
 
 ```json
 {
