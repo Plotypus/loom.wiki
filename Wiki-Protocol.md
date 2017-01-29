@@ -435,14 +435,13 @@ Note: This will change.
 {
   "reply_to_id": 1,
   "title": "Costa Rica",
-  "aliases": [
-    {
-        "alias_id": "784539",
-        "name": "rich coast"
-    }
-  ],
+  "aliases": {
+    "rich coast": "784539",
+    "Costa Rica": "als3838"
+  },
   "references": [
     {
+        "link_id": "327abc",
         "section_id": "abc123",
         "paragraph_key": "abd",
         "text": "The rich coast ..."
