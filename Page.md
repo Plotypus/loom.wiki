@@ -21,6 +21,7 @@ Reference
 | `context` | [[Context]] | context for displaying a wiki reference |
 
 Alias-Info
+
 | Field             | Type | Description |
 |-------------------|------|-------------|
 | `alias_id` | ObjectID | unique ID of the [[Alias]] |
