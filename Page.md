@@ -20,7 +20,7 @@ Reference
 | `link_id` | ObjectID | unique ID of the [[Link]] this reference ties to |
 | `context` | [[Context]] | context for displaying a wiki reference |
 
-Alias-Info
+Alias_Info
 
 | Field             | Type | Description |
 |-------------------|------|-------------|
