@@ -4,7 +4,7 @@
 | `title`       | string | the title of the wiki page |
 | `headings`    | list[Heading] | the list of headings in this page |
 | `references`  | list[Reference] | list of reference objects for the page |
-| `aliases`     | list[Alias-Info] | list of [[Alias]] and its metadata for this page |
+| `aliases`     | Alias_Info | see below |
 
 Heading
 
@@ -24,6 +24,5 @@ Alias-Info
 
 | Field             | Type | Description |
 |-------------------|------|-------------|
-| `alias_id` | ObjectID | unique ID of the [[Alias]] |
-| `name` | string | the display name for the [[Alias]] |
+| `{name}` | string | {name} is replaced by the [[Alias]] name; also holds the alias_id |
 
