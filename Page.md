@@ -24,5 +24,5 @@ Alias-Info
 
 | Field             | Type | Description |
 |-------------------|------|-------------|
-| `{name}` | string | {name} is replaced by the [[Alias]] name; also holds the alias_id |
+| `{name}` | string | `{name}` is replaced by the [[Alias]] name; also holds the alias_id |
 
