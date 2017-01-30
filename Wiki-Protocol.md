@@ -443,7 +443,7 @@ Note: This will change.
     {
         "link_id": "327abc",
         "section_id": "abc123",
-        "paragraph_key": "abd",
+        "paragraph_id": "abd",
         "text": "The rich coast ..."
     }
   ],
