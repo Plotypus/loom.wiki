@@ -22,7 +22,7 @@
     "action": "create_link",
     "story_id": "3827",
     "section_id": "abc123",
-    "paragraph_key": "abd",
+    "paragraph_id": "abd",
     "name": "John Smith",
     "page_id": "xyz987"
 }
