@@ -41,14 +41,14 @@ Note: Front-end has to update their link table and update the text in the paragr
 
 # Action: Edit
 
-## edit_alias
+## edit_alias_name
 
 ### Request
 
 ```json
 {
     "message_id": 1,
-    "action": "edit_alias",
+    "action": "edit_alias_name",
     "alias_id": "abd87",
     "new_name": "Rich Coast"
 }
