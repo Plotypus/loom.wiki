@@ -393,7 +393,12 @@ Note: This will change.
 {
   "reply_to_id": 1,
   "title": "Character",
-  "segments": [],
+  "segments": [
+    {
+      "title": "Primary Character",
+      "segment_id": "seg123"
+    }
+  ],
   "pages": [
     {
       "title": "Costa Rica",
