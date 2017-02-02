@@ -1,6 +1,7 @@
 # Table of Contents
 
 * [Get](#action-get) — Get information about a user
+* [Set](#action-set) - Set information about a user
 
 # Reference
 
@@ -9,6 +10,10 @@
 | [`get_user_preferences`](#get_user_preferences) | Retrieve preferences for the current user |
 | [`get_user_stories`](#get_user_stories) | Retrieve a list of [stories](Story Protocol) for the current user |
 | [`get_user_wikis`](#get_user_wikis) | Retrieve a list of [wikis](Wiki Protocol) for the current user |
+| [`set_user_name`](#set_user_name) | ... |
+| [`set_user_email`](#set_user_email) | ... |
+| [`set_user_bio`](#set_user_bio) | ... |
+| [`set_user_avatar`](#set_user_avatar) | ... |
 
 # Action: Get
 
@@ -90,5 +95,79 @@
       "access_level": "owner"
     }
   ]
+}
+```
+
+# Action: Set
+
+## set_user_name
+
+### Request
+
+```json
+{
+
+}
+```
+
+### Response
+
+```json
+{
+
+}
+```
+
+## set_user_email
+
+### Request
+
+```json
+{
+
+}
+```
+
+### Response
+
+```json
+{
+
+}
+```
+
+## set_user_bio
+
+### Request
+
+```json
+{
+
+}
+```
+
+### Response
+
+```json
+{
+
+}
+```
+
+## set_user_avatar
+
+### Request
+
+```json
+{
+
+}
+```
+
+### Response
+
+```json
+{
+
 }
 ```
