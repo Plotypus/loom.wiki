@@ -165,7 +165,7 @@ TBD
 
 ```json
 {
-  "reply_to_id": 1
+  "reply_to_id": 1,
   "event": "logged in"
 }
 ```
