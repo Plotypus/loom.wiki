@@ -161,6 +161,8 @@ TBD
 
 ### Response
 
+`event`: {"logged in", "denied"}
+
 ```json
 {
   "reply_to_id": 1
