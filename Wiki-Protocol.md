@@ -4,6 +4,7 @@
 * [Add](#action-add) — Add objects to a wiki
 * [Edit](#action-edit) — Modify objects within a wiki
 * [Get](#action-get) — Retrieve objects from a wiki
+* [Delete](#action-delete) — Delete wiki-related objects
 
 # Reference
 
@@ -22,6 +23,11 @@
 | [`get_wiki_segment_hierarchy`](#get_wiki_segment_hierarchy) | Get a recursive hierarchy from a [wiki segment](segment). |
 | [`get_wiki_segment`](#get_wiki_segment) | Get information about a [wiki segment](segment). |
 | [`get_wiki_page`](#get_wiki_page) | Get information about a [wiki page](page). |
+| [`delete_wiki`](#delete_wiki) | TBD |
+| [`delete_segment`](#delete_segment) | Delete the entirety of a [wiki segment](segment). |
+| [`delete_page`](#delete_page) | Delete the entirety of a [wiki page](page). |
+| [`delete_heading`](#delete_heading) | Delete the entirety of a [wiki heading](page#heading). |
+| [`delete_alias`](#delete_alias) | Delete all uses of an [alias](alias). |
 
 # Action: Create
 
@@ -458,5 +464,62 @@ Note: This will change.
       "text": "Costa Rica is a beautiful country.\n\nOr at least... it was."
     }
   ]
+}
+```
+
+# Action: Delete
+
+## delete_wiki
+
+### Request
+
+TBD
+
+## delete_segment
+
+### Request
+
+```json
+{
+  "message_id": 1,
+  "action": "delete_segment",
+  "segment_id": "seg322"
+}
+```
+
+## delete_page
+
+### Request
+
+```json
+{
+  "message_id": 1,
+  "action": "delete_page",
+  "page_id": "pg999"
+}
+```
+
+## delete_heading
+
+### Request
+
+```json
+{
+  "message_id": 1,
+  "action": "delete_heading",
+  "page_id": "pg23",
+  "heading_title": "Background"
+}
+```
+
+## delete_alias
+
+### Request
+
+```json
+{
+  "message_id": 1,
+  "action": "delete_alias",
+  "alias_id": "als124"
 }
 ```
