@@ -4,6 +4,7 @@
 * [Add](#action-add) — Add objects to a story
 * [Edit](#action-edit) — Edit objects within a story
 * [Get](#action-get) — Retrieve objects from a story
+* [Delete](#action-delete) — Delete story-related objects
 
 # Reference
 
@@ -19,6 +20,9 @@
 | [`get_story_hierarchy`](#get_story_hierarchy) | Get a recursive hierarchy of a [story](story). |
 | [`get_section_hierarchy`](#get_section_hierarchy) | Get a recursive hierarchy of a [section](section). |
 | [`get_section_content`](#get_section_content) | Get the content of a [section](section). |
+| [`delete_story](#delete_story) | Delete the entirety of a [story](story). |
+| [`delete_section](#delete_section) | Delete the entirety of a [section](section). |
+| [`delete_paragraph](#delete_paragraph) | Delete the entirety of a [paragraph](section#paragraph). |
 
 # Action: Create
 
@@ -388,5 +392,43 @@ Note: This will change.
       "text": "The end."
     }
   ]
+}
+```
+
+# Action: Delete
+
+## delete_story
+
+### Request
+
+```json
+{
+  "message_id": 1,
+  "action": "delete_story",
+  "story_id": "stry763"
+}
+```
+
+## delete_section
+
+### Request
+
+```json
+{
+  "message_id": 1,
+  "action": "delete_section",
+  "section_id": "sec1823"
+}
+```
+
+## delete_paragraph
+
+### Request
+
+```json
+{
+  "message_id": 1,
+  "action": "delete_paragraph",
+  "paragraph_id": "parg810"
 }
 ```
