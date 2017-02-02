@@ -132,7 +132,7 @@
 {
   "message_id": 1,
   "action": "set_user_name",
-  "bio": "John Smith is an aspiring auther from Germany."
+  "bio": "John Smith is an aspiring author from Germany."
 }
 ```
 
