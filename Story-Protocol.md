@@ -20,9 +20,9 @@
 | [`get_story_hierarchy`](#get_story_hierarchy) | Get a recursive hierarchy of a [story](story). |
 | [`get_section_hierarchy`](#get_section_hierarchy) | Get a recursive hierarchy of a [section](section). |
 | [`get_section_content`](#get_section_content) | Get the content of a [section](section). |
-| [`delete_story](#delete_story) | Delete the entirety of a [story](story). |
-| [`delete_section](#delete_section) | Delete the entirety of a [section](section). |
-| [`delete_paragraph](#delete_paragraph) | Delete the entirety of a [paragraph](section#paragraph). |
+| [`delete_story`](#delete_story) | Delete the entirety of a [story](story). |
+| [`delete_section`](#delete_section) | Delete the entirety of a [section](section). |
+| [`delete_paragraph`](#delete_paragraph) | Delete the entirety of a [paragraph](section#paragraph). |
 
 # Action: Create
 
