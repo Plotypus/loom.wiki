@@ -2,13 +2,15 @@
 
 * [Create](#action-create) — Create new links
 * [Edit](#action-edit) — Edit existing aliases
+* [Delete](#action-delete) — Delete an existing link
 
 # Reference
 
 | Action | Description |
 |--------|-------------|
 | [`create_link`](#create_link) | Create a new [link](link). |
-| [`edit_alias`](#edit_alias) | Edit an existing [alias](alias). |
+| [`change_alias_name`](#change_alias_name) | Change an existing [alias](alias)'s name. |
+| [`delete_link`](#delete_link) | Delete an existing [link](link). | 
 
 # Action: Create
 
@@ -41,14 +43,14 @@ Note: Front-end has to update their link table and update the text in the paragr
 
 # Action: Edit
 
-## edit_alias_name
+## change_alias_name
 
 ### Request
 
 ```json
 {
     "message_id": 1,
-    "action": "edit_alias_name",
+    "action": "change_alias_name",
     "alias_id": "abd87",
     "new_name": "Rich Coast"
 }
@@ -64,3 +66,16 @@ Note: This will change. (Needs new link table)
 }
 ```
 
+# Action: Delete
+
+## delete_link
+
+### Request
+
+```json
+{
+  "message_id": 1,
+  "action": "delete_link",
+  "link_id": "lnk837"
+}
+```
