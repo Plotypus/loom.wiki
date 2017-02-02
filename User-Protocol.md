@@ -2,6 +2,7 @@
 
 * [Get](#action-get) — Get information about a user
 * [Set](#action-set) — Set information about a user
+* [Login](#action-login) — Change the state of the user to logged in
 
 # Reference
 
@@ -14,6 +15,7 @@
 | [`set_user_email`](#set_user_email) | Updates a user's email |
 | [`set_user_bio`](#set_user_bio) | Updates a user's bio |
 | [`set_user_avatar`](#set_user_avatar) | TBD |
+| [`user_login`](#user_login) | Update the user's state to be logged in. |
 
 # Action: Get
 
@@ -141,3 +143,26 @@
 ### Request
 
 TBD
+
+# Action: Login
+
+## user_login
+
+### Request
+
+```json
+{
+  "message_id": 1,
+  "action": "user_login",
+  "username": "blah",
+  "password": "blah"
+}
+```
+
+### Response
+
+```json
+{
+  "reply_to_id": 1
+}
+```
