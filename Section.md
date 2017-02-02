@@ -21,5 +21,5 @@
 
 | Field             | Type | Description |
 |-------------------|------|-------------|
-| `_id`             | ObjectID | unique ID for the paragraph the links belong to|
+| `paragraph_id`             | ObjectID | unique ID for the paragraph the links belong to|
 | `links` | List[ObjectID] | unique IDs of the links in the paragraph |
