@@ -16,6 +16,7 @@
 | [`add_page`](#add_page) | Create a new page inside a [wiki segment](segment). |
 | [`add_heading`](#add_heading) | Add a specific heading to a [wiki page](page). |
 | [`edit_segment`](#edit_segment) | Modify a [wiki segment](segment). |
+| [`edit_template_heading`](#edit_template_heading) | Modify a template_heading in a [wiki segment](segment). |
 | [`edit_page`](#edit_page) | Modify a [wiki page](page). |
 | [`edit_heading`](#edit_heading) | Modify a heading in a [wiki page](page). |
 | [`get_wiki_information`](#get_wiki_information) | Get information about the [wiki](wiki). |
@@ -174,6 +175,35 @@ Note: This will change.
   "update": {
     "update_type": "set_title",
     "title": "New segment title"
+  }
+}
+```
+
+### Response
+
+Note: This will change.
+
+```json
+{
+  "reply_to_id": 1
+}
+```
+
+## edit_template_heading
+
+### Request
+
+`update_type`: {"set_title", "set_text"}
+
+```json
+{
+  "message_id": 1,
+  "action": "edit_template_heading",
+  "segment_id": "seg1235",
+  "template_heading_title": "Background",
+  "update": {
+    "update_type": "set_title",
+    "title": "History"
   }
 }
 ```
