@@ -507,7 +507,21 @@ Note: This will change.
 
 ### Request
 
-TBD
+```json
+{
+  "message_id": 1,
+  "wiki_id": "wik5412"
+}
+```
+
+### Response
+
+```json
+{
+  "reply_to_id": 1,
+  "event": "wiki_deleted"
+}
+```
 
 ## delete_segment
 
@@ -521,6 +535,15 @@ TBD
 }
 ```
 
+### Response
+
+```json
+{
+  "reply_to_id": 1,
+  "event": "segment_deleted"
+}
+```
+
 ## delete_page
 
 ### Request
@@ -530,6 +553,15 @@ TBD
   "message_id": 1,
   "action": "delete_page",
   "page_id": "pg999"
+}
+```
+
+### Response
+
+```json
+{
+  "reply_to_id": 1,
+  "event": "page_deleted"
 }
 ```
 
@@ -546,6 +578,15 @@ TBD
 }
 ```
 
+### Response
+
+```json
+{
+  "reply_to_id": 1,
+  "event": "heading_deleted"
+}
+```
+
 ## delete_alias
 
 ### Request
@@ -555,5 +596,14 @@ TBD
   "message_id": 1,
   "action": "delete_alias",
   "alias_id": "als124"
+}
+```
+
+### Response
+
+```json
+{
+  "reply_to_id": 1,
+  "event": "alias_deleted"
 }
 ```
