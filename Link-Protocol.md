@@ -79,3 +79,12 @@ Note: This will change. (Needs new link table)
   "link_id": "lnk837"
 }
 ```
+
+### Response
+
+```json
+{
+  "reply_to_id": 1,
+  "event": "link_deleted"
+}
+```
