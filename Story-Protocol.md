@@ -409,6 +409,15 @@ Note: This will change.
 }
 ```
 
+### Response
+
+```json
+{
+  "reply_to_id": 1,
+  "event": "story_deleted"
+}
+```
+
 ## delete_section
 
 ### Request
@@ -421,6 +430,15 @@ Note: This will change.
 }
 ```
 
+### Response
+
+```json
+{
+  "reply_to_id": 1,
+  "event": "section_deleted"
+}
+```
+
 ## delete_paragraph
 
 ### Request
@@ -430,5 +448,14 @@ Note: This will change.
   "message_id": 1,
   "action": "delete_paragraph",
   "paragraph_id": "parg810"
+}
+```
+
+### Response
+
+```json
+{
+  "reply_to_id": 1,
+  "event": "paragraph_deleted"
 }
 ```
