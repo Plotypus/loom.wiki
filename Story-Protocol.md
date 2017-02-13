@@ -6,8 +6,7 @@
 * [Get](#action-get) — Retrieve objects from a story
 * [Delete](#action-delete) — Delete story-related objects
 
-# Reference
-
+R‰
 | Action | Description |
 |--------|-------------|
 | [`create_story`](#create_story) | Create a new [story](story) for the current user. |
@@ -16,6 +15,7 @@
 | [`add_succeeding_subsection`](#add_succeeding_subsection) | Add a [subsection](section) to the end of another section. |
 | [`add_paragraph`](#add_paragraph) | Add a [paragraph](section#paragraph) to an existing [section](section). |
 | [`edit_paragraph`](#edit_paragraph) | Modify an existing [paragraph](section#paragraph). |
+| [`edit_section_title`](#edit_section_title) | Edit the title of an existing [section](section). |
 | [`get_story_information`](#get_story_information) | Get information about a [story](story). |
 | [`get_story_hierarchy`](#get_story_hierarchy) | Get a recursive hierarchy of a [story](story). |
 | [`get_section_hierarchy`](#get_section_hierarchy) | Get a recursive hierarchy of a [section](section). |
@@ -193,6 +193,29 @@ Note: This will change.
 ```json
 {
   "reply_to_id": 1
+}
+```
+
+## edit_section_title
+
+### Request
+
+```json
+{
+    "message_id": 1,
+    "action": "edit_section_title",
+    "section_id": "abc123",
+    "new_title": "Chapter 23"
+}
+```
+
+### Response
+
+Note: This will change.
+
+```json
+{
+    "reply_to_id": 1
 }
 ```
 
