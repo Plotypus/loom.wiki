@@ -71,7 +71,7 @@ Note: `index` field is optional.
 
 ```json
 {
-  "msesage_id": 1,
+  "message_id": 1,
   "action": "add_preceding_subsection",
   "title": "Introduction",
   "parent_id": "zyx987",
@@ -96,7 +96,7 @@ Note: `index` field is optional.
 
 ```json
 {
-  "msesage_id": 1,
+  "message_id": 1,
   "action": "add_inner_subsection",
   "title": "Part 1",
   "parent_id": "zyx987",
@@ -121,7 +121,7 @@ Note: `index` field is optional.
 
 ```json
 {
-  "msesage_id": 1,
+  "message_id": 1,
   "action": "add_succeeding_subsection",
   "title": "Afterword",
   "parent_id": "zyx987",
@@ -142,7 +142,7 @@ Note: `index` field is optional.
 
 ### Request
 
-Note: `index` field is optional.
+Note: `succeeding_paragraph_id` field is optional.
 
 ```json
 {
