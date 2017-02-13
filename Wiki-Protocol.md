@@ -26,6 +26,7 @@
 | [`get_wiki_page`](#get_wiki_page) | Get information about a [wiki page](page). |
 | [`delete_wiki`](#delete_wiki) | TBD |
 | [`delete_segment`](#delete_segment) | Delete the entirety of a [wiki segment](segment). |
+| [`delete_template_heading`](#delete_template_heading) | Delete the entirety of a template heading in a [wiki segment](segment). |
 | [`delete_page`](#delete_page) | Delete the entirety of a [wiki page](page). |
 | [`delete_heading`](#delete_heading) | Delete the entirety of a [wiki heading](page#heading). |
 | [`delete_alias`](#delete_alias) | Delete all uses of an [alias](alias). |
@@ -541,6 +542,28 @@ Note: This will change.
 {
   "reply_to_id": 1,
   "event": "segment_deleted"
+}
+```
+
+## delete_template_heading
+
+### Request
+
+```json
+{
+   "message_id": 1,
+   "action": "delete_template_heading",
+   "segment_id": "seg124",
+   "template_heading_title": "Background" 
+}
+```
+
+### Response
+
+```json
+{
+  "reply_to_id": 1,
+  "event": "template_heading_deleted"
 }
 ```
 
