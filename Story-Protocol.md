@@ -6,7 +6,6 @@
 * [Get](#action-get) — Retrieve objects from a story
 * [Delete](#action-delete) — Delete story-related objects
 
-R‰
 | Action | Description |
 |--------|-------------|
 | [`create_story`](#create_story) | Create a new [story](story) for the current user. |
