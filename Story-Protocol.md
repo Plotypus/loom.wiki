@@ -469,6 +469,7 @@ Note: This will change.
 {
   "message_id": 1,
   "action": "delete_paragraph",
+  "section_id": "sec180",
   "paragraph_id": "parg810"
 }
 ```
