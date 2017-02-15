@@ -45,7 +45,6 @@
 {
   "reply_to_id": 1,
   "story_title": "Jurassic Park",
-  "access_level": "owner",
   "story_id": "12345",
   "section_id": "zyx987",
   "wiki_id": "abcde",
