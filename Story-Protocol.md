@@ -176,6 +176,7 @@ Note: This will change.
 {
   "message_id": 1,
   "action": "edit_story",
+  "story_id": "stry23",
   "update": {
     "update_type": "set_title",
     "title": "New Story Title"
