@@ -13,6 +13,7 @@
 | [`add_inner_subsection`](#add_inner_subsection) | Add a [subsection](section) to the middle of another section. |
 | [`add_succeeding_subsection`](#add_succeeding_subsection) | Add a [subsection](section) to the end of another section. |
 | [`add_paragraph`](#add_paragraph) | Add a [paragraph](section#paragraph) to an existing [section](section). |
+| [`edit_story`](#edit_story) | Modify an existing [wiki](wiki). |
 | [`edit_paragraph`](#edit_paragraph) | Modify an existing [paragraph](section#paragraph). |
 | [`edit_section_title`](#edit_section_title) | Edit the title of an existing [section](section). |
 | [`get_story_information`](#get_story_information) | Get information about a [story](story). |
@@ -164,6 +165,33 @@ Note: This will change.
 ```
 
 # Action: Edit
+
+## edit_story
+
+### Request
+
+`update_type`: {"set_title"}
+
+```json
+{
+  "message_id": 1,
+  "action": "edit_story",
+  "update": {
+    "update_type": "set_title",
+    "title": "New Story Title"
+  }
+}
+```
+
+### Response
+
+NOTE: This will likely change.
+
+```json
+{
+  "reply_to_id": 1
+}
+```
 
 ## edit_paragraph
 
