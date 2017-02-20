@@ -15,6 +15,7 @@
 | [`add_template_heading`](#add_template_heading) | Create a template for a heading in a [segment](segment). |
 | [`add_page`](#add_page) | Create a new page inside a [wiki segment](segment). |
 | [`add_heading`](#add_heading) | Add a specific heading to a [wiki page](page). |
+| [`edit_wiki`](#edit_wiki) | Modify a [wiki](wiki). |
 | [`edit_segment`](#edit_segment) | Modify a [wiki segment](segment). |
 | [`edit_template_heading`](#edit_template_heading) | Modify a template_heading in a [wiki segment](segment). |
 | [`edit_page`](#edit_page) | Modify a [wiki page](page). |
@@ -161,6 +162,34 @@ Note: This will change.
 ```
 
 # Action: Edit
+
+## edit_wiki
+
+### Request
+
+`update_type`: {"set_title"}
+
+```json
+{
+  "message_id": 1,
+  "action": "edit_wiki",
+  "wiki_id": "wik456",
+  "update": {
+    "update_type": "set_title",
+    "title": "New Wiki Title"
+  }
+}
+```
+
+### Response
+
+Note: this will likely change
+
+```json
+{
+  "reply_to_id": 1
+}
+```
 
 ## edit_segment
 
