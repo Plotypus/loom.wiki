@@ -18,6 +18,7 @@
 | [`edit_paragraph`](#edit_paragraph) | Modify an existing [paragraph](section#paragraph). |
 | [`edit_section_title`](#edit_section_title) | Edit the title of an existing [section](section). |
 | [`get_story_information`](#get_story_information) | Get information about a [story](story). |
+| [`get_story_bookmarks`](#get_story_bookmarks) | Get the bookmarks for a [story](story). |
 | [`get_story_hierarchy`](#get_story_hierarchy) | Get a recursive hierarchy of a [story](story). |
 | [`get_section_hierarchy`](#get_section_hierarchy) | Get a recursive hierarchy of a [section](section). |
 | [`get_section_content`](#get_section_content) | Get the content of a [section](section). |
@@ -301,6 +302,32 @@ Note: This will change.
 }
 ```
 
+## get_story_bookmarks
+
+### Request
+
+```json
+{
+  "message_id": 1,
+  "story_id": "stor23"
+}
+```
+
+### Response
+
+```json
+{
+  "reply_to_id": 1,
+  "bookmarks": [
+    {
+      "name": "Turning Point",
+      "section_id": "sec82",
+      "paragraph_id": "para199"
+    }
+  ]
+}
+```
+
 ## get_story_hierarchy
 
 ### Request
@@ -363,14 +390,7 @@ Note: This will change.
         "succeeding_subsections": []
       }
     ]
-  },
-  "bookmarks": [
-    {
-      "name": "Turning Point",
-      "section_id": "sec82",
-      "paragraph_id": "para199"
-    }
-  ]
+  }
 }
 ```
 
