@@ -15,7 +15,8 @@
 | [`set_user_email`](#set_user_email) | Updates a user's email |
 | [`set_user_bio`](#set_user_bio) | Updates a user's bio |
 | [`set_user_avatar`](#set_user_avatar) | TBD |
-| [`user_login`](#user_login) | Update the user's state to be logged in. |
+| [`set_user_story_position_context`](#set_user_story_position_context) | Specify the user's last location within a story |
+| [`user_login`](#user_login) | Update the user's state to be logged in |
 
 # Action: Get
 
@@ -63,12 +64,17 @@
     {
       "story_id": "12345",
       "title": "Jurassic Park",
-      "access_level": "owner"
+      "access_level": "owner",
+      "position_context": null
     },
     {
       "story_id": "54321",
       "title": "The Hitchhiker's Guide to the Galaxy",
       "access_level": "collaborator"
+      "position_context": {
+        "section_id": "sec123",
+        "paragraph_id": "par987"
+      }
     }
   ]
 }
@@ -143,6 +149,21 @@
 ### Request
 
 TBD
+
+## set_user_story_position_context
+
+### Request
+
+```json
+{
+  "message_id": 1,
+  "story_id": "stor148",
+  "position_context": {
+    "section_id": "sec847",
+    "paragraph_id": "par7817"
+  }
+}
+```
 
 # Action: Login
 
