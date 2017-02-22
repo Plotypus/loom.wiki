@@ -13,6 +13,7 @@
 | [`add_inner_subsection`](#add_inner_subsection) | Add a [subsection](section) to the middle of another section. |
 | [`add_succeeding_subsection`](#add_succeeding_subsection) | Add a [subsection](section) to the end of another section. |
 | [`add_paragraph`](#add_paragraph) | Add a [paragraph](section#paragraph) to an existing [section](section). |
+| [`add_bookmark`](#add_bookmark) | Add a bookmark to an existing [section](section). |
 | [`edit_story`](#edit_story) | Modify an existing [wiki](wiki). |
 | [`edit_paragraph`](#edit_paragraph) | Modify an existing [paragraph](section#paragraph). |
 | [`edit_section_title`](#edit_section_title) | Edit the title of an existing [section](section). |
@@ -160,6 +161,28 @@ Note: This will change.
 {
   "reply_to_id": 1,
   "paragraph_id": "abcc"
+}
+```
+
+## add_bookmark
+
+### Request
+
+```json
+{
+  "message_id": 1,
+  "action": "add_bookmark",
+  "story_id": "stor843",
+  "section_id": "sect123",
+  "paragraph_id": "para632"
+}
+```
+
+### Response
+
+```json
+{
+  "reply_to_id": 1
 }
 ```
 
