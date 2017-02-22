@@ -363,7 +363,14 @@ Note: This will change.
         "succeeding_subsections": []
       }
     ]
-  }
+  },
+  "bookmarks": [
+    {
+      "name": "Turning Point",
+      "section_id": "sec82",
+      "paragraph_id": "para199"
+    }
+  ]
 }
 ```
 
