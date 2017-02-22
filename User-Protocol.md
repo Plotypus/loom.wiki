@@ -157,6 +157,7 @@ TBD
 ```json
 {
   "message_id": 1,
+  "action": "set_user_story_position_context",
   "story_id": "stor148",
   "position_context": {
     "section_id": "sec847",
