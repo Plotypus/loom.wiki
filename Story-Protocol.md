@@ -172,6 +172,7 @@ Note: This will change.
 {
   "message_id": 1,
   "action": "add_bookmark",
+  "name": "Turning Point",
   "story_id": "stor843",
   "section_id": "sect123",
   "paragraph_id": "para632"
