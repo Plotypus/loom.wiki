@@ -70,7 +70,7 @@
     {
       "story_id": "54321",
       "title": "The Hitchhiker's Guide to the Galaxy",
-      "access_level": "collaborator"
+      "access_level": "collaborator",
       "position_context": {
         "section_id": "sec123",
         "paragraph_id": "par987"
