@@ -25,7 +25,7 @@
 | [`delete_story`](#delete_story) | Delete the entirety of a [story](story). |
 | [`delete_section`](#delete_section) | Delete the entirety of a [section](section). |
 | [`delete_paragraph`](#delete_paragraph) | Delete the entirety of a [paragraph](section#paragraph). |
-| [`delete_note`](delete_note) | Delete the note associated with a [paragraph](section#paragraph). |
+| [`delete_note`](#delete_note) | Delete the note associated with a [paragraph](section#paragraph). |
 
 # Action: Create
 
