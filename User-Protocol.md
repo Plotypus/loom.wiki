@@ -62,7 +62,7 @@
 |-------|-------|-------------|
 | `story_id` | `ObjectId` |
 | `title` | `string` |
-| `access_level` | `string` | Description of user's access level to the story. |
+| `access_level` | `{"owner" | "collaborator"}` | Description of user's access level to the story. |
 | `position_context` | `Any` | We don't enforce a format, but we suggest the one below. |
 
 ##### PositionContext
@@ -95,8 +95,7 @@
 |-------|-------|-------------|
 | `wiki_id` | `ObjectId` |
 | `title` | `string` |
-| `access_level` | `string` | Description of user's access level to the wiki. |
-
+| `access_level` | `{"owner" | "collaborator"}` | Description of user's access level to the wiki. |
 
 # Action: Set
 
