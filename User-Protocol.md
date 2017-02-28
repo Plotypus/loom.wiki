@@ -54,7 +54,7 @@
 | Field | Value | Description |
 |-------|-------|-------------|
 | `reply_to_id` | `int` | Returns the `message_id` from the response. |
-| `stories` | list[StoryDescription] | 
+| `stories` | `list[StoryDescription]` | 
 
 #### StoryDescription
 
@@ -63,7 +63,7 @@
 | `story_id` | `ObjectId` |
 | `title` | `string` |
 | `access_level` | `string` | Description of user's access level to the story. |
-| `position_context` | Any | We don't enforce a format, but we suggest the one below. |
+| `position_context` | `Any` | We don't enforce a format, but we suggest the one below. |
 
 ##### PositionContext
 
@@ -87,7 +87,7 @@
 | Field | Value | Description |
 |-------|-------|-------------|
 | `reply_to_id` | `int` | Returns the `message_id` from the response. |
-| `wikis` | list[WikiDescription] | 
+| `wikis` | `list[WikiDescription]` | 
 
 #### WikiDescription
 
@@ -161,7 +161,7 @@ TBD
 | `message_id` | `int` |
 | `action` | `"set_user_story_position_context"` |
 | `story_id` | `ObjectId` |
-| `position_context` | Any | We don't enforce a format, but we suggest the one below. |
+| `position_context` | `Any` | We don't enforce a format, but we suggest the one below. |
 
 #### PositionContext
 
@@ -188,4 +188,4 @@ TBD
 | Field | Value | Description |
 |-------|-------|-------------|
 | `reply_to_id` | `int` | Returns the `message_id` from the response. |
-| `event` | `{ "logged_in" | "denied" }` 
+| `event` | `{"logged_in" | "denied"}` 
