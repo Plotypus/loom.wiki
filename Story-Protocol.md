@@ -15,7 +15,7 @@
 | [`add_succeeding_subsection`](#add_succeeding_subsection) | Add a [subsection](section) to the end of another section. |
 | [`add_paragraph`](#add_paragraph) | Add a [paragraph](section#paragraph) to an existing [section](section). |
 | [`add_bookmark`](#add_bookmark) | Add a bookmark to a [story](story). |
-| [`edit_story`](#edit_story) | Modify an existing [wiki](wiki). |
+| [`edit_story`](#edit_story) | Modify an existing [story](story). |
 | [`edit_paragraph`](#edit_paragraph) | Modify an existing [paragraph](section#paragraph). |
 | [`edit_section_title`](#edit_section_title) | Edit the title of an existing [section](section). |
 | [`edit_bookmark`](#edit_bookmark) | Modify an existing bookmark. |
