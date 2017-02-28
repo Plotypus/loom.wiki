@@ -40,52 +40,37 @@
 | `bio` | string | 
 | `avatar` | string | Base-64 encoded image |
 
-```json
-{
-  "reply_to_id": 1,
-  "username": "mcrichton42",
-  "name": "Michael Crichton",
-  "email": "m.crichton@email.com",
-  "bio": "John Michael Crichton was an American best-selling author, screenwriter, film director, producer, and former physician best known for his work in the science fiction, medical fiction and thriller genres.",
-  "avatar": "4AAQSkZJRgABAQEAyADIAAD//gBLRmlsZSBzb3VyY..."
-}
-```
-
 ## get_user_stories
 
 ### Request
 
-```json
-{
-  "message_id": 1,
-  "action": "get_user_stories"
-}
-```
+| Field | Value | Description |
+|-------|-------|-------------|
+| `message_id` | int |
+| `action` | `"get_user_stories"` |
 
 ### Response
 
-```json
-{
-  "reply_to_id": 1,
-  "stories": [
-    {
-      "story_id": "12345",
-      "title": "Jurassic Park",
-      "access_level": "owner",
-      "position_context": null
-    },
-    {
-      "story_id": "54321",
-      "title": "The Hitchhiker's Guide to the Galaxy",
-      "access_level": "collaborator",
-      "position_context": {
-        "section_id": "sec123",
-        "paragraph_id": "par987"
-      }
-    }
-  ]
-}
-```
+| Field | Value | Description |
+|-------|-------|-------------|
+| `reply_to_id` | int | Returns the `message_id` from the response. |
+| `stories` | list[StoryDescription] | 
+
+#### StoryDescription
+
+| Field | Value | Description |
+|-------|-------|-------------|
+| `story_id` | ObjectId |
+| `title` | string |
+| `access_level` | string | Description of user's access level to the story. |
+| `position_context` | ? | We don't enforce a format, but we suggest the one below. |
+
+##### PositionContext
+| Field | Value | Description |
+|-------|-------|-------------|
+| `section_id` | ObjectId | 
+| `paragraph_id` | ObjectId |
+
 
 ## get_user_wikis
 
