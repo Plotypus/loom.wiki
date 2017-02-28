@@ -24,6 +24,11 @@
 
 ### Request
 
+| Field | Type | Description |
+|-------|------|---------|
+| `message_id` | int | Message identifier |
+| `action` | "get_user_preferences" | 
+
 ```json
 {
   "message_id": 1,
