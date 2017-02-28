@@ -14,12 +14,14 @@
 | [`add_inner_subsection`](#add_inner_subsection) | Add a [subsection](section) to the middle of another section. |
 | [`add_succeeding_subsection`](#add_succeeding_subsection) | Add a [subsection](section) to the end of another section. |
 | [`add_paragraph`](#add_paragraph) | Add a [paragraph](section#paragraph) to an existing [section](section). |
+| [`add_bookmark`](#add_bookmark) | Add a bookmark to a [story](story). |
 | [`edit_story`](#edit_story) | Modify an existing [wiki](wiki). |
 | [`edit_paragraph`](#edit_paragraph) | Modify an existing [paragraph](section#paragraph). |
 | [`edit_section_title`](#edit_section_title) | Edit the title of an existing [section](section). |
 | [`edit_bookmark`](#edit_bookmark) | Modify an existing bookmark. |
 | [`set_note`](#set_note) | Edit a note for a [paragraph](section#paragraph). |
 | [`get_story_information`](#get_story_information) | Get information about a [story](story). |
+| [`get_story_bookmarks`](#get_story_bookmarks) | Get the bookmarks for a [story](story). |
 | [`get_story_hierarchy`](#get_story_hierarchy) | Get a recursive hierarchy of a [story](story). |
 | [`get_section_hierarchy`](#get_section_hierarchy) | Get a recursive hierarchy of a [section](section). |
 | [`get_section_content`](#get_section_content) | Get the content of a [section](section). |
@@ -150,6 +152,32 @@
 | `section_id` | `ObjectId` |
 | `text` | `string` |
 | `succeeding_paragraph_id` | `ObjectId` | Value will be null if the request did not have this field. |
+
+## add_bookmark
+
+### Request
+
+| Field | Value | Description |
+|-------|-------|-------------|
+| `message_id` | `int` |
+| `action` | `"add_bookmark`` |
+| `story_id` | `ObjectId` |
+| `section_id` | `ObjectId` |
+| `paragraph_id` | `ObjectId` |
+| `name` | `string` |
+| `index` | `int` | Optional field. |
+
+### Response
+
+| Field | Value | Description |
+|-------|-------|-------------|
+| `event` | `"bookmark_added"` |
+| `bookmark_id` | `ObjectId` |
+| `story_id` | `ObjectId` |
+| `section_id` | `ObjectId` |
+| `paragraph_id` | `ObjectId` |
+| `name` | `string` |
+| `index` | `int` | Value will be null if the request did not have this field. |
 
 # Action: Edit
 
@@ -308,6 +336,32 @@
 | `name` | `string` |
 | `access_level` | `{"owner" | "collaborator"}` | Description of each user's access level in the story. |
 
+## get_story_bookmarks
+
+### Request
+
+| Field | Value | Description |
+|-------|-------|-------------|
+| `message_id` | `int` |
+| `action` | `"get_story_bookmarks"` |
+| `story_id` | `ObjectId` |
+
+### Response
+
+| Field | Value | Description |
+|-------|-------|-------------|
+| `reply_to_id` | `int` | Returns the `message_id` from the request. |
+| `bookmarks` | `BookmarkDescription` |
+
+#### BookmarkDescription
+
+| Field | Value | Description |
+|-------|-------|-------------|
+| `bookmark_id` | `ObjectId` |
+| `section_id` | `ObjectId` |
+| `paragraph_id` | `ObjectId` |
+| `name` | `string` |
+
 ## get_story_hierarchy
 
 ### Request
@@ -385,7 +439,7 @@
 |-------|-------|-------------|
 | `paragraph_id` | `ObjectId` | 
 | `text` | `string` |
-| `note` | `{string | null}` | String if note is set, null otherwise. |
+| `note` | `{string | null}` | `string` if note has text, `null` otherwise. |
 
 # Action: Delete
 
