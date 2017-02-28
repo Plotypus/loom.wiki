@@ -29,6 +29,7 @@
 | [`delete_section`](#delete_section) | Delete the entirety of a [section](section). |
 | [`delete_paragraph`](#delete_paragraph) | Delete the entirety of a [paragraph](section#paragraph). |
 | [`delete_note`](#delete_note) | Delete the note associated with a [paragraph](section#paragraph). |
+| [`delete_bookmark`](#delete_bookmark) | Delete an existing bookmark. |
 
 # Action: Create
 
@@ -447,84 +448,87 @@
 
 ### Request
 
-```json
-{
-  "message_id": 1,
-  "action": "delete_story",
-  "story_id": "stry763"
-}
-```
+| Field | Value | Description |
+|-------|-------|-------------|
+| `message_id` | `int` |
+| `action` | `"delete_story"` |
+| `story_id` | `ObjectId` |
 
 ### Response
 
-```json
-{
-  "reply_to_id": 1,
-  "event": "story_deleted"
-}
-```
+| Field | Value | Description |
+|-------|-------|-------------|
+| `event` | `"story_deleted"` |
+| `story_id` | `ObjectId` |
 
 ## delete_section
 
 ### Request
 
-```json
-{
-  "message_id": 1,
-  "action": "delete_section",
-  "section_id": "sec1823"
-}
-```
+| Field | Value | Description |
+|-------|-------|-------------|
+| `message_id` | `int` |
+| `action` | `"delete_section"` |
+| `section_id` | `ObjectId` |
 
 ### Response
 
-```json
-{
-  "reply_to_id": 1,
-  "event": "section_deleted"
-}
-```
+| Field | Value | Description |
+|-------|-------|-------------|
+| `event` | `"section_deleted"` |
+| `section_id` | `ObjectId` |
 
 ## delete_paragraph
 
 ### Request
 
-```json
-{
-  "message_id": 1,
-  "action": "delete_paragraph",
-  "section_id": "sec180",
-  "paragraph_id": "parg810"
-}
-```
+| Field | Value | Description |
+|-------|-------|-------------|
+| `message_id` | `int` |
+| `action` | `"delete_paragraph"` |
+| `section_id` | `ObjectId` |
+| `paragraph_id` | `ObjectId` |
 
 ### Response
 
-```json
-{
-  "reply_to_id": 1,
-  "event": "paragraph_deleted"
-}
-```
+| Field | Value | Description |
+|-------|-------|-------------|
+| `event` | `"paragraph_deleted"` |
+| `section_id` | `ObjectId` |
+| `paragraph_id` | `ObjectId` |
 
 ## delete_note
 
 ### Request
 
-```json
-{
-  "message_id": 1,
-  "action": "delete_note",
-  "section_id": "sec777",
-  "paragraph_id": "par10"
-}
-```
+| Field | Value | Description |
+|-------|-------|-------------|
+| `message_id` | `int` |
+| `action` | `"delete_note"` |
+| `section_id` | `ObjectId` |
+| `paragraph_id` | `ObjectId` |
 
 ### Response
 
-```json
-{
-  "reply_to_id": 1,
-  "event": "note_deleted"
-}
-```
+| Field | Value | Description |
+|-------|-------|-------------|
+| `event` | `"note_deleted"` |
+| `section_id` | `ObjectId` |
+| `paragraph_id` | `ObjectId` |
+
+## delete_bookmark
+
+### Request
+
+| Field | Value | Description |
+|-------|-------|-------------|
+| `message_id` | `int` |
+| `action` | `"delete_bookmark"` |
+| `bookmark_id` | `ObjectId` |
+
+### Response
+
+| Field | Value | Description |
+|-------|-------|-------------|
+| `event` | `"bookmark_deleted"` |
+| `bookmark_id` | `ObjectId` |
