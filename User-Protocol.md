@@ -63,9 +63,10 @@
 | `story_id` | ObjectId |
 | `title` | string |
 | `access_level` | string | Description of user's access level to the story. |
-| `position_context` | ? | We don't enforce a format, but we suggest the one below. |
+| `position_context` | Any | We don't enforce a format, but we suggest the one below. |
 
 ##### PositionContext
+
 | Field | Value | Description |
 |-------|-------|-------------|
 | `section_id` | ObjectId | 
@@ -76,27 +77,26 @@
 
 ### Request
 
-```json
-{
-  "message_id": 1,
-  "action": "get_user_wikis"
-}
-```
+| Field | Value | Description |
+|-------|-------|-------------|
+| `message_id` | int |
+| `action` | `"get_user_wikis"` |
 
 ### Response
 
-```json
-{
-  "reply_to_id": 1,
-  "wikis": [
-    {
-      "wiki_id": "abcde",
-      "title": "Jurassic Park Wiki",
-      "access_level": "owner"
-    }
-  ]
-}
-```
+| Field | Value | Description |
+|-------|-------|-------------|
+| `reply_to_id` | int | Returns the `message_id` from the response. |
+| `wikis` | list[WikiDescription] | 
+
+#### WikiResponse
+
+| Field | Value | Description |
+|-------|-------|-------------|
+| `wiki_id` | ObjectId |
+| `title` | string |
+| `access_level` | string | Description of user's access level to the wiki. |
+
 
 # Action: Set
 
@@ -104,37 +104,47 @@
 
 ### Request
 
-```json
-{
-  "message_id": 1,
-  "action": "set_user_name",
-  "name": "John Smith"
-}
-```
+| Field | Value | Description |
+|-------|-------|-------------|
+| `message_id` | int |
+| `action` | `"set_user_name"` |
+| `name` | string | 
+
+### Response
+
+| Field | Value | Description |
+|-------|-------|-------------|
+| `reply_to_id` | int | Returns the `message_id` from the response. |
 
 ## set_user_email
 
 ### Request
 
-```json
-{
-  "message_id": 1,
-  "action": "set_user_email",
-  "email": "john.smith@ger.us"
-}
-```
+| Field | Value | Description |
+|-------|-------|-------------|
+| `message_id` | int |
+| `action` | `"set_user_email"` |
+| `email` | string |
+
+### Response
+
+| Field | Value | Description |
+|-------|-------|-------------|
+| `reply_to_id` | int | Returns the `message_id` from the response. |
 
 ## set_user_bio
 
-### Request
+| Field | Value | Description |
+|-------|-------|-------------|
+| `message_id` | int |
+| `action` | `"set_user_bio"` |
+| `bio` | string |
 
-```json
-{
-  "message_id": 1,
-  "action": "set_user_name",
-  "bio": "John Smith is an aspiring author from Germany."
-}
-```
+### Response
+
+| Field | Value | Description |
+|-------|-------|-------------|
+| `reply_to_id` | int | Returns the `message_id` from the response. |
 
 ## set_user_avatar
 
