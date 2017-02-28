@@ -25,18 +25,20 @@
 ### Request
 
 | Field | Value | Description |
-|-------|------|---------|
-| `message_id` | int | Message identifier |
-| `action` | `"get_user_preferences"` | |
-
-```json
-{
-  "message_id": 1,
-  "action": "get_user_preferences"
-}
-```
+|-------|-------|-------------|
+| `message_id` | int |
+| `action` | `"get_user_preferences"` |
 
 ### Response
+
+| Field | Value | Description |
+|-------|-------|-------------|
+| `reply_to_id` | int | Returns the `message_id` from the response. |
+| `username` | string |
+| `name` | string | 
+| `email` | string |
+| `bio` | string | 
+| `avatar` | string | Base-64 encoded image |
 
 ```json
 {
