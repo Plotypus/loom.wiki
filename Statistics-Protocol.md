@@ -1,1 +1,86 @@
-.
+# Table of Contents
+
+* [Get](#action-get) — Get statistics
+
+# Reference
+
+| Action | Description |
+|--------|-------------|
+| [`get_story_statistics`](#get_story_statistics) | Get statistics for a story. |
+| [`get_section_statistics`](#get_section_statistics) | Get statistics for a section. |
+| [`get_paragraph_statistics`](#get_paragraph_statistics) | Get statistics for a paragraph. |
+
+# Action: Get
+
+## get_story_statistics
+
+### Request
+
+| Field | Value | Description |
+|-------|-------|-------------|
+| `message_id` | `int` |
+| `action` | `"get_story_statistics"` |
+| `story_id` | `ObjectId` |
+
+### Response
+
+| Field | Value | Description |
+|-------|-------|-------------|
+| `reply_to_id` | `int` | Returns the `message_id` from the request. |
+| `statistics` | `StatisticsDescription` |
+
+#### StatisticsDescription
+
+| Field | Value | Description |
+|-------|-------|-------------|
+| `word_frequency` | `dict` | Key: `string` -> Value: `int` |
+| `word_count` | `int` |
+
+## get_section_statistics
+
+### Request
+
+| Field | Value | Description |
+|-------|-------|-------------|
+| `message_id` | `int` |
+| `action` | `"get_section_statistics"` |
+| `section_id` | `ObjectId` |
+
+### Response
+
+| Field | Value | Description |
+|-------|-------|-------------|
+| `reply_to_id` | `int` | Returns the `message_id` from the request. |
+| `statistics` | `StatisticsDescription` |
+
+#### StatisticsDescription
+
+| Field | Value | Description |
+|-------|-------|-------------|
+| `word_frequency` | `dict` | Key: `string` -> Value: `int` |
+| `word_count` | `int` |
+
+## get_paragraph_statistics
+
+### Request
+
+| Field | Value | Description |
+|-------|-------|-------------|
+| `message_id` | `int` |
+| `action` | `"get_paragraph_statistics"` |
+| `section_id` | `ObjectId` |
+| `paragraph_id` | `ObjectId` |
+
+### Response
+
+| Field | Value | Description |
+|-------|-------|-------------|
+| `reply_to_id` | `int` | Returns the `message_id` from the request. |
+| `statistics` | `StatisticsDescription` |
+
+#### StatisticsDescription
+
+| Field | Value | Description |
+|-------|-------|-------------|
+| `word_frequency` | `dict` | Key: `string` -> Value: `int` |
+| `word_count` | `int` |
