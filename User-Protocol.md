@@ -26,19 +26,19 @@
 
 | Field | Value | Description |
 |-------|-------|-------------|
-| `message_id` | int |
+| `message_id` | `int` |
 | `action` | `"get_user_preferences"` |
 
 ### Response
 
 | Field | Value | Description |
 |-------|-------|-------------|
-| `reply_to_id` | int | Returns the `message_id` from the response. |
-| `username` | string |
-| `name` | string | 
-| `email` | string |
-| `bio` | string | 
-| `avatar` | string | Base-64 encoded image |
+| `reply_to_id` | `int` | Returns the `message_id` from the response. |
+| `username` | `string` |
+| `name` | `string` | 
+| `email` | `string` |
+| `bio` | `string` | 
+| `avatar` | `string` | Base-64 encoded image |
 
 ## get_user_stories
 
@@ -46,31 +46,31 @@
 
 | Field | Value | Description |
 |-------|-------|-------------|
-| `message_id` | int |
+| `message_id` | `int` |
 | `action` | `"get_user_stories"` |
 
 ### Response
 
 | Field | Value | Description |
 |-------|-------|-------------|
-| `reply_to_id` | int | Returns the `message_id` from the response. |
+| `reply_to_id` | `int` | Returns the `message_id` from the response. |
 | `stories` | list[StoryDescription] | 
 
 #### StoryDescription
 
 | Field | Value | Description |
 |-------|-------|-------------|
-| `story_id` | ObjectId |
-| `title` | string |
-| `access_level` | string | Description of user's access level to the story. |
+| `story_id` | `ObjectId` |
+| `title` | `string` |
+| `access_level` | `string` | Description of user's access level to the story. |
 | `position_context` | Any | We don't enforce a format, but we suggest the one below. |
 
 ##### PositionContext
 
 | Field | Value | Description |
 |-------|-------|-------------|
-| `section_id` | ObjectId | 
-| `paragraph_id` | ObjectId |
+| `section_id` | `ObjectId` | 
+| `paragraph_id` | `ObjectId` |
 
 
 ## get_user_wikis
@@ -79,23 +79,23 @@
 
 | Field | Value | Description |
 |-------|-------|-------------|
-| `message_id` | int |
+| `message_id` | `int` |
 | `action` | `"get_user_wikis"` |
 
 ### Response
 
 | Field | Value | Description |
 |-------|-------|-------------|
-| `reply_to_id` | int | Returns the `message_id` from the response. |
+| `reply_to_id` | `int` | Returns the `message_id` from the response. |
 | `wikis` | list[WikiDescription] | 
 
-#### WikiResponse
+#### WikiDescription
 
 | Field | Value | Description |
 |-------|-------|-------------|
-| `wiki_id` | ObjectId |
-| `title` | string |
-| `access_level` | string | Description of user's access level to the wiki. |
+| `wiki_id` | `ObjectId` |
+| `title` | `string` |
+| `access_level` | `string` | Description of user's access level to the wiki. |
 
 
 # Action: Set
@@ -106,15 +106,15 @@
 
 | Field | Value | Description |
 |-------|-------|-------------|
-| `message_id` | int |
+| `message_id` | `int` |
 | `action` | `"set_user_name"` |
-| `name` | string | 
+| `name` | `string` | 
 
 ### Response
 
 | Field | Value | Description |
 |-------|-------|-------------|
-| `reply_to_id` | int | Returns the `message_id` from the response. |
+| `reply_to_id` | `int` | Returns the `message_id` from the response. |
 
 ## set_user_email
 
@@ -122,29 +122,29 @@
 
 | Field | Value | Description |
 |-------|-------|-------------|
-| `message_id` | int |
+| `message_id` | `int` |
 | `action` | `"set_user_email"` |
-| `email` | string |
+| `email` | `string` |
 
 ### Response
 
 | Field | Value | Description |
 |-------|-------|-------------|
-| `reply_to_id` | int | Returns the `message_id` from the response. |
+| `reply_to_id` | `int` | Returns the `message_id` from the response. |
 
 ## set_user_bio
 
 | Field | Value | Description |
 |-------|-------|-------------|
-| `message_id` | int |
+| `message_id` | `int` |
 | `action` | `"set_user_bio"` |
-| `bio` | string |
+| `bio` | `string` |
 
 ### Response
 
 | Field | Value | Description |
 |-------|-------|-------------|
-| `reply_to_id` | int | Returns the `message_id` from the response. |
+| `reply_to_id` | `int` | Returns the `message_id` from the response. |
 
 ## set_user_avatar
 
@@ -156,17 +156,19 @@ TBD
 
 ### Request
 
-```json
-{
-  "message_id": 1,
-  "action": "set_user_story_position_context",
-  "story_id": "stor148",
-  "position_context": {
-    "section_id": "sec847",
-    "paragraph_id": "par7817"
-  }
-}
-```
+| Field | Value | Description |
+|-------|-------|-------------|
+| `message_id` | `int` |
+| `action` | `"set_user_story_position_context"` |
+| `story_id` | `ObjectId` |
+| `position_context` | Any | We don't enforce a format, but we suggest the one below. |
+
+#### PositionContext
+
+| Field | Value | Description |
+|-------|-------|-------------|
+| `section_id` | `ObjectId` | 
+| `paragraph_id` | `ObjectId` |
 
 # Action: Login
 
@@ -174,22 +176,16 @@ TBD
 
 ### Request
 
-```json
-{
-  "message_id": 1,
-  "action": "user_login",
-  "username": "blah",
-  "password": "blah"
-}
-```
+| Field | Value | Description |
+|-------|-------|-------------|
+| `message_id` | `int` |
+| `action` | `"user_login"` |
+| `username` | `string` |
+| `password` | `string` |
 
 ### Response
 
-`event`: {"logged in", "denied"}
-
-```json
-{
-  "reply_to_id": 1,
-  "event": "logged in"
-}
-```
+| Field | Value | Description |
+|-------|-------|-------------|
+| `reply_to_id` | `int` | Returns the `message_id` from the response. |
+| `event` | `{ "logged_in" | "denied" }` 
