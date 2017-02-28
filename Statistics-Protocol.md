@@ -1,86 +1,598 @@
 # Table of Contents
 
-* [Get](#action-get) — Get statistics
+* [Create](#action-create) — Instantiate new wikis
+* [Add](#action-add) — Add objects to a wiki
+* [Edit](#action-edit) — Modify objects within a wiki
+* [Get](#action-get) — Retrieve objects from a wiki
+* [Delete](#action-delete) — Delete wiki-related objects
 
 # Reference
 
 | Action | Description |
 |--------|-------------|
-| [`get_story_statistics`](#get_story_statistics) | Get statistics for a story. |
-| [`get_section_statistics`](#get_section_statistics) | Get statistics for a section. |
-| [`get_paragraph_statistics`](#get_paragraph_statistics) | Get statistics for a paragraph. |
+| [`create_wiki`](#create_wiki) | Create a new [wiki](wiki) from scratch. |
+| [`add_segment`](#add_segment) | Add a new [wiki segment](segment) to the wiki. |
+| [`add_template_heading`](#add_template_heading) | Create a template for a heading in a [segment](segment). |
+| [`add_page`](#add_page) | Create a new page inside a [wiki segment](segment). |
+| [`add_heading`](#add_heading) | Add a specific heading to a [wiki page](page). |
+| [`edit_wiki`](#edit_wiki) | Modify a [wiki](wiki). |
+| [`edit_segment`](#edit_segment) | Modify a [wiki segment](segment). |
+| [`edit_template_heading`](#edit_template_heading) | Modify a template_heading in a [wiki segment](segment). |
+| [`edit_page`](#edit_page) | Modify a [wiki page](page). |
+| [`edit_heading`](#edit_heading) | Modify a heading in a [wiki page](page). |
+| [`get_wiki_information`](#get_wiki_information) | Get information about the [wiki](wiki). |
+| [`get_wiki_hierarchy`](#get_wiki_hierarchy) | Get a recursive hierarchy of a [wiki](wiki). |
+| [`get_wiki_segment_hierarchy`](#get_wiki_segment_hierarchy) | Get a recursive hierarchy from a [wiki segment](segment). |
+| [`get_wiki_segment`](#get_wiki_segment) | Get information about a [wiki segment](segment). |
+| [`get_wiki_page`](#get_wiki_page) | Get information about a [wiki page](page). |
+| [`delete_wiki`](#delete_wiki) | TBD |
+| [`delete_segment`](#delete_segment) | Delete the entirety of a [wiki segment](segment). |
+| [`delete_template_heading`](#delete_template_heading) | Delete the entirety of a template heading in a [wiki segment](segment). |
+| [`delete_page`](#delete_page) | Delete the entirety of a [wiki page](page). |
+| [`delete_heading`](#delete_heading) | Delete the entirety of a [wiki heading](page#heading). |
+| [`delete_alias`](#delete_alias) | Delete all uses of an [alias](alias). |
+
+| Field | Value | Description |
+|-------|-------|-------------|
+| `message_id` | `int` |
+| `action` | `""` |
+
+| Field | Value | Description |
+|-------|-------|-------------|
+| `reply_to_id` | `int` | Returns the `message_id` from the request. |
+
+| Field | Value | Description |
+|-------|-------|-------------|
+| `event` | `""` | 
+
+
+# Action: Create
+
+## create_wiki
+
+### Request
+
+| Field | Value | Description |
+|-------|-------|-------------|
+| `message_id` | `int` |
+| `action` | `"create_wiki"` |
+| `title` | `string` |
+| `summary` | `string` |
+
+### Response
+
+| Field | Value | Description |
+|-------|-------|-------------|
+| `reply_to_id` | `int` | Returns the `message_id` from the request. |
+| `wiki_title` | `string` |
+| `wiki_id` | `ObjectId` |
+| `segment_id` | `ObjectId` |
+| `summary` | `string` |
+| `users` | `list[UserDescription]` | 
+
+#### UserDescription
+
+| Field | Value | Description |
+|-------|-------|-------------|
+| `user_id` | `ObjectId` |
+| `name` | `string` |
+| `access_level` | `{"owner" | "collaborator"}` | Description of each user's access level in the wiki. |
+
+# Action: Add
+
+## add_segment
+
+### Request
+
+| Field | Value | Description |
+|-------|-------|-------------|
+| `message_id` | `int` |
+| `action` | `"add_segment"` |
+| `title` | `string` |
+| `parent_id` | `ObjectId` |
+
+### Response
+
+| Field | Value | Description |
+|-------|-------|-------------|
+| `event` | `"segment_added"` | 
+| `segment_id` | `ObjectId` |
+| `title` | `string` |
+| `parent_id` | `ObjectId` |
+
+## add_template_heading
+
+### Request
+
+| Field | Value | Description |
+|-------|-------|-------------|
+| `message_id` | `int` |
+| `action` | `"add_template_heading"` |
+| `title` | `string` |
+| `segment_id` | `ObjectId` |
+
+### Response
+
+| Field | Value | Description |
+|-------|-------|-------------|
+| `event` | `"template_heading_added"` | 
+| `title` | `string` |
+| `segment_id` | `ObjectId` |
+
+## add_page
+
+### Request
+
+| Field | Value | Description |
+|-------|-------|-------------|
+| `message_id` | `int` |
+| `action` | `"add_page"` |
+| `title` | `string` |
+| `parent_id` | `ObjectId` |
+
+### Response
+
+| Field | Value | Description |
+|-------|-------|-------------|
+| `event` | `"page_added"` |
+| `page_id` | `ObjectId` |
+| `title` | `string` |
+| `parent_id` | `ObjectId` | 
+
+## add_heading
+
+### Request
+
+| Field | Value | Description |
+|-------|-------|-------------|
+| `message_id` | `int` |
+| `action` | `"add_heading"` |
+| `title` | `string` |
+| `page_id` | `ObjectId` | 
+| `index` | `int` | Optional field. |
+
+### Response
+
+| Field | Value | Description |
+|-------|-------|-------------|
+| `event` | `"heading_added"` | 
+| `title` | `string` |
+| `page_id` | `ObjectId` | 
+| `index` | `int` | Value will be null if the request did not have this field. |
+
+# Action: Edit
+
+## edit_wiki
+
+### Request
+
+| Field | Value | Description |
+|-------|-------|-------------|
+| `message_id` | `int` |
+| `action` | `"edit_wiki"` |
+| `wiki_id` | `ObjectId` |
+| `update` | `UpdateDescription` | 
+
+#### UpdateDescription
+
+| Field | Value | Description |
+|-------|-------|-------------|
+| `update_type` | `"set_title"` |
+| `title` | `string` |
+
+### Response
+
+| Field | Value | Description |
+|-------|-------|-------------|
+| `event` | `"wiki_updated"` |
+| `wiki_id` | `ObjectId` |
+| `update` | `UpdateDescription` | 
+
+## edit_segment
+
+### Request
+
+| Field | Value | Description |
+|-------|-------|-------------|
+| `message_id` | `int` |
+| `action` | `"edit_segment"` |
+| `segment_id` | `ObjectId` |
+| `update` | `UpdateDescription` | 
+
+#### UpdateDescription
+
+| Field | Value | Description |
+|-------|-------|-------------|
+| `update_type` | `"set_title"` |
+| `title` | `string` |
+
+### Response
+
+| Field | Value | Description |
+|-------|-------|-------------|
+| `event` | `"segment_updated"` |
+| `segment_id` | `ObjectId` |
+| `update` | `UpdateDescription` | 
+
+## edit_template_heading
+
+### Request
+
+`update_type`: {"set_title", "set_text"}
+
+```json
+{
+  "message_id": 1,
+  "action": "edit_template_heading",
+  "segment_id": "seg1235",
+  "template_heading_title": "Background",
+  "update": {
+    "update_type": "set_title",
+    "title": "History"
+  }
+}
+```
+
+### Response
+
+Note: This will change.
+
+```json
+{
+  "reply_to_id": 1
+}
+```
+
+## edit_page
+
+### Request
+
+| Field | Value | Description |
+|-------|-------|-------------|
+| `message_id` | `int` |
+| `action` | `"edit_page"` |
+| `page_id` | `ObjectId` |
+| `update` | `UpdateDescription` | 
+
+#### UpdateDescription
+
+| Field | Value | Description |
+|-------|-------|-------------|
+| `update_type` | `"set_title"` |
+| `title` | `string` |
+
+### Response
+
+| Field | Value | Description |
+|-------|-------|-------------|
+| `event` | `"page_updated"` |
+| `page_id` | `ObjectId` |
+| `update` | `UpdateDescription` | 
+
+## edit_heading
+
+### Request
+
+`update_type`: {"set_title" | "set_text"}
+
+```json
+{
+  "message_id": 1,
+  "action": "edit_heading",
+  "page_id": "123454321",
+  "heading_title": "Background",
+  "update": {
+    "update_type": "set_text",
+    "text": "Earth was once cold."
+  }
+}
+```
+
+### Response
+
+Note: This will change.
+
+```json
+{
+  "reply_to_id": 1
+}
+```
 
 # Action: Get
 
-## get_story_statistics
+## get_wiki_information
 
 ### Request
 
 | Field | Value | Description |
 |-------|-------|-------------|
 | `message_id` | `int` |
-| `action` | `"get_story_statistics"` |
-| `story_id` | `ObjectId` |
+| `action` | `"get_wiki_information"` |
+| `wiki_id` | `ObjectId` |
 
 ### Response
 
 | Field | Value | Description |
 |-------|-------|-------------|
 | `reply_to_id` | `int` | Returns the `message_id` from the request. |
-| `statistics` | `StatisticsDescription` |
+| `wiki_title` | `string` |
+| `segment_id` | `ObjectId` |
+| `summary` | `string` |
+| `users` | `list[UserDescription]` | 
 
-#### StatisticsDescription
+#### UserDescription
 
 | Field | Value | Description |
 |-------|-------|-------------|
-| `word_frequency` | `dict` | Key: `string` -> Value: `int` |
-| `word_count` | `int` |
+| `user_id` | `ObjectId` |
+| `name` | `string` |
+| `access_level` | `{"owner" | "collaborator"}` | Description of each user's access level in the wiki. |
 
-## get_section_statistics
+## get_wiki_hierarchy
 
 ### Request
 
 | Field | Value | Description |
 |-------|-------|-------------|
 | `message_id` | `int` |
-| `action` | `"get_section_statistics"` |
-| `section_id` | `ObjectId` |
+| `action` | `"get_wiki_hierarchy"` |
+| `wiki_id` | `ObjectId` |
 
 ### Response
 
 | Field | Value | Description |
 |-------|-------|-------------|
 | `reply_to_id` | `int` | Returns the `message_id` from the request. |
-| `statistics` | `StatisticsDescription` |
+| `hierarchy` | `SegmentDescription` | 
+| `link_table` | `list[LinkDescription]` |
 
-#### StatisticsDescription
+#### SegmentDescription
 
 | Field | Value | Description |
 |-------|-------|-------------|
-| `word_frequency` | `dict` | Key: `string` -> Value: `int` |
-| `word_count` | `int` |
+| `title` | `string` |
+| `segment_id` | `ObjectId` |
+| `segments` | `list[SegmentDescription]` |
+| `pages` | `list[PageDescription]` |
 
-## get_paragraph_statistics
+##### PageDescription
+
+| Field | Value | Description |
+|-------|-------|-------------|
+| `title` | `string` |
+| `page_id` | `ObjectId` |
+
+#### LinkDescription
+
+| Field | Value | Description |
+|-------|-------|-------------|
+| `link_id` | `ObjectId` |
+| `name` | `string` |
+| `page_id` | `ObjectId` |
+
+## get_wiki_segment_hierarchy
 
 ### Request
 
 | Field | Value | Description |
 |-------|-------|-------------|
 | `message_id` | `int` |
-| `action` | `"get_paragraph_statistics"` |
+| `action` | `"get_wiki_segment_hierarchy"` |
+| `segment_id` | `ObjectId` |
+
+### Response
+
+| Field | Value | Description |
+|-------|-------|-------------|
+| `reply_to_id` | `int` | Returns the `message_id` from the request. |
+| `hierarchy` | `SegmentDescription` | 
+| `link_table` | `list[LinkDescription]` |
+
+#### SegmentDescription
+
+| Field | Value | Description |
+|-------|-------|-------------|
+| `title` | `string` |
+| `segment_id` | `ObjectId` |
+| `segments` | `list[SegmentDescription]` |
+| `pages` | `list[PageDescription]` |
+
+##### PageDescription
+
+| Field | Value | Description |
+|-------|-------|-------------|
+| `title` | `string` |
+| `page_id` | `ObjectId` |
+
+#### LinkDescription
+
+| Field | Value | Description |
+|-------|-------|-------------|
+| `link_id` | `ObjectId` |
+| `name` | `string` |
+| `page_id` | `ObjectId` |
+
+## get_wiki_segment
+
+### Request
+
+| Field | Value | Description |
+|-------|-------|-------------|
+| `message_id` | `int` |
+| `action` | `"get_wiki_segment"` |
+| `segment_id` | `ObjectId` |
+
+### Response
+
+| Field | Value | Description |
+|-------|-------|-------------|
+| `reply_to_id` | `int` | Returns the `message_id` from the request. |
+| `title` | `string` |
+| `segments` | `list[SegmentDescription]` |
+| `pages` | `list[PageDescription]` |
+| `template_headings`| `list[TemplateHeadingDescription]` |
+
+#### SegmentDescription
+
+| Field | Value | Description |
+|-------|-------|-------------|
+| `title` | `string` |
+| `segment_id` | `ObjectId` |
+
+#### PageDescription
+
+| Field | Value | Description |
+|-------|-------|-------------|
+| `title` | `string` |
+| `page_id` | `ObjectId` |
+
+#### TemplateHeadingDescription
+
+| Field | Value | Description |
+|-------|-------|-------------|
+| `title` | `string` |
+| `text` | `string` |
+
+## get_wiki_page
+
+### Request
+
+| Field | Value | Description |
+|-------|-------|-------------|
+| `message_id` | `int` |
+| `action` | `"get_wiki_page"` |
+| `page_id` | `ObjectId` |
+
+### Response
+
+| Field | Value | Description |
+|-------|-------|-------------|
+| `reply_to_id` | `int` | Returns the `message_id` from the request. |
+| `title` | `string` |
+| `aliases` | `dict` | Key: `string` -> Value: `ObjectId` |
+| `references` | `list[ReferenceDescription]` |
+| `headings` | `list[HeadingDescription]` |
+
+#### ReferenceDescription
+
+| Field | Value | Description |
+|-------|-------|-------------|
+| `link_id` | `ObjectId` |
 | `section_id` | `ObjectId` |
 | `paragraph_id` | `ObjectId` |
+| `text` | `string` | Reference context. |
+
+#### HeadingDescription
+
+| Field | Value | Description |
+|-------|-------|-------------|
+| `title` | `string` |
+| `text` | `string` |
+
+# Action: Delete
+
+## delete_wiki
+
+### Request
+
+| Field | Value | Description |
+|-------|-------|-------------|
+| `message_id` | `int` |
+| `action` | `"delete_wiki"` |
+| `wiki_id` | `ObjectId` |
 
 ### Response
 
 | Field | Value | Description |
 |-------|-------|-------------|
-| `reply_to_id` | `int` | Returns the `message_id` from the request. |
-| `statistics` | `StatisticsDescription` |
+| `event` | `"wiki_deleted"` |
+| `wiki_id` | `ObjectId` |
 
-#### StatisticsDescription
+## delete_segment
+
+### Request
 
 | Field | Value | Description |
 |-------|-------|-------------|
-| `word_frequency` | `dict` | Key: `string` -> Value: `int` |
-| `word_count` | `int` |
+| `message_id` | `int` |
+| `action` | `"delete_segment"` |
+| `segment_id` | `ObjectId` |
+
+### Response
+
+| Field | Value | Description |
+|-------|-------|-------------|
+| `event` | `"segment_deleted"` |
+| `segment_id` | `ObjectId` |
+
+## delete_template_heading
+
+### Request
+
+| Field | Value | Description |
+|-------|-------|-------------|
+| `message_id` | `int` |
+| `action` | `"delete_template_heading"`
+| `segment_id` | `ObjectId` |
+| `template_heading_title` | `string` |
+
+### Response
+
+| Field | Value | Description |
+|-------|-------|-------------|
+| `event` | `"template_heading_deleted"` |
+| `segment_id` | `ObjectId` |
+| `template_heading_title` | `string` |
+
+## delete_page
+
+### Request
+
+| Field | Value | Description |
+|-------|-------|-------------|
+| `message_id` | `int` |
+| `action` | `"delete_page"` |
+| `page_id` | `ObjectId` |
+
+### Response
+
+| Field | Value | Description |
+|-------|-------|-------------|
+| `event` | `"page_deleted"` |
+| `page_id` | `ObjectId` |
+
+## delete_heading
+
+### Request
+
+| Field | Value | Description |
+|-------|-------|-------------|
+| `message_id` | `int` |
+| `action` | `"delete_heading"`
+| `page_id` | `ObjectId` |
+| `template_heading_title` | `string` |
+
+### Response
+
+| Field | Value | Description |
+|-------|-------|-------------|
+| `event` | `"heading_deleted"` |
+| `page_id` | `ObjectId` |
+| `heading_title` | `string` |
+
+## delete_alias
+
+### Request
+
+| Field | Value | Description |
+|-------|-------|-------------|
+| `message_id` | `int` |
+| `action` | `"delete_alias"` |
+| `alias_id` | `ObjectId` |
+
+### Response
+
+| Field | Value | Description |
+|-------|-------|-------------|
+| `event` | `"alias_deleted"` |
+| `alias_id` | `ObjectId` |
