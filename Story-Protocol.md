@@ -86,7 +86,7 @@
 | `section_id` | `ObjectId` |
 | `title` | `string` |
 | `parent_id` | `ObjectId` |
-| `index` | `int` | Value will be null if the request did not have the `index` field. |
+| `index` | `int` | Value will be null if the request did not have this field. |
 
 ## add_inner_subsection
 
@@ -108,7 +108,7 @@
 | `section_id` | `ObjectId` |
 | `title` | `string` |
 | `parent_id` | `ObjectId` |
-| `index` | `int` | Value will be null if the request did not have the `index` field. |
+| `index` | `int` | Value will be null if the request did not have this field. |
 
 ## add_succeeding_subsection
 
