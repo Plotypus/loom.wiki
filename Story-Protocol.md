@@ -234,6 +234,7 @@
 | Field | Value | Description |
 |-------|-------|-------------|
 | `message_id` | `int` |
+| `action` | `"edit_bookmark"` |
 | `story_id` | `ObjectId` |
 | `bookmark_id` | `ObjectId` |
 | `update` | `UpdateDescription` |
@@ -260,25 +261,22 @@
 
 ### Request
 
-```json
-{
-  "message_id": 1,
-  "action": "set_note",
-  "section_id": "sec482",
-  "paragraph_id": "para811",
-  "note": "This is where John first meets Frank."
-}
-```
+| Field | Value | Description |
+|-------|-------|-------------|
+| `message_id` | `int` |
+| `action` | `"set_note"` |
+| `section_id` | `ObjectId` |
+| `paragraph_id` | `ObjectId` |
+| `note` | `string` |
 
 ### Response
 
-Note: This will change.
-
-```json
-{
-  "reply_to_id": 1
-}
-```
+| Field | Value | Description |
+|-------|-------|-------------|
+| `event` | `"note_updated"` |
+| `section_id` | `ObjectId` |
+| `paragraph_id` | `ObjectId` |
+| `note` | `string` |
 
 # Action: Get
 
@@ -286,197 +284,108 @@ Note: This will change.
 
 ### Request
 
-```json
-{
-  "message_id": 1,
-  "action": "get_story_information",
-  "story_id": "12345"
-}
-```
+| Field | Value | Description |
+|-------|-------|-------------|
+| `message_id` | `int` |
+| `action` | `"get_story_information"` |
+| `story_id` | `ObjectId` |
 
 ### Response
 
-```json
-{
-  "reply_to_id": 1,
-  "story_title": "Jurassic Park",
-  "section_id": "zyx987",
-  "wiki_id": "abcde",
-  "users": [
-    {
-      "user_id": "a1b2c3",
-      "name": "Michael Crichton",
-      "access_level": "owner"
-    }
-  ]
-}
-```
+| Field | Value | Description |
+|-------|-------|-------------|
+| `reply_to_id` | `int` | Returns the `message_id` from the request. |
+| `story_title` | `string` |
+| `section_id` | `ObjectId` |
+| `wiki_id` | `ObjectId` |
+| `users` | `list[UserDescription]` | 
+
+#### UserDescription
+
+| Field | Value | Description |
+|-------|-------|-------------|
+| `user_id` | `ObjectId` |
+| `name` | `string` |
+| `access_level` | `{"owner" | "collaborator"}` | Description of each user's access level in the story. |
 
 ## get_story_hierarchy
 
 ### Request
 
-```json
-{
-  "message_id": 1,
-  "action": "get_story_hierarchy",
-  "story_id": "12345"
-}
-```
+| Field | Value | Description |
+|-------|-------|-------------|
+| `message_id` | `int` |
+| `action` | `"get_story_hierarchy"` |
+| `story_id` | `ObjectId` |
 
 ### Response
 
-```json
-{
-  "reply_to_id": 1,
-  "hierarchy": {
-    "title": "Jurassic Park",
-    "section_id": "zyx987",
-    "preceding_subsections": [
-      {
-        "title": "Introduction",
-        "section_id": "abc123",
-        "preceding_subsections": [],
-        "inner_subsections": [],
-        "succeeding_subsections": []
-      }
-    ],
-    "inner_subsections": [
-      {
-        "title": "Part 1",
-        "section_id": "bcd765",
-        "preceding_subsections": [],
-        "inner_subsections": [
-          {
-            "title": "Chapter 1",
-            "section_id": "cba321",
-            "preceding_subsections": [],
-            "inner_subsections": [],
-            "succeeding_subsections": []
-          },
-          {
-            "title": "Chapter 2",
-            "section_id": "def456",
-            "preceding_subsections": [],
-            "inner_subsections": [],
-            "succeeding_subsections": []
-          }
-        ],
-        "succeeding_subsections": []
-      }
-    ],
-    "succeeding_subsections": [
-      {
-        "title": "Afterword",
-        "section_id": "ccbbaa332211",
-        "preceding_subsections": [],
-        "inner_subsections": [],
-        "succeeding_subsections": []
-      }
-    ]
-  }
-}
-```
+| Field | Value | Description |
+|-------|-------|-------------|
+| `reply_to_id` | `int` | Returns the `message_id` from the request. |
+| `hierarchy` | `SectionDescription` | 
+
+#### SectionDescription
+
+| Field | Value | Description |
+|-------|-------|-------------|
+| `title` | `string` |
+| `section_id` | `ObjectId` |
+| `preceding_subsections` | `list[SectionDescription]` |
+| `inner_subsections` | `list[SectionDescription]` |
+| `succeeding_subsections` | `list[SectionDescription]` |
 
 ## get_section_hierarchy
 
 ### Request
 
-```json
-{
-  "message_id": 1,
-  "action": "get_section_hierarchy",
-  "section_id": "zyx987"
-}
-```
+| Field | Value | Description |
+|-------|-------|-------------|
+| `message_id` | `int` |
+| `action` | `"get_section_hierarchy"` |
+| `section_id` | `ObjectId` |
 
 ### Response
 
-```json
-{
-  "reply_to_id": 1,
-  "hierarchy": {
-    "title": "Jurassic Park",
-    "section_id": "zyx987",
-    "preceding_subsections": [
-      {
-        "title": "Introduction",
-        "section_id": "abc123",
-        "preceding_subsections": [],
-        "inner_subsections": [],
-        "succeeding_subsections": []
-      }
-    ],
-    "inner_subsections": [
-      {
-        "title": "Part 1",
-        "section_id": "bcd765",
-        "preceding_subsections": [],
-        "inner_subsections": [
-          {
-            "title": "Chapter 1",
-            "section_id": "cba321",
-            "preceding_subsections": [],
-            "inner_subsections": [],
-            "succeeding_subsections": []
-          },
-          {
-            "title": "Chapter 2",
-            "section_id": "def456",
-            "preceding_subsections": [],
-            "inner_subsections": [],
-            "succeeding_subsections": []
-          }
-        ],
-        "succeeding_subsections": []
-      }
-    ],
-    "succeeding_subsections": [
-      {
-        "title": "Afterword",
-        "section_id": "ccbbaa332211",
-        "preceding_subsections": [],
-        "inner_subsections": [],
-        "succeeding_subsections": []
-      }
-    ]
-  }
-}
-```
+| Field | Value | Description |
+|-------|-------|-------------|
+| `reply_to_id` | `int` | Returns the `message_id` from the request. |
+| `hierarchy` | `SectionDescription` | 
+
+#### SectionDescription
+
+| Field | Value | Description |
+|-------|-------|-------------|
+| `title` | `string` |
+| `section_id` | `ObjectId` |
+| `preceding_subsections` | `list[SectionDescription]` |
+| `inner_subsections` | `list[SectionDescription]` |
+| `succeeding_subsections` | `list[SectionDescription]` |
 
 ## get_section_content
 
 ### Request
 
-```json
-{
-  "message_id": 1,
-  "action": "get_section_text",
-  "section_id": "cba321"
-}
-```
+| Field | Value | Description |
+|-------|-------|-------------|
+| `message_id` | `int` |
+| `action` | `"get_section_content"` |
+| `section_id` | `ObjectId` |
 
 ### Response
 
-```json
-{
-  "reply_to_id": 1,
-  "content": [
-    {
-      "paragraph_id": "abc",
-      "text": "Once upon a time, there lived a big dinosaur."
-    },
-    {
-      "paragraph_id": "abcd",
-      "text": "The dinosaur was sad."
-    },
-    {
-      "paragraph_id": "abd",
-      "text": "The end."
-    }
-  ]
-}
-```
+| Field | Value | Description |
+|-------|-------|-------------|
+| `reply_to_id` | `int` | Returns the `message_id` from the request. |
+| `content` | `list[ParagraphDescription]` |
+
+#### ParagraphDescription
+
+| Field | Value | Description |
+|-------|-------|-------------|
+| `paragraph_id` | `ObjectId` | 
+| `text` | `string` |
+| `note` | `{string | null}` | String if note is set, null otherwise. |
 
 # Action: Delete
 
