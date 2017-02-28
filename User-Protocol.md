@@ -33,7 +33,7 @@
 
 | Field | Value | Description |
 |-------|-------|-------------|
-| `reply_to_id` | `int` | Returns the `message_id` from the response. |
+| `reply_to_id` | `int` | Returns the `message_id` from the request. |
 | `username` | `string` |
 | `name` | `string` | 
 | `email` | `string` |
@@ -53,7 +53,7 @@
 
 | Field | Value | Description |
 |-------|-------|-------------|
-| `reply_to_id` | `int` | Returns the `message_id` from the response. |
+| `reply_to_id` | `int` | Returns the `message_id` from the request. |
 | `stories` | `list[StoryDescription]` | 
 
 #### StoryDescription
@@ -86,7 +86,7 @@
 
 | Field | Value | Description |
 |-------|-------|-------------|
-| `reply_to_id` | `int` | Returns the `message_id` from the response. |
+| `reply_to_id` | `int` | Returns the `message_id` from the request. |
 | `wikis` | `list[WikiDescription]` | 
 
 #### WikiDescription
@@ -113,7 +113,7 @@
 
 | Field | Value | Description |
 |-------|-------|-------------|
-| `reply_to_id` | `int` | Returns the `message_id` from the response. |
+| `reply_to_id` | `int` | Returns the `message_id` from the request. |
 
 ## set_user_email
 
@@ -129,7 +129,7 @@
 
 | Field | Value | Description |
 |-------|-------|-------------|
-| `reply_to_id` | `int` | Returns the `message_id` from the response. |
+| `reply_to_id` | `int` | Returns the `message_id` from the request. |
 
 ## set_user_bio
 
@@ -143,7 +143,7 @@
 
 | Field | Value | Description |
 |-------|-------|-------------|
-| `reply_to_id` | `int` | Returns the `message_id` from the response. |
+| `reply_to_id` | `int` | Returns the `message_id` from the request. |
 
 ## set_user_avatar
 
@@ -186,5 +186,5 @@ TBD
 
 | Field | Value | Description |
 |-------|-------|-------------|
-| `reply_to_id` | `int` | Returns the `message_id` from the response. |
+| `reply_to_id` | `int` | Returns the `message_id` from the request. |
 | `event` | `{"logged_in" | "denied"}` 
