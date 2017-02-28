@@ -17,6 +17,7 @@
 | [`edit_story`](#edit_story) | Modify an existing [wiki](wiki). |
 | [`edit_paragraph`](#edit_paragraph) | Modify an existing [paragraph](section#paragraph). |
 | [`edit_section_title`](#edit_section_title) | Edit the title of an existing [section](section). |
+| [`edit_bookmark`](#edit_bookmark) | Modify an existing bookmark. |
 | [`set_note`](#set_note) | Edit a note for a [paragraph](section#paragraph). |
 | [`get_story_information`](#get_story_information) | Get information about a [story](story). |
 | [`get_story_hierarchy`](#get_story_hierarchy) | Get a recursive hierarchy of a [story](story). |
@@ -147,7 +148,7 @@
 | `event` | `"paragraph_added"` |
 | `paragraph_id` | `ObjectId` |
 | `section_id` | `ObjectId` |
-| `text` | `ObjectId` |
+| `text` | `string` |
 | `succeeding_paragraph_id` | `ObjectId` | Value will be null if the request did not have this field. |
 
 # Action: Edit
@@ -183,53 +184,75 @@
 
 ### Request
 
-`update_type`: {"set_text"}
+| Field | Value | Description |
+|-------|-------|-------------|
+| `message_id` | `int` |
+| `action` | `"edit_paragraph"` |
+| `section_id` | `ObjectId` |
+| `paragraph_id` | `ObjectId` |
+| `update` | `UpdateDescription` |
 
-```json
-{
-  "message_id": 1,
-  "action": "edit_paragraph",
-  "section_id": "abc123",
-  "update": {
-    "update_type": "set_text",
-    "text": "The big dinosaurs roamed the land ..."
-  },
-  "paragraph_id": "abcdef"
-}
-```
+#### UpdateDescription
+
+| Field | Value | Description |
+|-------|-------|-------------|
+| `update_type` | `"set_text"` |
+| `text` | `string` |
 
 ### Response
 
-Note: This will change.
-
-```json
-{
-  "reply_to_id": 1
-}
-```
+| Field | Value | Description |
+|-------|-------|-------------|
+| `event` | `"paragraph_updated"` |
+| `section_id` | `ObjectId` |
+| `paragraph_id` | `ObjectId` |
+| `update` | `UpdateDescription` |
 
 ## edit_section_title
 
 ### Request
 
-```json
-{
-    "message_id": 1,
-    "action": "edit_section_title",
-    "section_id": "abc123",
-    "new_title": "Chapter 23"
-}
-```
+| Field | Value | Description |
+|-------|-------|-------------|
+| `message_id` | `int` |
+| `action` | `"edit_section_title"` |
+| `section_id` | `ObjectId` |
+| `new_title` | `string` |
 
 ### Response
 
-Note: This will change.
+| Field | Value | Description |
+|-------|-------|-------------|
+| `event` | `"section_title_updated"` |
+| `section_id` | `ObjectId` |
+| `new_title` | `string` |
 
-```json
-{
-    "reply_to_id": 1
-}
-```
+## edit_bookmark
+
+### Request
+
+| Field | Value | Description |
+|-------|-------|-------------|
+| `message_id` | `int` |
+| `story_id` | `ObjectId` |
+| `bookmark_id` | `ObjectId` |
+| `update` | `UpdateDescription` |
+
+#### UpdateDescription
+
+| Field | Value | Description |
+|-------|-------|-------------|
+| `update_type` | `"set_name"` |
+| `name` | `string` |
+
+### Response
+
+| Field | Value | Description |
+|-------|-------|-------------|
+| `event` | `"bookmark_updated"` |
+| `story_id` | `ObjectId` |
+| `bookmark_id` | `ObjectId` |
+| `update` | `UpdateDescription` |
 
 # Action: Set
 
