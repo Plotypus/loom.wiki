@@ -33,34 +33,32 @@
 
 ### Request
 
-```json
-{
-  "message_id": 1,
-  "action": "create_story",
-  "title": "Jurassic Park",
-  "wiki_id": "abcde",
-  "summary": "A cautionary tale about genetic engineering, Jurassic Park presents the collapse of an amusement park showcasing genetically recreated dinosaurs to illustrate the mathematical concept of chaos theory and its real world implications."
-}
-```
+| Field | Value | Description |
+|-------|-------|-------------|
+| `message_id` | `int` |
+| `action` | `"create_story"` |
+| `title` | `string` |
+| `wiki_id` | `ObjectId` |
+| `summary` | `string` |
 
 ### Response
 
-```json
-{
-  "reply_to_id": 1,
-  "story_title": "Jurassic Park",
-  "story_id": "12345",
-  "section_id": "zyx987",
-  "wiki_id": "abcde",
-  "users": [
-    {
-      "user_id": "a1b2c3",
-      "name": "Michael Crichton",
-      "access_level": "owner"
-    }
-  ]
-}
-```
+| Field | Value | Description |
+|-------|-------|-------------|
+| `reply_to_id` | `int` | Returns the `message_id` from the request. |
+| `story_title` | `string` |
+| `story_id` | `ObjectId` |
+| `section_id` | `ObjectId` |
+| `wiki_id` | `ObjectId` |
+| `users` | `list[UserDescription]` | 
+
+#### UserDescription
+
+| Field | Value | Description |
+|-------|-------|-------------|
+| `user_id` | `ObjectId` |
+| `name` | `string` |
+| `access_level` | `{"owner" | "collaborator"}` | Description of each user's access level in the story. |
 
 # Action: Add
 
@@ -68,103 +66,89 @@
 
 ### Request
 
-Note: `index` field is optional.
-
-```json
-{
-  "message_id": 1,
-  "action": "add_preceding_subsection",
-  "title": "Introduction",
-  "parent_id": "zyx987",
-  "index": 0
-}
-```
+| Field | Value | Description |
+|-------|-------|-------------|
+| `message_id` | `int` |
+| `action` | `"add_preceding_subsection"`` |
+| `title` | `string` |
+| `parent_id` | `ObjectId` |
+| `index` | `int` | Optional field. |
 
 ### Response
 
-```json
-{
-  "reply_to_id": 1,
-  "section_id": "abc123"
-}
-```
+| Field | Value | Description |
+|-------|-------|-------------|
+| `event` | `"preceding_subsection_added"` |
+| `section_id` | `ObjectId` |
+| `title` | `string` |
+| `parent_id` | `ObjectId` |
+| `index` | `int` | Value will be null if the request did not have the `index` field. |
 
 ## add_inner_subsection
 
 ### Request
 
-Note: `index` field is optional.
-
-```json
-{
-  "message_id": 1,
-  "action": "add_inner_subsection",
-  "title": "Part 1",
-  "parent_id": "zyx987",
-  "index": 0
-}
-```
+| Field | Value | Description |
+|-------|-------|-------------|
+| `message_id` | `int` |
+| `action` | `"add_inner_subsection"`` |
+| `title` | `string` |
+| `parent_id` | `ObjectId` |
+| `index` | `int` | Optional field. |
 
 ### Response
 
-```json
-{
-  "reply_to_id": 1,
-  "section_id": "bcd765"
-}
-```
+| Field | Value | Description |
+|-------|-------|-------------|
+| `event` | `"inner_subsection_added"` |
+| `section_id` | `ObjectId` |
+| `title` | `string` |
+| `parent_id` | `ObjectId` |
+| `index` | `int` | Value will be null if the request did not have the `index` field. |
 
 ## add_succeeding_subsection
 
 ### Request
 
-Note: `index` field is optional.
-
-```json
-{
-  "message_id": 1,
-  "action": "add_succeeding_subsection",
-  "title": "Afterword",
-  "parent_id": "zyx987",
-  "index": 0
-}
-```
+| Field | Value | Description |
+|-------|-------|-------------|
+| `message_id` | `int` |
+| `action` | `"add_succeeding_subsection"`` |
+| `title` | `string` |
+| `parent_id` | `ObjectId` |
+| `index` | `int` | Optional field. |
 
 ### Response
 
-```json
-{
-  "reply_to_id": 1,
-  "section_id": "ccbbaa332211"
-}
-```
+| Field | Value | Description |
+|-------|-------|-------------|
+| `event` | `"succeeding_subsection_added"` |
+| `section_id` | `ObjectId` |
+| `title` | `string` |
+| `parent_id` | `ObjectId` |
+| `index` | `int` | Value will be null if the request did not have this field. |
 
 ## add_paragraph
 
 ### Request
 
-Note: `succeeding_paragraph_id` field is optional.
-
-```json
-{
-  "message_id": 1,
-  "action": "add_paragraph",
-  "section_id": "abc123",
-  "text": "The dinosaurs roamed the land ...",
-  "succeeding_paragraph_id": "abcdef"
-}
-```
+| Field | Value | Description |
+|-------|-------|-------------|
+| `message_id` | `int` |
+| `action` | `"add_paragraph"`` |
+| `section_id` | `ObjectId` |
+| `text` | `ObjectId` |
+| `succeeding_paragraph_id` | `ObjectId` | Optional field. |
 
 ### Response
 
-Note: This will change.
-
-```json
-{
-  "reply_to_id": 1,
-  "paragraph_id": "abcc"
-}
-```
+| Field | Value | Description |
+|-------|-------|-------------|
+| `event` | `"paragraph_added"` |
+| `paragraph_id` | `ObjectId` |
+| `section_id` | `ObjectId` |
+| `text` | `ObjectId` |
+| `succeeding_paragraph_id` | `ObjectId` | Value will be null if the request did not have this field. |
 
 # Action: Edit
 
@@ -172,29 +156,28 @@ Note: This will change.
 
 ### Request
 
-`update_type`: {"set_title"}
+| Field | Value | Description |
+|-------|-------|-------------|
+| `message_id` | `int` |
+| `action` | `"edit_story"` |
+| `story_id` | `ObjectId` |
+| `update` | `UpdateDescription` | 
 
-```json
-{
-  "message_id": 1,
-  "action": "edit_story",
-  "story_id": "stry23",
-  "update": {
-    "update_type": "set_title",
-    "title": "New Story Title"
-  }
-}
-```
+#### UpdateDescription
+
+| Field | Value | Description |
+|-------|-------|-------------|
+| `update_type` | `"set_title"` |
+| `title` | `string` |
 
 ### Response
 
-NOTE: This will likely change.
+| Field | Value | Description |
+|-------|-------|-------------|
+| `event` | `"story_updated"` |
+| `story_id` | `ObjectId` |
+| `update` | `UpdateDescription` | 
 
-```json
-{
-  "reply_to_id": 1
-}
-```
 
 ## edit_paragraph
 
