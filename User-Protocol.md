@@ -24,10 +24,10 @@
 
 ### Request
 
-| Field | Type | Description |
+| Field | Value | Description |
 |-------|------|---------|
 | `message_id` | int | Message identifier |
-| `action` | "get_user_preferences" | 
+| `action` | `"get_user_preferences"` | |
 
 ```json
 {
