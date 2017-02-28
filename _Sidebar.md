@@ -15,3 +15,4 @@
   * [[Story Protocol]]
   * [[Wiki Protocol]]
   * [[Link Protocol]]
+  * [[Statistics Protocol]]
