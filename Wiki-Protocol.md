@@ -32,20 +32,6 @@
 | [`delete_heading`](#delete_heading) | Delete the entirety of a [wiki heading](page#heading). |
 | [`delete_alias`](#delete_alias) | Delete all uses of an [alias](alias). |
 
-| Field | Value | Description |
-|-------|-------|-------------|
-| `message_id` | `int` |
-| `action` | `""` |
-
-| Field | Value | Description |
-|-------|-------|-------------|
-| `reply_to_id` | `int` | Returns the `message_id` from the request. |
-
-| Field | Value | Description |
-|-------|-------|-------------|
-| `event` | `""` | 
-
-
 # Action: Create
 
 ## create_wiki
@@ -218,20 +204,22 @@
 
 ### Request
 
-`update_type`: {"set_title", "set_text"}
+| Field | Value | Description |
+|-------|-------|-------------|
+| `message_id` | `int` |
+| `action` | `"edit_template_heading"` |
+| `segment_id` | `ObjectId` |
+| `template_heading_title` | `string` |
+| `update` | `UpdateDescription` |
 
-```json
-{
-  "message_id": 1,
-  "action": "edit_template_heading",
-  "segment_id": "seg1235",
-  "template_heading_title": "Background",
-  "update": {
-    "update_type": "set_title",
-    "title": "History"
-  }
-}
-```
+#### UpdateDescription
+
+| Field | Value | Description |
+|-------|-------|-------------|
+| `update_type` | `{"set_title" | "set_text}` |
+| `{title | text}` | `string` |
+
+`update_type`: {"set_title", "set_text"}
 
 ### Response
 
@@ -272,6 +260,8 @@ Note: This will change.
 ## edit_heading
 
 ### Request
+
+
 
 `update_type`: {"set_title" | "set_text"}
 
@@ -377,7 +367,7 @@ Note: This will change.
 | Field | Value | Description |
 |-------|-------|-------------|
 | `message_id` | `int` |
-| `action` | `"get_segment_hierarchy"` |
+| `action` | `"get_wiki_segment_hierarchy"` |
 | `segment_id` | `ObjectId` |
 
 ### Response
@@ -416,87 +406,78 @@ Note: This will change.
 
 ### Request
 
-```json
-{
-  "message_id": 1,
-  "action": "get_wiki_segment",
-  "segment_id": "hji136"
-}
-```
+| Field | Value | Description |
+|-------|-------|-------------|
+| `message_id` | `int` |
+| `action` | `"get_wiki_segment"` |
+| `segment_id` | `ObjectId` |
 
 ### Response
 
-```json
-{
-  "reply_to_id": 1,
-  "title": "Character",
-  "segments": [
-    {
-      "title": "Primary Character",
-      "segment_id": "seg123"
-    }
-  ],
-  "pages": [
-    {
-      "title": "Costa Rica",
-      "page_id": "123454321"
-    },
-    {
-      "title": "Jurassic Park",
-      "page_id": "543212345"
-    }
-  ],
-  "template_headings": [
-    {
-      "title": "Description",
-      "text": "",
-    },
-    {
-      "title": "History",
-      "text": "",
-    }
-  ]
-}
-```
+| Field | Value | Description |
+|-------|-------|-------------|
+| `reply_to_id` | `int` | Returns the `message_id` from the request. |
+| `title` | `string` |
+| `segments` | `list[SegmentDescription]` |
+| `pages` | `list[PageDescription]` |
+| `template_headings`| `list[TemplateHeadingDescription]` |
+
+#### SegmentDescription
+
+| Field | Value | Description |
+|-------|-------|-------------|
+| `title` | `string` |
+| `segment_id` | `ObjectId` |
+
+#### PageDescription
+
+| Field | Value | Description |
+|-------|-------|-------------|
+| `title` | `string` |
+| `page_id` | `ObjectId` |
+
+#### TemplateHeadingDescription
+
+| Field | Value | Description |
+|-------|-------|-------------|
+| `title` | `string` |
+| `text` | `string` |
 
 ## get_wiki_page
 
 ### Request
 
-```json
-{
-  "message_id": 1,
-  "action": "get_wiki_page",
-  "page_id": "123454321"
-}
-```
+| Field | Value | Description |
+|-------|-------|-------------|
+| `message_id` | `int` |
+| `action` | `"get_wiki_page"` |
+| `page_id` | `ObjectId` |
 
 ### Response
 
-```json
-{
-  "reply_to_id": 1,
-  "title": "Costa Rica",
-  "aliases": {
-    "rich coast": "784539",
-    "Costa Rica": "als3838"
-  },
-  "references": [
-    {
-        "link_id": "327abc",
-        "section_id": "abc123",
-        "paragraph_id": "abd",
-        "text": "The rich coast ..."
-    }
-  ],
-  "headings": [
-    {
-      "title": "Description",
-      "text": "Costa Rica is a beautiful country.\n\nOr at least... it was."
-    }
-  ]
-}
-```
+| Field | Value | Description |
+|-------|-------|-------------|
+| `reply_to_id` | `int` | Returns the `message_id` from the request. |
+| `title` | `string` |
+| `aliases` | `dict` | Key: `string` -> Value: `ObjectId` |
+| `references` | `list[ReferenceDescription]` |
+| `headings` | `list[HeadingDescription]` |
+
+#### ReferenceDescription
+
+| Field | Value | Description |
+|-------|-------|-------------|
+| `link_id` | `ObjectId` |
+| `section_id` | `ObjectId` |
+| `paragraph_id` | `ObjectId` |
+| `text` | `string` | Reference context. |
+
+#### HeadingDescription
+
+| Field | Value | Description |
+|-------|-------|-------------|
+| `title` | `string` |
+| `text` | `string` |
 
 # Action: Delete
 
@@ -504,125 +485,104 @@ Note: This will change.
 
 ### Request
 
-```json
-{
-  "message_id": 1,
-  "wiki_id": "wik5412"
-}
-```
+| Field | Value | Description |
+|-------|-------|-------------|
+| `message_id` | `int` |
+| `action` | `"delete_wiki"` |
+| `wiki_id` | `ObjectId` |
 
 ### Response
 
-```json
-{
-  "reply_to_id": 1,
-  "event": "wiki_deleted"
-}
-```
+| Field | Value | Description |
+|-------|-------|-------------|
+| `event` | `"wiki_deleted"` |
+| `wiki_id` | `ObjectId` |
 
 ## delete_segment
 
 ### Request
 
-```json
-{
-  "message_id": 1,
-  "action": "delete_segment",
-  "segment_id": "seg322"
-}
-```
+| Field | Value | Description |
+|-------|-------|-------------|
+| `message_id` | `int` |
+| `action` | `"delete_segment"` |
+| `segment_id` | `ObjectId` |
 
 ### Response
 
-```json
-{
-  "reply_to_id": 1,
-  "event": "segment_deleted"
-}
-```
+| Field | Value | Description |
+|-------|-------|-------------|
+| `event` | `"segment_deleted"` |
+| `segment_id` | `ObjectId` |
 
 ## delete_template_heading
 
 ### Request
 
-```json
-{
-   "message_id": 1,
-   "action": "delete_template_heading",
-   "segment_id": "seg124",
-   "template_heading_title": "Background" 
-}
-```
+| Field | Value | Description |
+|-------|-------|-------------|
+| `message_id` | `int` |
+| `action` | `"delete_template_heading"`
+| `segment_id` | `ObjectId` |
+| `template_heading_title` | `string` |
 
 ### Response
 
-```json
-{
-  "reply_to_id": 1,
-  "event": "template_heading_deleted"
-}
-```
+| Field | Value | Description |
+|-------|-------|-------------|
+| `event` | `"template_heading_deleted"` |
+| `segment_id` | `ObjectId` |
+| `template_heading_title` | `string` |
 
 ## delete_page
 
 ### Request
 
-```json
-{
-  "message_id": 1,
-  "action": "delete_page",
-  "page_id": "pg999"
-}
-```
+| Field | Value | Description |
+|-------|-------|-------------|
+| `message_id` | `int` |
+| `action` | `"delete_page"` |
+| `page_id` | `ObjectId` |
 
 ### Response
 
-```json
-{
-  "reply_to_id": 1,
-  "event": "page_deleted"
-}
-```
+| Field | Value | Description |
+|-------|-------|-------------|
+| `event` | `"page_deleted"` |
+| `page_id` | `ObjectId` |
 
 ## delete_heading
 
 ### Request
 
-```json
-{
-  "message_id": 1,
-  "action": "delete_heading",
-  "page_id": "pg23",
-  "heading_title": "Background"
-}
-```
+| Field | Value | Description |
+|-------|-------|-------------|
+| `message_id` | `int` |
+| `action` | `"delete_heading"`
+| `page_id` | `ObjectId` |
+| `template_heading_title` | `string` |
 
 ### Response
 
-```json
-{
-  "reply_to_id": 1,
-  "event": "heading_deleted"
-}
-```
+| Field | Value | Description |
+|-------|-------|-------------|
+| `event` | `"heading_deleted"` |
+| `page_id` | `ObjectId` |
+| `heading_title` | `string` |
 
 ## delete_alias
 
 ### Request
 
-```json
-{
-  "message_id": 1,
-  "action": "delete_alias",
-  "alias_id": "als124"
-}
-```
+| Field | Value | Description |
+|-------|-------|-------------|
+| `message_id` | `int` |
+| `action` | `"delete_alias"` |
+| `alias_id` | `ObjectId` |
 
 ### Response
 
-```json
-{
-  "reply_to_id": 1,
-  "event": "alias_deleted"
-}
-```
+| Field | Value | Description |
+|-------|-------|-------------|
+| `event` | `"alias_deleted"` |
+| `alias_id` | `ObjectId` |
