@@ -247,29 +247,27 @@ Note: This will change.
 
 ### Request
 
-`update_type`: {"set_title"}
+| Field | Value | Description |
+|-------|-------|-------------|
+| `message_id` | `int` |
+| `action` | `"edit_page"` |
+| `page_id` | `ObjectId` |
+| `update` | `UpdateDescription` | 
 
-```json
-{
-  "message_id": 1,
-  "action": "edit_page",
-  "page_id": "123454321",
-  "update": {
-    "update_type": "set_title",
-    "title": "Isla Nublar"
-  }
-}
-```
+#### UpdateDescription
+
+| Field | Value | Description |
+|-------|-------|-------------|
+| `update_type` | `"set_title"` |
+| `title` | `string` |
 
 ### Response
 
-Note: This will change.
-
-```json
-{
-  "reply_to_id": 1
-}
-```
+| Field | Value | Description |
+|-------|-------|-------------|
+| `event` | `"page_updated"` |
+| `page_id` | `ObjectId` |
+| `update` | `UpdateDescription` | 
 
 ## edit_heading
 
@@ -306,139 +304,113 @@ Note: This will change.
 
 ### Request
 
-```json
-{
-  "message_id": 1,
-  "action": "get_wiki_information",
-  "wiki_id": "abcde"
-}
-```
+| Field | Value | Description |
+|-------|-------|-------------|
+| `message_id` | `int` |
+| `action` | `"get_wiki_information"` |
+| `wiki_id` | `ObjectId` |
 
 ### Response
 
-```json
-{
-  "reply_to_id": 1,
-  "wiki_title": "Jurassic Park Wiki",
-  "segment_id": "efg456",
-  "users": [
-    {
-      "user_id": "a1b2c3",
-      "name": "Michael Crichton",
-      "access_level": "owner"
-    }
-  ],
-  "summary": "The wiki for the novel Jurassic Park."
-}
-```
+| Field | Value | Description |
+|-------|-------|-------------|
+| `reply_to_id` | `int` | Returns the `message_id` from the request. |
+| `wiki_title` | `string` |
+| `segment_id` | `ObjectId` |
+| `summary` | `string` |
+| `users` | `list[UserDescription]` | 
+
+#### UserDescription
+
+| Field | Value | Description |
+|-------|-------|-------------|
+| `user_id` | `ObjectId` |
+| `name` | `string` |
+| `access_level` | `{"owner" | "collaborator"}` | Description of each user's access level in the wiki. |
 
 ## get_wiki_hierarchy
 
 ### Request
 
-```json
-{
-  "message_id": 1,
-  "action": "get_wiki_hierarchy",
-  "wiki_id": "abcde"
-}
-```
+| Field | Value | Description |
+|-------|-------|-------------|
+| `message_id` | `int` |
+| `action` | `"get_wiki_hierarchy"` |
+| `wiki_id` | `ObjectId` |
 
 ### Response
 
-```json
-{
-  "reply_to_id": 1,
-  "hierarchy": {
-    "title": "Jurassic Park Wiki",
-    "segment_id": "efg456",
-    "segments": [
-      {
-        "title": "Location",
-        "segment_id": "hji136",
-        "segments": [],
-        "pages": [
-          {
-            "title": "Costa Rica",
-            "page_id": "123454321"
-          },
-          {
-            "title": "Jurassic Park",
-            "page_id": "543212345"
-          }
-        ]
-      }
-    ],
-    "pages": []
-  },
-  "link_table": [
-    {
-      "link_id": "lnk75",
-      "name": "John Smith",
-      "page_id": "xyz987"
-    },
-    {
-      "link_id": "lnk12",
-      "name": "John",
-      "page_id": "xyz987"
-    }
-  ]
-}
-```
+| Field | Value | Description |
+|-------|-------|-------------|
+| `reply_to_id` | `int` | Returns the `message_id` from the request. |
+| `hierarchy` | `SegmentDescription` | 
+| `link_table` | `list[LinkDescription]` |
+
+#### SegmentDescription
+
+| Field | Value | Description |
+|-------|-------|-------------|
+| `title` | `string` |
+| `segment_id` | `ObjectId` |
+| `segments` | `list[SegmentDescription]` |
+| `pages` | `list[PageDescription]` |
+
+##### PageDescription
+
+| Field | Value | Description |
+|-------|-------|-------------|
+| `title` | `string` |
+| `page_id` | `ObjectId` |
+
+#### LinkDescription
+
+| Field | Value | Description |
+|-------|-------|-------------|
+| `link_id` | `ObjectId` |
+| `name` | `string` |
+| `page_id` | `ObjectId` |
 
 ## get_wiki_segment_hierarchy
 
 ### Request
 
-```json
-{
-  "message_id": 1,
-  "action": "get_wiki_segment_hierarchy",
-  "segment_id": "efg456"
-}
-```
+| Field | Value | Description |
+|-------|-------|-------------|
+| `message_id` | `int` |
+| `action` | `"get_segment_hierarchy"` |
+| `segment_id` | `ObjectId` |
 
 ### Response
 
-```json
-{
-  "reply_to_id": 1,
-  "hierarchy": {
-    "title": "Jurassic Park Wiki",
-    "segment_id": "efg456",
-    "segments": [
-      {
-        "title": "Location",
-        "segment_id": "hji136",
-        "segments": [],
-        "pages": [
-          {
-            "title": "Costa Rica",
-            "page_id": "123454321"
-          },
-          {
-            "title": "Jurassic Park",
-            "page_id": "543212345"
-          }
-        ]
-      }
-    ],
-    "pages": []
-  },
-  "link_table": [
-    {
-      "link_id": "lnk75",
-      "name": "John Smith",
-      "page_id": "xyz987"
-    },
-    {
-      "link_id": "lnk12",
-      "name": "John",
-      "page_id": "xyz987"
-    }
-  ]
-}
-```
+| Field | Value | Description |
+|-------|-------|-------------|
+| `reply_to_id` | `int` | Returns the `message_id` from the request. |
+| `hierarchy` | `SegmentDescription` | 
+| `link_table` | `list[LinkDescription]` |
+
+#### SegmentDescription
+
+| Field | Value | Description |
+|-------|-------|-------------|
+| `title` | `string` |
+| `segment_id` | `ObjectId` |
+| `segments` | `list[SegmentDescription]` |
+| `pages` | `list[PageDescription]` |
+
+##### PageDescription
+
+| Field | Value | Description |
+|-------|-------|-------------|
+| `title` | `string` |
+| `page_id` | `ObjectId` |
+
+#### LinkDescription
+
+| Field | Value | Description |
+|-------|-------|-------------|
+| `link_id` | `ObjectId` |
+| `name` | `string` |
+| `page_id` | `ObjectId` |
 
 ## get_wiki_segment
 
