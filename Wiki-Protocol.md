@@ -217,19 +217,18 @@
 | Field | Value | Description |
 |-------|-------|-------------|
 | `update_type` | `{"set_title" | "set_text}` |
-| `{title | text}` | `string` |
-
-`update_type`: {"set_title", "set_text"}
+| `{title | text}` | `string` | Field name needs to correspond with the `update_type`. |
 
 ### Response
 
 Note: This will change.
 
-```json
-{
-  "reply_to_id": 1
-}
-```
+| Field | Value | Description |
+|-------|-------|-------------|
+| `event` | `"template_heading_updated"` |
+| `segment_id` | `ObjectId` |
+| `template_heading_title` | `string` |
+| `update` | `UpdateDescription` |
 
 ## edit_page
 
@@ -261,32 +260,31 @@ Note: This will change.
 
 ### Request
 
+| Field | Value | Description |
+|-------|-------|-------------|
+| `message_id` | `int` |
+| `action` | `"edit_heading"` |
+| `page_id` | `ObjectId` |
+| `heading_title` | `string` |
+| `update` | `UpdateDescription` |
 
+#### UpdateDescription
 
-`update_type`: {"set_title" | "set_text"}
-
-```json
-{
-  "message_id": 1,
-  "action": "edit_heading",
-  "page_id": "123454321",
-  "heading_title": "Background",
-  "update": {
-    "update_type": "set_text",
-    "text": "Earth was once cold."
-  }
-}
-```
+| Field | Value | Description |
+|-------|-------|-------------|
+| `update_type` | `{"set_title" | "set_text}` |
+| `{title | text}` | `string` | Field name needs to correspond with the `update_type`. |
 
 ### Response
 
 Note: This will change.
 
-```json
-{
-  "reply_to_id": 1
-}
-```
+| Field | Value | Description |
+|-------|-------|-------------|
+| `event` | `"heading_updated"` |
+| `page_id` | `ObjectId` |
+| `heading_title` | `string` |
+| `update` | `UpdateDescription` |
 
 # Action: Get
 
