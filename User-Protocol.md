@@ -2,7 +2,6 @@
 
 * [Get](#action-get) — Get information about a user
 * [Set](#action-set) — Set information about a user
-* [Login](#action-login) — Change the state of the user to logged in
 
 # Reference
 
@@ -16,7 +15,6 @@
 | [`set_user_bio`](#set_user_bio) | Updates a user's bio |
 | [`set_user_avatar`](#set_user_avatar) | TBD |
 | [`set_user_story_position_context`](#set_user_story_position_context) | Specify the user's last location within a story |
-| [`user_login`](#user_login) | Update the user's state to be logged in |
 
 # Action: Get
 
@@ -168,23 +166,3 @@ TBD
 |-------|-------|-------------|
 | `section_id` | `ObjectId` | 
 | `paragraph_id` | `ObjectId` |
-
-# Action: Login
-
-## user_login
-
-### Request
-
-| Field | Value | Description |
-|-------|-------|-------------|
-| `message_id` | `int` |
-| `action` | `"user_login"` |
-| `username` | `string` |
-| `password` | `string` |
-
-### Response
-
-| Field | Value | Description |
-|-------|-------|-------------|
-| `reply_to_id` | `int` | Returns the `message_id` from the request. |
-| `event` | `{"logged_in" | "denied"}` 
