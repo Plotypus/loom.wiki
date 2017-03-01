@@ -1,6 +1,5 @@
 # Table of Contents
 
-* [Create](#action-create) — Create new links
 * [Edit](#action-edit) — Edit existing aliases
 * [Delete](#action-delete) — Delete an existing link
 
@@ -8,38 +7,8 @@
 
 | Action | Description |
 |--------|-------------|
-| [`create_link`](#create_link) | Create a new [link](link). |
 | [`change_alias_name`](#change_alias_name) | Change an existing [alias](alias)'s name. |
 | [`delete_link`](#delete_link) | Delete an existing [link](link). | 
-
-# Action: Create
-
-## create_link
-
-### Request
-
-```json
-{
-    "message_id": 1,
-    "action": "create_link",
-    "story_id": "3827",
-    "section_id": "abc123",
-    "paragraph_id": "abd",
-    "name": "John Smith",
-    "page_id": "xyz987"
-}
-```
-
-### Response
-
-```json
-{
-    "reply_to_id": 1,
-    "link_id": "lnk75"
-}
-```
-
-Note: Front-end has to update their link table and update the text in the paragraph.
 
 # Action: Edit
 
@@ -47,24 +16,20 @@ Note: Front-end has to update their link table and update the text in the paragr
 
 ### Request
 
-```json
-{
-    "message_id": 1,
-    "action": "change_alias_name",
-    "alias_id": "abd87",
-    "new_name": "Rich Coast"
-}
-```
+| Field | Value | Description |
+|-------|-------|-------------|
+| `message_id` | `int` |
+| `action` | `"change_alias_name"` |
+| `alias_id` | `ObjectId` |
+| `new_name` | `string` |
 
 ### Response
 
-Note: This will change. (Needs new link table)
-
-```json
-{
-    "reply_to_id": 1,
-}
-```
+| Field | Value | Description |
+|-------|-------|-------------|
+| `event` | `"alias_updated"` |
+| `alias_id` | `ObjectId` |
+| `new_name` | `string` | 
 
 # Action: Delete
 
@@ -72,19 +37,15 @@ Note: This will change. (Needs new link table)
 
 ### Request
 
-```json
-{
-  "message_id": 1,
-  "action": "delete_link",
-  "link_id": "lnk837"
-}
-```
+| Field | Value | Description |
+|-------|-------|-------------|
+| `message_id` | `int` |
+| `action` | `"delete_link"` |
+| `link_id` | `ObjectId` |
 
 ### Response
 
-```json
-{
-  "reply_to_id": 1,
-  "event": "link_deleted"
-}
-```
+| Field | Value | Description |
+|-------|-------|-------------|
+| `event` | `"link_deleted"` |
+| `link_id` | `ObjectId` |
