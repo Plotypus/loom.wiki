@@ -10,6 +10,7 @@
 | [`get_section_statistics`](#get_section_statistics) | Get statistics for a section. |
 | [`get_paragraph_statistics`](#get_paragraph_statistics) | Get statistics for a paragraph. |
 | [`get_page_frequencies`](#get_page_frequencies) | Get page frequencies. |
+| [`get_word_synonyms`](#get_word_synonyms) | Get synonyms for a given word. |
 
 # Action: Get
 
@@ -110,3 +111,20 @@
 |-------|-------|-------------|
 | `page_id` | `ObjectId` |
 | `section_frequencies` | `dict` | Key: `string` (stringified ObjectId) -> Value: `int` |
+
+## get_word_synonyms
+
+### Request
+
+| Field | Value | Description |
+|-------|-------|-------------|
+| `message_id` | `int` |
+| `action` | `"get_word_synonyms"` |
+| `word` | `string` |
+
+### Response
+
+| Field | Value | Description |
+|-------|-------|-------------|
+| `reply_to_id` | `int` | Returns the `message_id` from the request. |
+| `synonyms` | `list[string]` |
