@@ -102,7 +102,7 @@
 | Field | Value | Description |
 |-------|-------|-------------|
 | `reply_to_id` | `int` | Returns the `message_id` from the request. |
-| `page` | `list[PageFrequency]` |
+| `pages` | `list[PageFrequency]` |
 
 #### PageFrequency
 
