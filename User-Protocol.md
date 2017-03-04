@@ -32,6 +32,7 @@
 | Field | Value | Description |
 |-------|-------|-------------|
 | `reply_to_id` | `int` | Returns the `message_id` from the request. |
+| `event` | `"got_user_preferences"` |
 | `username` | `string` |
 | `name` | `string` | 
 | `email` | `string` |
@@ -52,6 +53,7 @@
 | Field | Value | Description |
 |-------|-------|-------------|
 | `reply_to_id` | `int` | Returns the `message_id` from the request. |
+| `event` | `"got_user_stories"` |
 | `stories` | `list[StoryDescription]` | 
 
 #### StoryDescription
@@ -85,6 +87,7 @@
 | Field | Value | Description |
 |-------|-------|-------------|
 | `reply_to_id` | `int` | Returns the `message_id` from the request. |
+| `event` | `"got_user_wikis"` |
 | `wikis` | `list[WikiDescription]` | 
 
 #### WikiDescription
