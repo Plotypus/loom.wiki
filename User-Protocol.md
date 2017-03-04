@@ -62,11 +62,11 @@
 |-------|-------|-------------|
 | `story_id` | `ObjectId` |
 | `title` | `string` |
-| `wiki` | `WikiDescription` |
+| `wiki_summary` | `WikiSummary` |
 | `access_level` | `{"owner" | "collaborator"}` | Description of user's access level to the story. |
 | `position_context` | `Any` | We don't enforce a format, but we suggest the one below. |
 
-##### WikiDescription
+##### WikiSummary
 
 | Field | Value | Description |
 |-------|-------|-------------|
