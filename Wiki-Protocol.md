@@ -303,6 +303,7 @@ Note: This will change.
 | Field | Value | Description |
 |-------|-------|-------------|
 | `reply_to_id` | `int` | Returns the `message_id` from the request. |
+| `event` | `"got_wiki_information"` |
 | `wiki_title` | `string` |
 | `segment_id` | `ObjectId` |
 | `summary` | `string` |
@@ -331,6 +332,7 @@ Note: This will change.
 | Field | Value | Description |
 |-------|-------|-------------|
 | `reply_to_id` | `int` | Returns the `message_id` from the request. |
+| `event` | `"got_wiki_hieararchy"` |
 | `hierarchy` | `SegmentDescription` | 
 | `link_table` | `list[LinkDescription]` |
 
@@ -373,6 +375,7 @@ Note: This will change.
 | Field | Value | Description |
 |-------|-------|-------------|
 | `reply_to_id` | `int` | Returns the `message_id` from the request. |
+| `event` | `"got_wiki_segment_hierarchy"` |
 | `hierarchy` | `SegmentDescription` | 
 | `link_table` | `list[LinkDescription]` |
 
@@ -415,6 +418,7 @@ Note: This will change.
 | Field | Value | Description |
 |-------|-------|-------------|
 | `reply_to_id` | `int` | Returns the `message_id` from the request. |
+| `event` | `"got_wiki_segment"` |
 | `title` | `string` |
 | `segments` | `list[SegmentDescription]` |
 | `pages` | `list[PageDescription]` |
@@ -456,6 +460,7 @@ Note: This will change.
 | Field | Value | Description |
 |-------|-------|-------------|
 | `reply_to_id` | `int` | Returns the `message_id` from the request. |
+| `event` | `"got_wiki_page"` |
 | `title` | `string` |
 | `aliases` | `dict` | Key: `string` -> Value: `ObjectId` |
 | `references` | `list[ReferenceDescription]` |
