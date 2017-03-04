@@ -30,6 +30,7 @@
 | Field | Value | Description |
 |-------|-------|-------------|
 | `reply_to_id` | `int` | Returns the `message_id` from the request. |
+| `event` | `"got_story_statistics"` |
 | `statistics` | `StatisticsDescription` |
 
 #### StatisticsDescription
@@ -54,6 +55,7 @@
 | Field | Value | Description |
 |-------|-------|-------------|
 | `reply_to_id` | `int` | Returns the `message_id` from the request. |
+| `event` | `"got_story_statistics_hierarchical"` |
 | `hierarchy` | `HierarchyDescription` |
 
 #### HierarchyDescription
@@ -88,6 +90,7 @@
 | Field | Value | Description |
 |-------|-------|-------------|
 | `reply_to_id` | `int` | Returns the `message_id` from the request. |
+| `event` | `"got_section_statistics"` |
 | `statistics` | `StatisticsDescription` |
 
 #### StatisticsDescription
@@ -113,6 +116,7 @@
 | Field | Value | Description |
 |-------|-------|-------------|
 | `reply_to_id` | `int` | Returns the `message_id` from the request. |
+| `event` | `"got_paragraph_statistics"` |
 | `statistics` | `StatisticsDescription` |
 
 #### StatisticsDescription
@@ -138,6 +142,7 @@
 | Field | Value | Description |
 |-------|-------|-------------|
 | `reply_to_id` | `int` | Returns the `message_id` from the request. |
+| `event` | `"got_page_frequencies"` |
 | `pages` | `list[PageFrequency]` |
 
 #### PageFrequency
@@ -162,4 +167,5 @@
 | Field | Value | Description |
 |-------|-------|-------------|
 | `reply_to_id` | `int` | Returns the `message_id` from the request. |
+| `event` | `"got_word_synonyms"` |
 | `synonyms` | `list[string]` |
