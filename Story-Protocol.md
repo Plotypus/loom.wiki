@@ -324,6 +324,7 @@
 | Field | Value | Description |
 |-------|-------|-------------|
 | `reply_to_id` | `int` | Returns the `message_id` from the request. |
+| `event` | `"got_story_information"` |
 | `story_title` | `string` |
 | `section_id` | `ObjectId` |
 | `wiki_id` | `ObjectId` |
@@ -352,6 +353,7 @@
 | Field | Value | Description |
 |-------|-------|-------------|
 | `reply_to_id` | `int` | Returns the `message_id` from the request. |
+| `event` | `"got_story_bookmarks"` |
 | `bookmarks` | `BookmarkDescription` |
 
 #### BookmarkDescription
@@ -378,6 +380,7 @@
 | Field | Value | Description |
 |-------|-------|-------------|
 | `reply_to_id` | `int` | Returns the `message_id` from the request. |
+| `event` | `"got_story_hieararchy"` |
 | `hierarchy` | `SectionDescription` | 
 
 #### SectionDescription
@@ -405,6 +408,7 @@
 | Field | Value | Description |
 |-------|-------|-------------|
 | `reply_to_id` | `int` | Returns the `message_id` from the request. |
+| `event` | `"got_section_hierarchy"` |
 | `hierarchy` | `SectionDescription` | 
 
 #### SectionDescription
@@ -432,6 +436,7 @@
 | Field | Value | Description |
 |-------|-------|-------------|
 | `reply_to_id` | `int` | Returns the `message_id` from the request. |
+| `event` | `"got_section_content"` |
 | `content` | `list[ParagraphDescription]` |
 
 #### ParagraphDescription
