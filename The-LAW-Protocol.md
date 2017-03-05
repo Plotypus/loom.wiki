@@ -19,3 +19,4 @@ When you first connect to Loom, any messages sent before receiving the acknowled
 | [Wiki Protocol](Wiki Protocol) |
 | [Link Protocol](Link Protocol) |
 | [Statistics Protocol](Statistics Protocol) |
+| [Subscription Protocol](Subscription Protocol) |
