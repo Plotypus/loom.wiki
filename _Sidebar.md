@@ -16,3 +16,4 @@
   * [[Wiki Protocol]]
   * [[Link Protocol]]
   * [[Statistics Protocol]]
+  * [[Subscription Protocol]]
