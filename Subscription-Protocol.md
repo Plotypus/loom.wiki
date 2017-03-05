@@ -1,7 +1,7 @@
 # Table of Contents
 
 * [Subscribe](#action-subscribe) — Subscribe to a story or wiki
-* [Unsubscribe)(#action-unsubscribe) — Unsubscribe from a story or wiki
+* [Unsubscribe](#action-unsubscribe) — Unsubscribe from a story or wiki
 
 # Reference
 
