@@ -47,3 +47,39 @@
 |-------|-------|-------------|
 | `reply_to_id` | `int` | Returns the `message_id` from the request. |
 | `event` | `"subscribed_to_wiki"` |
+
+# Action: Unsubscribe
+
+## unsubscribe_to_story
+
+### Request
+
+| Field | Value | Description |
+|-------|-------|-------------|
+| `message_id` | `int` |
+| `action` | `"unsubscribe_to_story"` |
+| `story_id` | `ObjectId` |
+
+### Response
+
+| Field | Value | Description |
+|-------|-------|-------------|
+| `reply_to_id` | `int` | Returns the `message_id` from the request. |
+| `event` | `"unsubscribed_to_story"` |
+
+## unsubscribe_to_wiki
+
+### Request
+
+| Field | Value | Description |
+|-------|-------|-------------|
+| `message_id` | `int` |
+| `action` | `"unsubscribe_to_wiki"` |
+| `wiki_id` | `ObjectId` |
+
+### Response
+
+| Field | Value | Description |
+|-------|-------|-------------|
+| `reply_to_id` | `int` | Returns the `message_id` from the request. |
+| `event` | `"unsubscribed_to_wiki"` |
