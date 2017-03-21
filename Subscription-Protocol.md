@@ -50,14 +50,14 @@
 
 # Action: Unsubscribe
 
-## unsubscribe_to_story
+## unsubscribe_from_story
 
 ### Request
 
 | Field | Value | Description |
 |-------|-------|-------------|
 | `message_id` | `int` |
-| `action` | `"unsubscribe_to_story"` |
+| `action` | `"unsubscribe_from_story"` |
 | `story_id` | `ObjectId` |
 
 ### Response
@@ -65,16 +65,16 @@
 | Field | Value | Description |
 |-------|-------|-------------|
 | `reply_to_id` | `int` | Returns the `message_id` from the request. |
-| `event` | `"unsubscribed_to_story"` |
+| `event` | `"unsubscribed_from_story"` |
 
-## unsubscribe_to_wiki
+## unsubscribe_from_wiki
 
 ### Request
 
 | Field | Value | Description |
 |-------|-------|-------------|
 | `message_id` | `int` |
-| `action` | `"unsubscribe_to_wiki"` |
+| `action` | `"unsubscribe_from_wiki"` |
 | `wiki_id` | `ObjectId` |
 
 ### Response
@@ -82,4 +82,4 @@
 | Field | Value | Description |
 |-------|-------|-------------|
 | `reply_to_id` | `int` | Returns the `message_id` from the request. |
-| `event` | `"unsubscribed_to_wiki"` |
+| `event` | `"unsubscribed_from_wiki"` |
