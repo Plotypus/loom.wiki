@@ -10,7 +10,7 @@
   * [[Link]]
     * [[Context]]
   * [[Alias]]
-* [LAW Protocol](The LAW Protocol)
+* [LAW Protocol](The-LAW-Protocol)
   * [[User Protocol]]
   * [[Story Protocol]]
   * [[Wiki Protocol]]
