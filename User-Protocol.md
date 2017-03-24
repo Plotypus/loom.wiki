@@ -1,5 +1,6 @@
 # Table of Contents
 
+* [Sign Out](#action-sign-out) — Sign out of the application
 * [Get](#action-get) — Get information about a user
 * [Set](#action-set) — Set information about a user
 
@@ -7,6 +8,7 @@
 
 | Action | Description |
 |--------|-------------|
+| [`sign_out`](#sign_out) | Sign the user out of the session |
 | [`get_user_preferences`](#get_user_preferences) | Retrieve preferences for the current user |
 | [`get_user_stories_and_wikis`](#get_user_stories_and_wikis) | Retrieve a list of [stories](Story) and [wikis](Wiki) for the current user |
 | [`set_user_name`](#set_user_name) | Updates a user's name |
@@ -14,6 +16,17 @@
 | [`set_user_bio`](#set_user_bio) | Updates a user's bio |
 | [`set_user_avatar`](#set_user_avatar) | TBD |
 | [`set_user_story_position_context`](#set_user_story_position_context) | Specify the user's last location within a story |
+
+# Action: Sign Out
+
+## sign_out
+
+### Request
+
+| Field | Value | Description |
+|-------|-------|-------------|
+| `message_id` | `int` |
+| `action` | `"sign_out"` |
 
 # Action: Get
 
