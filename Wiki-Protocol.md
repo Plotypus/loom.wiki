@@ -21,6 +21,7 @@
 | [`edit_page`](#edit_page) | Modify a [wiki page](page). |
 | [`edit_heading`](#edit_heading) | Modify a heading in a [wiki page](page). |
 | [`get_wiki_information`](#get_wiki_information) | Get information about the [wiki](wiki). |
+| [`get_wiki_alias_list`](#get_wiki_alias_list) | Get the list of aliases used by the [wiki](wiki). |
 | [`get_wiki_hierarchy`](#get_wiki_hierarchy) | Get a recursive hierarchy of a [wiki](wiki). |
 | [`get_wiki_segment_hierarchy`](#get_wiki_segment_hierarchy) | Get a recursive hierarchy from a [wiki segment](segment). |
 | [`get_wiki_segment`](#get_wiki_segment) | Get information about a [wiki segment](segment). |
@@ -316,6 +317,31 @@ Note: This will change.
 | `user_id` | `ObjectId` |
 | `name` | `string` |
 | `access_level` | `{"owner" | "collaborator"}` | Description of each user's access level in the wiki. |
+
+## get_wiki_alias_list
+
+### Request
+
+| Field | Value | Description |
+|-------|-------|-------------|
+| `message_id` | `int` |
+| `action` | `"get_wiki_alias_list"` |
+
+### Response
+
+| Field | Value | Description |
+|-------|-------|-------------|
+| `reply_to_id` | `int` | Returns the `message_id` from the request. |
+| `event` | `"got_wiki_alias_list"` |
+| `alias_list` | List[AliasDescription] |
+
+#### AliasDescription
+
+| Field | Value | Description |
+|-------|-------|-------------|
+| `alias_name` | `str` | The alias name that should appear in text. |
+| `page_id` | ObjectId | The ObjectId of the page that should be linked. |
+| `link_ids` | List[ObjectId] | A list of LinkIds that should correspond to this alias. |
 
 ## get_wiki_hierarchy
 
