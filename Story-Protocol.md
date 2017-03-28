@@ -6,7 +6,7 @@
 * [Set](#action-set) — Set objects within a story
 * [Get](#action-get) — Retrieve objects from a story
 * [Delete](#action-delete) — Delete story-related objects
-* [Move] (#action-move) — Move sections around
+* [Move](#action-move) — Move sections around
 
 | Action | Description |
 |--------|-------------|
@@ -58,7 +58,7 @@
 | `story_id` | `ObjectId` |
 | `section_id` | `ObjectId` |
 | `wiki_id` | `ObjectId` |
-| `users` | `list[UserDescription]` | 
+| `users` | `list[UserDescription]` |
 
 #### UserDescription
 
@@ -195,7 +195,7 @@
 | `message_id` | `int` |
 | `action` | `"edit_story"` |
 | `story_id` | `ObjectId` |
-| `update` | `UpdateDescription` | 
+| `update` | `UpdateDescription` |
 
 #### UpdateDescription
 
@@ -210,7 +210,7 @@
 |-------|-------|-------------|
 | `event` | `"story_updated"` |
 | `story_id` | `ObjectId` |
-| `update` | `UpdateDescription` | 
+| `update` | `UpdateDescription` |
 
 
 ## edit_paragraph
@@ -332,7 +332,7 @@
 | `story_title` | `string` |
 | `section_id` | `ObjectId` |
 | `wiki_id` | `ObjectId` |
-| `users` | `list[UserDescription]` | 
+| `users` | `list[UserDescription]` |
 
 #### UserDescription
 
@@ -385,7 +385,7 @@
 |-------|-------|-------------|
 | `reply_to_id` | `int` | Returns the `message_id` from the request. |
 | `event` | `"got_story_hieararchy"` |
-| `hierarchy` | `SectionDescription` | 
+| `hierarchy` | `SectionDescription` |
 
 #### SectionDescription
 
@@ -413,7 +413,7 @@
 |-------|-------|-------------|
 | `reply_to_id` | `int` | Returns the `message_id` from the request. |
 | `event` | `"got_section_hierarchy"` |
-| `hierarchy` | `SectionDescription` | 
+| `hierarchy` | `SectionDescription` |
 
 #### SectionDescription
 
@@ -447,7 +447,7 @@
 
 | Field | Value | Description |
 |-------|-------|-------------|
-| `paragraph_id` | `ObjectId` | 
+| `paragraph_id` | `ObjectId` |
 | `text` | `string` |
 | `note` | `{string | null}` | `string` if note has text, `null` otherwise. |
 
