@@ -6,6 +6,7 @@
 * [Set](#action-set) — Set objects within a story
 * [Get](#action-get) — Retrieve objects from a story
 * [Delete](#action-delete) — Delete story-related objects
+* [Move] (#action-move) — Move sections around
 
 | Action | Description |
 |--------|-------------|
@@ -30,6 +31,9 @@
 | [`delete_paragraph`](#delete_paragraph) | Delete the entirety of a [paragraph](section#paragraph). |
 | [`delete_note`](#delete_note) | Delete the note associated with a [paragraph](section#paragraph). |
 | [`delete_bookmark`](#delete_bookmark) | Delete an existing bookmark. |
+| [`move_subsection_as_preceding`](#move_subsection_as_preceding) | Move a section into another section as a preceding subsection. |
+| [`move_subsection_as_inner`](#move_subsection_as_inner) | Move a section into another section as an inner subsection. |
+| [`move_subsection_as_succeeding`](#move_subsection_as_succeeding) | Move a section into another section as a succeeding subsection. |
 
 # Action: Create
 
@@ -537,3 +541,68 @@
 |-------|-------|-------------|
 | `event` | `"bookmark_deleted"` |
 | `bookmark_id` | `ObjectId` |
+
+# Action: Move
+
+## move_subsection_as_preceding
+
+### Request
+
+| Field | Value | Description |
+|-------|-------|-------------|
+| `message_id` | `int` |
+| `action` | `"move_subsection_as_preceding"` |
+| `section_id` | `ObjectId` |
+| `to_parent_id` | `ObjectId` |
+| `to_index` | `int` |
+
+### Response
+
+| Field | Value | Description |
+|-------|-------|-------------|
+| `event` | `"subsection_moved_as_preceding"` |
+| `section_id` | `ObjectId` |
+| `to_parent_id` | `ObjectId` |
+| `to_index` | `int` |
+
+## move_subsection_as_inner
+
+### Request
+
+| Field | Value | Description |
+|-------|-------|-------------|
+| `message_id` | `int` |
+| `action` | `"move_subsection_as_inner"` |
+| `section_id` | `ObjectId` |
+| `to_parent_id` | `ObjectId` |
+| `to_index` | `int` |
+
+### Response
+
+| Field | Value | Description |
+|-------|-------|-------------|
+| `event` | `"subsection_moved_as_inner"` |
+| `section_id` | `ObjectId` |
+| `to_parent_id` | `ObjectId` |
+| `to_index` | `int` |
+
+## move_subsection_as_succeeding
+
+### Request
+
+| Field | Value | Description |
+|-------|-------|-------------|
+| `message_id` | `int` |
+| `action` | `"move_subsection_as_succeeding"` |
+| `section_id` | `ObjectId` |
+| `to_parent_id` | `ObjectId` |
+| `to_index` | `int` |
+
+### Response
+
+| Field | Value | Description |
+|-------|-------|-------------|
+| `event` | `"subsection_moved_as_succeeding"` |
+| `section_id` | `ObjectId` |
+| `to_parent_id` | `ObjectId` |
+| `to_index` | `int` |
