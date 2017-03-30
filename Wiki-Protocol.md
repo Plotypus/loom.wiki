@@ -33,7 +33,7 @@
 | [`delete_page`](#delete_page) | Delete the entirety of a [wiki page](page). |
 | [`delete_heading`](#delete_heading) | Delete the entirety of a [wiki heading](page#heading). |
 | [`delete_alias`](#delete_alias) | Delete all uses of an [alias](alias). |
-| [`move_page`](#move_page`) | Move a page around or to another segment. |
+| [`move_page`](#move_page) | Move a page around or to another segment. |
 
 # Action: Create
 
