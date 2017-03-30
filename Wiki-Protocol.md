@@ -5,6 +5,7 @@
 * [Edit](#action-edit) — Modify objects within a wiki
 * [Get](#action-get) — Retrieve objects from a wiki
 * [Delete](#action-delete) — Delete wiki-related objects
+* [Move](#action-move) — Move wiki-related objects around
 
 # Reference
 
@@ -32,6 +33,7 @@
 | [`delete_page`](#delete_page) | Delete the entirety of a [wiki page](page). |
 | [`delete_heading`](#delete_heading) | Delete the entirety of a [wiki heading](page#heading). |
 | [`delete_alias`](#delete_alias) | Delete all uses of an [alias](alias). |
+| [`move_page`](#move_page`) | Move a page around or to another segment. |
 
 # Action: Create
 
@@ -55,7 +57,7 @@
 | `wiki_id` | `ObjectId` |
 | `segment_id` | `ObjectId` |
 | `summary` | `string` |
-| `users` | `list[UserDescription]` | 
+| `users` | `list[UserDescription]` |
 
 #### UserDescription
 
@@ -82,7 +84,7 @@
 
 | Field | Value | Description |
 |-------|-------|-------------|
-| `event` | `"segment_added"` | 
+| `event` | `"segment_added"` |
 | `segment_id` | `ObjectId` |
 | `title` | `string` |
 | `parent_id` | `ObjectId` |
@@ -102,7 +104,7 @@
 
 | Field | Value | Description |
 |-------|-------|-------------|
-| `event` | `"template_heading_added"` | 
+| `event` | `"template_heading_added"` |
 | `title` | `string` |
 | `segment_id` | `ObjectId` |
 
@@ -124,7 +126,7 @@
 | `event` | `"page_added"` |
 | `page_id` | `ObjectId` |
 | `title` | `string` |
-| `parent_id` | `ObjectId` | 
+| `parent_id` | `ObjectId` |
 
 ## add_heading
 
@@ -135,16 +137,16 @@
 | `message_id` | `int` |
 | `action` | `"add_heading"` |
 | `title` | `string` |
-| `page_id` | `ObjectId` | 
+| `page_id` | `ObjectId` |
 | `index` | `int` | Optional field. |
 
 ### Response
 
 | Field | Value | Description |
 |-------|-------|-------------|
-| `event` | `"heading_added"` | 
+| `event` | `"heading_added"` |
 | `title` | `string` |
-| `page_id` | `ObjectId` | 
+| `page_id` | `ObjectId` |
 | `index` | `int` | Value will be null if the request did not have this field. |
 
 # Action: Edit
@@ -158,7 +160,7 @@
 | `message_id` | `int` |
 | `action` | `"edit_wiki"` |
 | `wiki_id` | `ObjectId` |
-| `update` | `UpdateDescription` | 
+| `update` | `UpdateDescription` |
 
 #### UpdateDescription
 
@@ -173,7 +175,7 @@
 |-------|-------|-------------|
 | `event` | `"wiki_updated"` |
 | `wiki_id` | `ObjectId` |
-| `update` | `UpdateDescription` | 
+| `update` | `UpdateDescription` |
 
 ## edit_segment
 
@@ -184,7 +186,7 @@
 | `message_id` | `int` |
 | `action` | `"edit_segment"` |
 | `segment_id` | `ObjectId` |
-| `update` | `UpdateDescription` | 
+| `update` | `UpdateDescription` |
 
 #### UpdateDescription
 
@@ -199,7 +201,7 @@
 |-------|-------|-------------|
 | `event` | `"segment_updated"` |
 | `segment_id` | `ObjectId` |
-| `update` | `UpdateDescription` | 
+| `update` | `UpdateDescription` |
 
 ## edit_template_heading
 
@@ -240,7 +242,7 @@ Note: This will change.
 | `message_id` | `int` |
 | `action` | `"edit_page"` |
 | `page_id` | `ObjectId` |
-| `update` | `UpdateDescription` | 
+| `update` | `UpdateDescription` |
 
 #### UpdateDescription
 
@@ -255,7 +257,7 @@ Note: This will change.
 |-------|-------|-------------|
 | `event` | `"page_updated"` |
 | `page_id` | `ObjectId` |
-| `update` | `UpdateDescription` | 
+| `update` | `UpdateDescription` |
 
 ## edit_heading
 
@@ -308,7 +310,7 @@ Note: This will change.
 | `wiki_title` | `string` |
 | `segment_id` | `ObjectId` |
 | `summary` | `string` |
-| `users` | `list[UserDescription]` | 
+| `users` | `list[UserDescription]` |
 
 #### UserDescription
 
@@ -359,7 +361,7 @@ Note: This will change.
 |-------|-------|-------------|
 | `reply_to_id` | `int` | Returns the `message_id` from the request. |
 | `event` | `"got_wiki_hieararchy"` |
-| `hierarchy` | `SegmentDescription` | 
+| `hierarchy` | `SegmentDescription` |
 | `link_table` | `list[LinkDescription]` |
 
 #### SegmentDescription
@@ -402,7 +404,7 @@ Note: This will change.
 |-------|-------|-------------|
 | `reply_to_id` | `int` | Returns the `message_id` from the request. |
 | `event` | `"got_wiki_segment_hierarchy"` |
-| `hierarchy` | `SegmentDescription` | 
+| `hierarchy` | `SegmentDescription` |
 | `link_table` | `list[LinkDescription]` |
 
 #### SegmentDescription
@@ -615,3 +617,26 @@ Note: This will change.
 |-------|-------|-------------|
 | `event` | `"alias_deleted"` |
 | `alias_id` | `ObjectId` |
+
+# Action: Move
+
+## move_page
+
+### Request
+
+| Field | Value | Description |
+|-------|-------|-------------|
+| `message_id` | `int` |
+| `action` | `"move_page"` |
+| `page_id` | `ObjectId` |
+| `to_parent_id` | `ObjectId` |
+| `to_index` | `int` |
+
+### Response
+
+| Field | Value | Description |
+|-------|-------|-------------|
+| `event` | `"page_moved"` |
+| `section_id` | `ObjectId` |
+| `to_parent_id` | `ObjectId` |
+| `to_index` | `int` |
