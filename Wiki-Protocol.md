@@ -36,6 +36,7 @@
 | [`move_segment`](#move_segment) | Move a segment around or to another segment. |
 | [`move_template_heading`](#move_template_heading) | Move a template heading around in a segment. |
 | [`move_page`](#move_page) | Move a page around or to another segment. |
+| [`move_heading`](#move_heading) | Move a heading around in a page. |
 
 # Action: Create
 
@@ -681,4 +682,25 @@ Note: This will change.
 | `event` | `"page_moved"` |
 | `page_id` | `ObjectId` |
 | `to_parent_id` | `ObjectId` |
+| `to_index` | `int` |
+
+## move_heading
+
+### Request
+
+| Field | Value | Description |
+|-------|-------|-------------|
+| `message_id` | `int` |
+| `action` | `"move_heading"` |
+| `page_id` | `ObjectId` |
+| `heading_title` | `str` |
+| `to_index` | `int` |
+
+### Response
+
+| Field | Value | Description |
+|-------|-------|-------------|
+| `event` | `"heading_moved"` |
+| `page_id` | `ObjectId` |
+| `heading_title` | `str` |
 | `to_index` | `int` |
