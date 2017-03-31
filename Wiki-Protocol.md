@@ -33,6 +33,7 @@
 | [`delete_page`](#delete_page) | Delete the entirety of a [wiki page](page). |
 | [`delete_heading`](#delete_heading) | Delete the entirety of a [wiki heading](page#heading). |
 | [`delete_alias`](#delete_alias) | Delete all uses of an [alias](alias). |
+| [`move_segment`](#move_segment) | Move a segment around or to another segment. |
 | [`move_page`](#move_page) | Move a page around or to another segment. |
 
 # Action: Create
@@ -620,6 +621,27 @@ Note: This will change.
 
 # Action: Move
 
+## move_segment
+
+### Request
+
+| Field | Value | Description |
+|-------|-------|-------------|
+| `message_id` | `int` |
+| `action` | `"move_segment"` |
+| `segment_id` | `ObjectId` |
+| `to_parent_id` | `ObjectId` |
+| `to_index` | `int` |
+
+### Response
+
+| Field | Value | Description |
+|-------|-------|-------------|
+| `event` | `"segment_moved"` |
+| `segment_id` | `ObjectId` |
+| `to_parent_id` | `ObjectId` |
+| `to_index` | `int` |
+
 ## move_page
 
 ### Request
@@ -637,6 +659,6 @@ Note: This will change.
 | Field | Value | Description |
 |-------|-------|-------------|
 | `event` | `"page_moved"` |
-| `section_id` | `ObjectId` |
+| `page_id` | `ObjectId` |
 | `to_parent_id` | `ObjectId` |
 | `to_index` | `int` |
