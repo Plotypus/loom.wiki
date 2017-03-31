@@ -34,6 +34,7 @@
 | [`delete_heading`](#delete_heading) | Delete the entirety of a [wiki heading](page#heading). |
 | [`delete_alias`](#delete_alias) | Delete all uses of an [alias](alias). |
 | [`move_segment`](#move_segment) | Move a segment around or to another segment. |
+| [`move_template_heading`](#move_template_heading) | Move a template heading around in a segment. |
 | [`move_page`](#move_page) | Move a page around or to another segment. |
 
 # Action: Create
@@ -640,6 +641,25 @@ Note: This will change.
 | `event` | `"segment_moved"` |
 | `segment_id` | `ObjectId` |
 | `to_parent_id` | `ObjectId` |
+| `to_index` | `int` |
+
+## move_template_heading
+
+| Field | Value | Description |
+|-------|-------|-------------|
+| `message_id` | `int` |
+| `action` | `"move_template_heading"` |
+| `segment_id` | `ObjectId` |
+| `template_heading_title` | `str` |
+| `to_index` | `int` |
+
+### Response
+
+| Field | Value | Description |
+|-------|-------|-------------|
+| `event` | `"template_heading_moved"` |
+| `segment_id` | `ObjectId` |
+| `template_heading_title` | `str` |
 | `to_index` | `int` |
 
 ## move_page
