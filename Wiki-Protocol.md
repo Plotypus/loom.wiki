@@ -345,6 +345,7 @@ Note: This will change.
 | Field | Value | Description |
 |-------|-------|-------------|
 | `alias_name` | `str` | The alias name that should appear in text. |
+| `alias_id` | `ObjectId` | The ObjectId of the alias. |
 | `page_id` | ObjectId | The ObjectId of the page that should be linked. |
 | `link_ids` | List[ObjectId] | A list of LinkIds that should correspond to this alias. |
 
