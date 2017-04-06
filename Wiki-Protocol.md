@@ -348,6 +348,7 @@ Note: This will change.
 | `alias_id` | `ObjectId` | The ObjectId of the alias. |
 | `page_id` | ObjectId | The ObjectId of the page that should be linked. |
 | `link_ids` | List[ObjectId] | A list of LinkIds that should correspond to this alias. |
+| `passive_link_ids` | List[ObjectId] | A list of PassiveLinkIds that should correspond to this alias. |
 
 ## get_wiki_hierarchy
 
