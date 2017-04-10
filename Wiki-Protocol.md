@@ -346,9 +346,16 @@ Note: This will change.
 |-------|-------|-------------|
 | `alias_name` | `str` | The alias name that should appear in text. |
 | `alias_id` | `ObjectId` | The ObjectId of the alias. |
-| `page_id` | ObjectId | The ObjectId of the page that should be linked. |
-| `link_ids` | List[ObjectId] | A list of LinkIds that should correspond to this alias. |
-| `passive_link_ids` | List[ObjectId] | A list of PassiveLinkIds that should correspond to this alias. |
+| `page_id` | `ObjectId` | The ObjectId of the page that should be linked. |
+| `link_ids` | `List[ObjectId]` | A list of LinkIds that should correspond to this alias. |
+| `passive_links` | `List[PassiveLinkDescription]` | A list of PassiveLinks that should correspond to this alias. |
+
+##### PassiveLinkDescription
+
+| Field | Value | Description |
+|-------|-------|-------------|
+| `passive_link_id` | `ObjectId` | 
+| `pending` | `bool` | False if the passive link has been rejected. |
 
 ## get_wiki_hierarchy
 
